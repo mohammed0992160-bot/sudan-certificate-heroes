@@ -6,18 +6,19 @@
   <title>أبطال الشهادة السودانية</title>
   <style>
     :root {
-      --bg: #f4f8fc;
-      --surface: #ffffff;
-      --surface-soft: #eef5fc;
-      --text: #0f2942;
-      --muted: #526b82;
-      --blue: #1565c0;
+      --bg: #0c1f38;
+      --bg-soft: #132c4e;
+      --surface: #16335a;
+      --surface-light: #1d4273;
+      --text: #f8fafc;
+      --muted: #c7d9ee;
+      --blue: #1976d2;
       --blue-dark: #0d47a1;
-      --gold: #d4a017;
-      --gold-soft: #fff9e6;
-      --green: #1ea653;
-      --green-dark: #15803d;
-      --border: #d6e4f0;
+      --gold: #eab308;
+      --gold-bright: #facc15;
+      --gold-dark: #a16207;
+      --gold-soft: rgba(250, 204, 21, 0.14);
+      --border: rgba(250, 204, 21, 0.28);
     }
 
     * {
@@ -28,9 +29,10 @@
     }
 
     body {
-      background: var(--bg);
+      background: linear-gradient(180deg, var(--bg) 0%, #09172a 100%);
       color: var(--text);
       line-height: 1.65;
+      min-height: 100vh;
       padding-bottom: 105px;
     }
 
@@ -46,12 +48,12 @@
       gap: 10px;
       align-items: center;
       justify-content: space-between;
-      background: var(--surface);
+      background: linear-gradient(135deg, var(--blue-dark), var(--surface));
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 12px 14px;
       margin-bottom: 16px;
-      box-shadow: 0 2px 10px rgba(15, 41, 66, 0.04);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
     }
 
     .brand-group {
@@ -64,9 +66,9 @@
       width: 42px;
       height: 42px;
       border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--surface-soft);
-      color: var(--blue-dark);
+      border: 1px solid var(--gold);
+      background: var(--gold-soft);
+      color: var(--gold-bright);
       font-size: 1.25rem;
       font-weight: 800;
       cursor: pointer;
@@ -75,20 +77,16 @@
       justify-content: center;
     }
 
-    .menu-toggle:hover {
-      border-color: var(--blue);
-    }
-
     .brand-title {
       font-size: 1.05rem;
       font-weight: 800;
-      color: var(--blue-dark);
+      color: var(--gold-bright);
     }
 
     .badge {
-      background: var(--surface-soft);
-      color: var(--blue-dark);
-      border: 1px solid var(--border);
+      background: rgba(25, 118, 210, 0.28);
+      color: #e3f2fd;
+      border: 1px solid rgba(144, 202, 249, 0.35);
       padding: 6px 12px;
       border-radius: 999px;
       font-size: 0.85rem;
@@ -96,7 +94,7 @@
     }
 
     .btn {
-      background: var(--surface);
+      background: var(--surface-light);
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -112,45 +110,41 @@
     }
 
     .btn:hover {
-      border-color: var(--blue);
+      border-color: var(--gold-bright);
     }
 
-    .btn-enter {
-      background: var(--green);
-      border-color: var(--green);
-      color: #ffffff;
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      border-color: var(--gold-bright);
+      color: #0b192c;
+      font-weight: 800;
       padding: 12px 24px;
       font-size: 1rem;
     }
 
-    .btn-enter:hover {
-      background: var(--green-dark);
-      border-color: var(--green-dark);
+    .btn-gold:hover {
+      filter: brightness(1.05);
     }
 
     .btn-blue {
       background: var(--blue);
-      border-color: var(--blue);
-      color: #ffffff;
-    }
-
-    .btn-green {
-      background: var(--green);
-      border-color: var(--green);
+      border-color: #64b5f6;
       color: #ffffff;
     }
 
     .welcome-card {
-      background: linear-gradient(135deg, var(--blue), var(--blue-dark));
+      background: linear-gradient(135deg, #0d47a1 0%, #132c4e 65%, #1e3a5f 100%);
       color: #ffffff;
-      border-radius: 18px;
-      padding: 24px 20px;
+      border: 2px solid var(--gold);
+      border-radius: 20px;
+      padding: 26px 20px;
       margin-bottom: 16px;
-      box-shadow: 0 8px 24px rgba(21, 101, 192, 0.16);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
     }
 
     .welcome-card h1 {
-      font-size: 1.5rem;
+      font-size: 1.55rem;
+      color: var(--gold-bright);
       margin-bottom: 8px;
     }
 
@@ -166,11 +160,11 @@
       border-radius: 16px;
       padding: 18px;
       margin-bottom: 16px;
-      box-shadow: 0 3px 12px rgba(15, 41, 66, 0.04);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
     }
 
     .panel h2 {
-      color: var(--blue-dark);
+      color: var(--gold-bright);
       font-size: 1.15rem;
       margin-bottom: 10px;
     }
@@ -193,8 +187,8 @@
     }
 
     .track-card {
-      background: var(--surface-soft);
-      border: 2px solid var(--border);
+      background: var(--bg-soft);
+      border: 2px solid rgba(144, 202, 249, 0.25);
       border-radius: 14px;
       padding: 16px;
       text-align: right;
@@ -205,12 +199,12 @@
 
     .track-card:hover,
     .track-card.active {
-      border-color: var(--blue);
-      background: #e6f1fc;
+      border-color: var(--gold-bright);
+      background: var(--gold-soft);
     }
 
     .track-card strong {
-      color: var(--blue-dark);
+      color: var(--gold-bright);
       font-size: 1.08rem;
       display: block;
       margin-bottom: 4px;
@@ -219,26 +213,31 @@
     .search-box,
     .text-input {
       width: 100%;
-      background: var(--surface-soft);
+      background: var(--bg-soft);
       color: var(--text);
-      border: 1px solid var(--border);
+      border: 1px solid rgba(144, 202, 249, 0.35);
       border-radius: 12px;
       padding: 11px 14px;
       font-size: 0.95rem;
       margin-bottom: 12px;
     }
 
+    .search-box::placeholder,
+    .text-input::placeholder {
+      color: #9bb4d1;
+    }
+
     .search-box:focus,
     .text-input:focus {
       outline: none;
-      border-color: var(--blue);
-      background: var(--surface);
+      border-color: var(--gold-bright);
+      background: var(--surface-light);
     }
 
     .subject-btn {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-right: 5px solid var(--green);
+      background: var(--bg-soft);
+      border: 1px solid rgba(144, 202, 249, 0.25);
+      border-right: 5px solid var(--blue);
       border-radius: 12px;
       padding: 14px;
       color: var(--text);
@@ -253,42 +252,41 @@
     }
 
     .subject-btn:hover {
-      background: var(--surface-soft);
-      border-color: var(--blue);
+      border-color: var(--gold-bright);
     }
 
-    /* تمييز أول مادتين في القسم العلمي: ذهبية ثم زرقاء */
+    /* أول مادتين في القسم العلمي: ذهبية ثم زرقاء */
     .subject-btn.sci-gold {
-      background: var(--gold-soft);
-      border-color: #edd282;
-      border-right: 6px solid var(--gold);
-      color: #5c4300;
+      background: linear-gradient(135deg, rgba(250, 204, 21, 0.22), rgba(161, 98, 7, 0.22));
+      border-color: var(--gold-bright);
+      border-right: 6px solid var(--gold-bright);
+      color: #fef08a;
     }
 
     .subject-btn.sci-gold .subject-tag {
-      background: #fef0c2;
-      color: #7a5800;
+      background: var(--gold-bright);
+      color: #0b192c;
     }
 
     .subject-btn.sci-blue {
-      background: #e8f2fd;
-      border-color: #9ec5f0;
-      border-right: 6px solid var(--blue);
-      color: var(--blue-dark);
+      background: linear-gradient(135deg, rgba(25, 118, 210, 0.35), rgba(13, 71, 161, 0.35));
+      border-color: #64b5f6;
+      border-right: 6px solid #42a5f5;
+      color: #e3f2fd;
     }
 
     .subject-btn.sci-blue .subject-tag {
-      background: #d0e5fc;
-      color: var(--blue-dark);
+      background: #1976d2;
+      color: #ffffff;
     }
 
     .subject-tag {
-      background: #e8f7ee;
-      color: var(--green-dark);
+      background: rgba(250, 204, 21, 0.16);
+      color: var(--gold-bright);
       padding: 3px 9px;
       border-radius: 999px;
       font-size: 0.8rem;
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .tabs {
@@ -299,8 +297,8 @@
     }
 
     .tab-btn {
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      border: 1px solid rgba(144, 202, 249, 0.25);
       color: var(--text);
       padding: 9px 15px;
       border-radius: 10px;
@@ -310,9 +308,10 @@
     }
 
     .tab-btn.active {
-      background: var(--blue);
-      border-color: var(--blue);
-      color: #ffffff;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      border-color: var(--gold-bright);
+      color: #0b192c;
+      font-weight: 800;
     }
 
     .file-list {
@@ -322,8 +321,8 @@
     }
 
     .file-item {
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      border: 1px solid rgba(144, 202, 249, 0.22);
       border-radius: 12px;
       padding: 13px 14px;
       display: flex;
@@ -334,13 +333,13 @@
     }
 
     .status-ready {
-      color: var(--green-dark);
+      color: var(--gold-bright);
       font-size: 0.85rem;
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .status-pending {
-      color: var(--blue);
+      color: #90caf9;
       font-size: 0.85rem;
     }
 
@@ -351,7 +350,7 @@
     .drawer-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 41, 66, 0.42);
+      background: rgba(5, 13, 24, 0.65);
       z-index: 1100;
     }
 
@@ -362,17 +361,19 @@
       width: min(84vw, 330px);
       height: 100vh;
       background: var(--surface);
+      border-left: 2px solid var(--gold);
       z-index: 1200;
       display: flex;
       flex-direction: column;
-      box-shadow: -8px 0 28px rgba(15, 41, 66, 0.18);
+      box-shadow: -8px 0 28px rgba(0, 0, 0, 0.45);
       overflow-y: auto;
     }
 
     .drawer-header {
-      background: linear-gradient(135deg, var(--blue), var(--blue-dark));
+      background: linear-gradient(135deg, var(--blue-dark), var(--bg));
       color: #ffffff;
       padding: 20px 16px;
+      border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       gap: 12px;
@@ -382,12 +383,12 @@
       width: 48px;
       height: 48px;
       border-radius: 14px;
-      background: var(--green);
-      color: #ffffff;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #0b192c;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-weight: 800;
+      font-weight: 900;
       font-size: 1rem;
       flex-shrink: 0;
     }
@@ -417,12 +418,12 @@
     }
 
     .drawer-item:hover {
-      background: var(--surface-soft);
+      background: var(--bg-soft);
     }
 
     .drawer-item.active {
-      background: #e6f1fc;
-      color: var(--blue-dark);
+      background: var(--gold-soft);
+      color: var(--gold-bright);
       font-weight: 700;
     }
 
@@ -449,14 +450,14 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      background: var(--surface);
-      border: 1px solid var(--border);
+      background: linear-gradient(135deg, var(--blue-dark), var(--surface));
+      border: 2px solid var(--gold);
       padding: 6px 14px 6px 8px;
       border-radius: 999px;
-      box-shadow: 0 8px 22px rgba(15, 41, 66, 0.16);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
       text-decoration: none;
-      color: var(--text);
-      font-weight: 700;
+      color: var(--gold-bright);
+      font-weight: 800;
       font-size: 0.95rem;
     }
 
@@ -464,13 +465,13 @@
       width: 44px;
       height: 44px;
       border-radius: 50%;
-      background: var(--green);
-      color: #ffffff;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #0b192c;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       font-size: 1.15rem;
-      font-weight: 800;
+      font-weight: 900;
       flex-shrink: 0;
     }
   </style>
@@ -482,7 +483,7 @@
     <div class="drawer-header">
       <span class="drawer-logo">SCH</span>
       <div>
-        <div style="font-weight: 800; font-size: 1.05rem;">أبطال الشهادة السودانية</div>
+        <div style="font-weight: 800; font-size: 1.05rem; color: #facc15;">أبطال الشهادة السودانية</div>
         <div style="font-size: 0.85rem; color: #e3f2fd;">زادك إلى التفوق</div>
       </div>
     </div>
@@ -500,31 +501,39 @@
       <button class="drawer-item" data-nav="saved" type="button">🔖 المحفوظات</button>
       <button class="drawer-item" id="shareAppBtn" type="button">🔗 شارك التطبيق</button>
       <a class="drawer-item" id="reportIssueLink" target="_blank" rel="noopener noreferrer" href="#">✉️ أبلغ عن مشكلة أو اقتراح</a>
+      <button class="drawer-item" id="logoutBtn" type="button">🚪 تسجيل خروج</button>
     </div>
 
     <div class="drawer-footer">
-      أبطال الشهادة السودانية • منصة طلابية
+      أبطال الشهادة السودانية • ذهبية وزرقاء
     </div>
   </aside>
 
   <div class="container">
-    <div id="mainTopbar" class="topbar">
+    <!-- شريط علوي يظهر فقط بعد عمل دخول -->
+    <div id="mainTopbar" class="topbar hidden">
       <div class="brand-group">
         <button id="openDrawerBtn" class="menu-toggle" type="button" aria-label="فتح القائمة">☰</button>
         <span class="brand-title">أبطال الشهادة السودانية</span>
       </div>
       <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+        <span id="studentBadge" class="badge">الطالب</span>
         <span id="trackBadge" class="badge">المسار: غير محدد</span>
         <button id="changeTrackBtn" class="btn" type="button">تغيير المسار</button>
       </div>
     </div>
 
+    <!-- شاشة البداية: لا يدخل الطالب إلا بعمل دخول -->
     <section id="welcomeScreen" class="welcome-card">
       <h1>مرحباً بك في منصة أبطال الشهادة السودانية</h1>
-      <p>أهلاً بك! هنا تجد امتحانات الشهادة السودانية، وحلول الامتحانات، والكتب المدرسية، وخطتك الدراسية للمسارين العلمي والأدبي بكل سهولة.</p>
-      <button id="enterPortalBtn" class="btn btn-enter" type="button">دخول</button>
+      <p>أهلاً بك! سجل دخولك للوصول إلى امتحانات الشهادة السودانية، وحلول الامتحانات، والكتب المدرسية، وخطتك الدراسية.</p>
+      <form id="loginForm" style="display: flex; flex-direction: column; gap: 10px; max-width: 420px;">
+        <input id="studentNameInput" class="text-input" style="margin-bottom: 0;" type="text" placeholder="اكتب اسمك أو كود الدخول (اختياري)" />
+        <button id="enterPortalBtn" class="btn btn-gold" type="submit">دخول</button>
+      </form>
     </section>
 
+    <!-- اختيار المسار -->
     <section id="trackScreen" class="panel hidden">
       <h2>اختر مسارك الدراسي</h2>
       <p class="muted" style="margin-bottom: 14px;">بمجرد اختيار المسار ستظهر لك جميع المواد مباشرة.</p>
@@ -540,18 +549,21 @@
       </div>
     </section>
 
+    <!-- المادة الاختيارية للعلمي -->
     <section id="electiveBox" class="panel hidden">
       <h2>المادة الاختيارية للقسم العلمي</h2>
       <p class="muted" style="margin-bottom: 10px;">اختر مادتك الاختيارية لتظهر ضمن موادك فوراً:</p>
       <div id="electiveGrid" class="grid-3"></div>
     </section>
 
+    <!-- عرض كل مواد المسار -->
     <section id="subjectsScreen" class="panel hidden">
       <h2 id="subjectsTitle">مواد المسار</h2>
       <input id="searchInput" class="search-box" type="search" placeholder="ابحث عن مادة..." />
       <div id="subjectsGrid" class="grid-2"></div>
     </section>
 
+    <!-- تفاصيل المادة -->
     <section id="subjectDetailScreen" class="panel hidden">
       <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;">
         <h2 id="subjectDetailTitle" style="margin-bottom: 0;">المادة</h2>
@@ -568,6 +580,7 @@
       <div id="filesList" class="file-list"></div>
     </section>
 
+    <!-- المكتبة -->
     <section id="allBooksScreen" class="panel hidden">
       <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;">
         <h2 style="margin-bottom: 0;">المكتبة — جميع الكتب المدرسية</h2>
@@ -576,6 +589,7 @@
       <div id="allBooksList" class="file-list"></div>
     </section>
 
+    <!-- الاختبارات -->
     <section id="quizzesScreen" class="panel hidden">
       <h2>الاختبارات</h2>
       <p class="muted" style="margin-bottom: 12px;">تدرب على نماذج الامتحانات وحلولها حسب مادتك.</p>
@@ -590,6 +604,7 @@
       </div>
     </section>
 
+    <!-- التحديات -->
     <section id="challengesScreen" class="panel hidden">
       <h2>التحديات</h2>
       <p class="muted" style="margin-bottom: 12px;">تحديات يومية بسيطة للمراجعة والالتزام.</p>
@@ -599,33 +614,37 @@
             <strong>تحدي اليوم: مراجعة درس أو حل امتحان واحد</strong>
             <div class="status-ready">متاح للبدء الآن</div>
           </div>
-          <button id="goToPlanFromChallenge" class="btn btn-green" type="button">إضافة في خطتي</button>
+          <button id="goToPlanFromChallenge" class="btn btn-gold" style="padding: 9px 16px; font-size: 0.9rem;" type="button">إضافة في خطتي</button>
         </div>
       </div>
     </section>
 
+    <!-- خطتي -->
     <section id="planScreen" class="panel hidden">
       <h2>خطتي الدراسية</h2>
       <p class="muted" style="margin-bottom: 12px;">أضف مهامك اليومية للمذاكرة وسيتم حفظها في جهازك.</p>
       <form id="planForm" style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px;">
         <input id="planInput" class="text-input" style="margin-bottom: 0; flex: 1; min-width: 200px;" type="text" placeholder="مثال: مراجعة الفيزياء أو الكيمياء..." required />
-        <button class="btn btn-green" type="submit">إضافة</button>
+        <button class="btn btn-gold" style="padding: 10px 18px; font-size: 0.92rem;" type="submit">إضافة</button>
       </form>
       <div id="planList" class="file-list"></div>
     </section>
 
+    <!-- البحث -->
     <section id="globalSearchScreen" class="panel hidden">
       <h2>البحث في المواد والكتب</h2>
       <input id="globalSearchInput" class="search-box" type="search" placeholder="اكتب اسم المادة أو الكتاب..." />
       <div id="globalSearchResults" class="file-list"></div>
     </section>
 
+    <!-- المحفوظات -->
     <section id="savedScreen" class="panel hidden">
       <h2>المحفوظات</h2>
       <div id="savedList" class="file-list"></div>
     </section>
   </div>
 
+  <!-- زر المساعدة الدائري بالأسفل -->
   <a
     id="waHelpLink"
     class="wa-float-wrap"
@@ -717,7 +736,9 @@
       "اللغة الإنجليزية"
     ];
 
-    let view = "home";
+    let isLoggedIn = false;
+    let studentName = localStorage.getItem("sch_student") || "";
+    let view = "track";
     let track = localStorage.getItem("sch_track") || null;
     let elective = localStorage.getItem("sch_elective") || "الأحياء";
     let savedSubjects = JSON.parse(localStorage.getItem("sch_saved") || "[]");
@@ -727,7 +748,11 @@
 
     const drawerBackdrop = document.getElementById("drawerBackdrop");
     const sideDrawer = document.getElementById("sideDrawer");
+    const mainTopbar = document.getElementById("mainTopbar");
     const welcomeScreen = document.getElementById("welcomeScreen");
+    const loginForm = document.getElementById("loginForm");
+    const studentNameInput = document.getElementById("studentNameInput");
+    const studentBadge = document.getElementById("studentBadge");
     const trackScreen = document.getElementById("trackScreen");
     const electiveBox = document.getElementById("electiveBox");
     const electiveGrid = document.getElementById("electiveGrid");
@@ -756,7 +781,12 @@
     const waHelpLink = document.getElementById("waHelpLink");
     const reportIssueLink = document.getElementById("reportIssueLink");
 
+    if (studentName) {
+      studentNameInput.value = studentName;
+    }
+
     function openDrawer() {
+      if (!isLoggedIn) return;
       sideDrawer.classList.remove("hidden");
       drawerBackdrop.classList.remove("hidden");
     }
@@ -770,7 +800,8 @@
       const trackLabel = track === "science" ? "علمي" : track === "arts" ? "أدبي" : "غير محدد";
       const extra = track === "science" ? ` (الاختيارية: ${elective})` : "";
       const subjPart = activeSubject ? ` - المادة: ${activeSubject}` : "";
-      const msg = `مرحباً، أحتاج مساعدة في منصة أبطال الشهادة السودانية. المسار: ${trackLabel}${extra}${subjPart}`;
+      const who = studentName ? ` - الطالب: ${studentName}` : "";
+      const msg = `مرحباً، أحتاج مساعدة في منصة أبطال الشهادة السودانية${who}. المسار: ${trackLabel}${extra}${subjPart}`;
       waHelpLink.href = `https://wa.me/${WA_PHONE}?text=${encodeURIComponent(msg)}`;
 
       const reportMsg = `مرحباً، أريد الإبلاغ عن مشكلة أو إرسال اقتراح بخصوص منصة أبطال الشهادة السودانية.`;
@@ -855,7 +886,7 @@
               <strong>${item.title}</strong>
               <div class="status-ready">متوفر</div>
             </div>
-            <a class="btn btn-green" href="${item.file}" target="_blank" rel="noopener noreferrer">فتح الملف</a>
+            <a class="btn btn-gold" style="padding: 9px 16px; font-size: 0.9rem;" href="${item.file}" target="_blank" rel="noopener noreferrer">فتح الملف</a>
           `;
         } else {
           const reqMsg = encodeURIComponent(
@@ -885,7 +916,7 @@
                 <strong>${book.title}</strong>
                 <div class="muted">${subj}</div>
               </div>
-              <a class="btn btn-green" href="${book.file}" target="_blank" rel="noopener noreferrer">فتح الكتاب</a>
+              <a class="btn btn-gold" style="padding: 9px 16px; font-size: 0.9rem;" href="${book.file}" target="_blank" rel="noopener noreferrer">فتح الكتاب</a>
             `;
           } else {
             const reqMsg = encodeURIComponent(
@@ -965,7 +996,7 @@
         row.className = "file-item";
         row.innerHTML = `
           <div><strong>${subj}</strong></div>
-          <button class="btn btn-green" type="button">فتح المادة</button>
+          <button class="btn btn-gold" style="padding: 9px 16px; font-size: 0.9rem;" type="button">فتح المادة</button>
         `;
         row.querySelector("button").onclick = () => {
           activeSubject = subj;
@@ -979,7 +1010,6 @@
 
     function updateDrawerActive() {
       const navMap = {
-        home: "home",
         track: "home",
         subjects: "home",
         detail: "home",
@@ -1001,6 +1031,7 @@
       updateDrawerActive();
 
       [
+        mainTopbar,
         welcomeScreen,
         trackScreen,
         electiveBox,
@@ -1014,6 +1045,15 @@
         savedScreen
       ].forEach((el) => el.classList.add("hidden"));
 
+      // لا يظهر أي محتوى داخلي قبل الضغط على دخول
+      if (!isLoggedIn) {
+        closeDrawer();
+        welcomeScreen.classList.remove("hidden");
+        return;
+      }
+
+      mainTopbar.classList.remove("hidden");
+      studentBadge.textContent = studentName ? `الطالب: ${studentName}` : "تم الدخول";
       trackBadge.textContent =
         track === "science"
           ? `المسار: علمي (${elective})`
@@ -1021,10 +1061,6 @@
           ? "المسار: أدبي"
           : "المسار: غير محدد";
 
-      if (view === "home") {
-        welcomeScreen.classList.remove("hidden");
-        return;
-      }
       if (view === "library") {
         renderAllBooks();
         allBooksScreen.classList.remove("hidden");
@@ -1071,6 +1107,24 @@
       }
     }
 
+    loginForm.onsubmit = (e) => {
+      e.preventDefault();
+      studentName = studentNameInput.value.trim();
+      if (studentName) {
+        localStorage.setItem("sch_student", studentName);
+      }
+      isLoggedIn = true;
+      view = track ? "subjects" : "track";
+      render();
+    };
+
+    document.getElementById("logoutBtn").onclick = () => {
+      isLoggedIn = false;
+      activeSubject = null;
+      closeDrawer();
+      render();
+    };
+
     document.getElementById("openDrawerBtn").onclick = openDrawer;
     drawerBackdrop.onclick = closeDrawer;
 
@@ -1101,11 +1155,6 @@
       } else {
         alert("رابط المنصة: " + SITE_URL);
       }
-    };
-
-    document.getElementById("enterPortalBtn").onclick = () => {
-      view = track ? "subjects" : "track";
-      render();
     };
 
     document.getElementById("chooseScienceBtn").onclick = () => {
