@@ -13,6 +13,8 @@
       --muted: #526b82;
       --blue: #1565c0;
       --blue-dark: #0d47a1;
+      --gold: #d4a017;
+      --gold-soft: #fff9e6;
       --green: #1ea653;
       --green-dark: #15803d;
       --border: #d6e4f0;
@@ -38,24 +40,59 @@
       padding: 16px;
     }
 
-    .welcome-card {
-      background: linear-gradient(135deg, var(--blue), var(--blue-dark));
-      color: #ffffff;
-      border-radius: 18px;
-      padding: 24px 20px;
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
       margin-bottom: 16px;
-      box-shadow: 0 8px 24px rgba(21, 101, 192, 0.16);
+      box-shadow: 0 2px 10px rgba(15, 41, 66, 0.04);
     }
 
-    .welcome-card h1 {
-      font-size: 1.55rem;
-      margin-bottom: 8px;
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
 
-    .welcome-card p {
-      color: #e3f2fd;
-      font-size: 0.98rem;
-      margin-bottom: 16px;
+    .menu-toggle {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--blue-dark);
+      font-size: 1.25rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .menu-toggle:hover {
+      border-color: var(--blue);
+    }
+
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--blue-dark);
+    }
+
+    .badge {
+      background: var(--surface-soft);
+      color: var(--blue-dark);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
     }
 
     .btn {
@@ -64,7 +101,7 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 10px 15px;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       font-weight: 600;
       cursor: pointer;
       text-decoration: none;
@@ -103,27 +140,24 @@
       color: #ffffff;
     }
 
-    .topbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      justify-content: space-between;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 14px;
+    .welcome-card {
+      background: linear-gradient(135deg, var(--blue), var(--blue-dark));
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 24px 20px;
       margin-bottom: 16px;
+      box-shadow: 0 8px 24px rgba(21, 101, 192, 0.16);
     }
 
-    .badge {
-      background: var(--surface-soft);
-      color: var(--blue-dark);
-      border: 1px solid var(--border);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.88rem;
-      font-weight: 600;
+    .welcome-card h1 {
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+    }
+
+    .welcome-card p {
+      color: #e3f2fd;
+      font-size: 0.98rem;
+      margin-bottom: 16px;
     }
 
     .panel {
@@ -137,13 +171,13 @@
 
     .panel h2 {
       color: var(--blue-dark);
-      font-size: 1.18rem;
+      font-size: 1.15rem;
       margin-bottom: 10px;
     }
 
     .muted {
       color: var(--muted);
-      font-size: 0.92rem;
+      font-size: 0.9rem;
     }
 
     .grid-2 {
@@ -162,7 +196,7 @@
       background: var(--surface-soft);
       border: 2px solid var(--border);
       border-radius: 14px;
-      padding: 18px;
+      padding: 16px;
       text-align: right;
       cursor: pointer;
       color: var(--text);
@@ -177,23 +211,25 @@
 
     .track-card strong {
       color: var(--blue-dark);
-      font-size: 1.12rem;
+      font-size: 1.08rem;
       display: block;
       margin-bottom: 4px;
     }
 
-    .search-box {
+    .search-box,
+    .text-input {
       width: 100%;
       background: var(--surface-soft);
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 12px 14px;
+      padding: 11px 14px;
       font-size: 0.95rem;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
-    .search-box:focus {
+    .search-box:focus,
+    .text-input:focus {
       outline: none;
       border-color: var(--blue);
       background: var(--surface);
@@ -202,11 +238,11 @@
     .subject-btn {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-right: 5px solid var(--blue);
+      border-right: 5px solid var(--green);
       border-radius: 12px;
-      padding: 15px 14px;
+      padding: 14px;
       color: var(--text);
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 700;
       text-align: right;
       cursor: pointer;
@@ -219,7 +255,31 @@
     .subject-btn:hover {
       background: var(--surface-soft);
       border-color: var(--blue);
-      border-right-color: var(--green);
+    }
+
+    /* تمييز أول مادتين في القسم العلمي: ذهبية ثم زرقاء */
+    .subject-btn.sci-gold {
+      background: var(--gold-soft);
+      border-color: #edd282;
+      border-right: 6px solid var(--gold);
+      color: #5c4300;
+    }
+
+    .subject-btn.sci-gold .subject-tag {
+      background: #fef0c2;
+      color: #7a5800;
+    }
+
+    .subject-btn.sci-blue {
+      background: #e8f2fd;
+      border-color: #9ec5f0;
+      border-right: 6px solid var(--blue);
+      color: var(--blue-dark);
+    }
+
+    .subject-btn.sci-blue .subject-tag {
+      background: #d0e5fc;
+      color: var(--blue-dark);
     }
 
     .subject-tag {
@@ -288,7 +348,99 @@
       display: none !important;
     }
 
-    /* زر المساعدة العائم بالأسفل */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 41, 66, 0.42);
+      z-index: 1100;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(84vw, 330px);
+      height: 100vh;
+      background: var(--surface);
+      z-index: 1200;
+      display: flex;
+      flex-direction: column;
+      box-shadow: -8px 0 28px rgba(15, 41, 66, 0.18);
+      overflow-y: auto;
+    }
+
+    .drawer-header {
+      background: linear-gradient(135deg, var(--blue), var(--blue-dark));
+      color: #ffffff;
+      padding: 20px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .drawer-logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--green);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .drawer-nav {
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .drawer-item {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 14px;
+      text-align: right;
+      color: var(--text);
+      font-size: 0.96rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .drawer-item:hover {
+      background: var(--surface-soft);
+    }
+
+    .drawer-item.active {
+      background: #e6f1fc;
+      color: var(--blue-dark);
+      font-weight: 700;
+    }
+
+    .drawer-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 8px 14px;
+    }
+
+    .drawer-footer {
+      margin-top: auto;
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
     .wa-float-wrap {
       position: fixed;
       bottom: 18px;
@@ -317,38 +469,69 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.25rem;
+      font-size: 1.15rem;
       font-weight: 800;
       flex-shrink: 0;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <!-- شاشة البداية: رسالة الترحيب ودخول فوري -->
-    <section id="welcomeScreen" class="welcome-card">
-      <h1>مرحباً بك في منصة أبطال الشهادة السودانية</h1>
-      <p>أهلاً بك! هنا تجد امتحانات الشهادة السودانية، وحلول الامتحانات، والكتب المدرسية للمسارين العلمي والأدبي بكل سهولة.</p>
-      <button id="enterPortalBtn" class="btn btn-enter" type="button">دخول</button>
-    </section>
+  <div id="drawerBackdrop" class="drawer-backdrop hidden"></div>
 
-    <!-- شريط التنقل العلوي -->
-    <div id="mainTopbar" class="topbar hidden">
-      <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
-        <span id="trackBadge" class="badge">المسار: غير محدد</span>
-        <button id="changeTrackBtn" class="btn" type="button">تغيير المسار</button>
-        <button id="allBooksBtn" class="btn btn-blue" type="button">جميع الكتب</button>
+  <aside id="sideDrawer" class="drawer hidden" aria-label="القائمة الرئيسية">
+    <div class="drawer-header">
+      <span class="drawer-logo">SCH</span>
+      <div>
+        <div style="font-weight: 800; font-size: 1.05rem;">أبطال الشهادة السودانية</div>
+        <div style="font-size: 0.85rem; color: #e3f2fd;">زادك إلى التفوق</div>
       </div>
     </div>
 
-    <!-- اختيار المسار (علمي أم أدبي) -->
+    <div class="drawer-nav">
+      <button class="drawer-item active" data-nav="home" type="button">🏠 الرئيسية</button>
+      <button class="drawer-item" data-nav="library" type="button">📚 المكتبة</button>
+      <button class="drawer-item" data-nav="quizzes" type="button">✅ الاختبارات</button>
+      <button class="drawer-item" data-nav="challenges" type="button">🏆 التحديات</button>
+      <button class="drawer-item" data-nav="plan" type="button">📅 خطتي</button>
+
+      <div class="drawer-divider"></div>
+
+      <button class="drawer-item" data-nav="search" type="button">🔍 البحث</button>
+      <button class="drawer-item" data-nav="saved" type="button">🔖 المحفوظات</button>
+      <button class="drawer-item" id="shareAppBtn" type="button">🔗 شارك التطبيق</button>
+      <a class="drawer-item" id="reportIssueLink" target="_blank" rel="noopener noreferrer" href="#">✉️ أبلغ عن مشكلة أو اقتراح</a>
+    </div>
+
+    <div class="drawer-footer">
+      أبطال الشهادة السودانية • منصة طلابية
+    </div>
+  </aside>
+
+  <div class="container">
+    <div id="mainTopbar" class="topbar">
+      <div class="brand-group">
+        <button id="openDrawerBtn" class="menu-toggle" type="button" aria-label="فتح القائمة">☰</button>
+        <span class="brand-title">أبطال الشهادة السودانية</span>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+        <span id="trackBadge" class="badge">المسار: غير محدد</span>
+        <button id="changeTrackBtn" class="btn" type="button">تغيير المسار</button>
+      </div>
+    </div>
+
+    <section id="welcomeScreen" class="welcome-card">
+      <h1>مرحباً بك في منصة أبطال الشهادة السودانية</h1>
+      <p>أهلاً بك! هنا تجد امتحانات الشهادة السودانية، وحلول الامتحانات، والكتب المدرسية، وخطتك الدراسية للمسارين العلمي والأدبي بكل سهولة.</p>
+      <button id="enterPortalBtn" class="btn btn-enter" type="button">دخول</button>
+    </section>
+
     <section id="trackScreen" class="panel hidden">
       <h2>اختر مسارك الدراسي</h2>
       <p class="muted" style="margin-bottom: 14px;">بمجرد اختيار المسار ستظهر لك جميع المواد مباشرة.</p>
       <div class="grid-2">
         <button id="chooseScienceBtn" class="track-card" type="button">
           <strong>القسم العلمي</strong>
-          <span class="muted">اختياري (حاسوب، هندسية، أحياء) + رياضيات، إنجليزي، عربي، تربية إسلامية</span>
+          <span class="muted">الفيزياء، الكيمياء، الرياضيات، إنجليزي، عربي، تربية إسلامية + اختياري (حاسوب، هندسية، أحياء)</span>
         </button>
         <button id="chooseArtsBtn" class="track-card" type="button">
           <strong>القسم الأدبي</strong>
@@ -357,25 +540,25 @@
       </div>
     </section>
 
-    <!-- اختيار المادة الاختيارية للعلمي وعرض كل المواد مباشرة -->
     <section id="electiveBox" class="panel hidden">
       <h2>المادة الاختيارية للقسم العلمي</h2>
       <p class="muted" style="margin-bottom: 10px;">اختر مادتك الاختيارية لتظهر ضمن موادك فوراً:</p>
       <div id="electiveGrid" class="grid-3"></div>
     </section>
 
-    <!-- عرض كل مواد المسار -->
     <section id="subjectsScreen" class="panel hidden">
       <h2 id="subjectsTitle">مواد المسار</h2>
       <input id="searchInput" class="search-box" type="search" placeholder="ابحث عن مادة..." />
       <div id="subjectsGrid" class="grid-2"></div>
     </section>
 
-    <!-- تفاصيل المادة (الامتحانات، حلول الامتحانات، الكتب) -->
     <section id="subjectDetailScreen" class="panel hidden">
       <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;">
         <h2 id="subjectDetailTitle" style="margin-bottom: 0;">المادة</h2>
-        <button id="backSubjectsBtn" class="btn" type="button">العودة للمواد</button>
+        <div style="display: flex; gap: 8px;">
+          <button id="toggleSaveSubjectBtn" class="btn" type="button">حفظ المادة</button>
+          <button id="backSubjectsBtn" class="btn" type="button">العودة للمواد</button>
+        </div>
       </div>
       <div class="tabs" id="tabsBar">
         <button class="tab-btn active" data-tab="exams" type="button">الامتحانات</button>
@@ -385,23 +568,70 @@
       <div id="filesList" class="file-list"></div>
     </section>
 
-    <!-- قسم جميع الكتب -->
     <section id="allBooksScreen" class="panel hidden">
       <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;">
-        <h2 style="margin-bottom: 0;">جميع الكتب المدرسية</h2>
-        <button id="backFromBooksBtn" class="btn" type="button">العودة</button>
+        <h2 style="margin-bottom: 0;">المكتبة — جميع الكتب المدرسية</h2>
+        <button id="backFromBooksBtn" class="btn" type="button">العودة للمواد</button>
       </div>
       <div id="allBooksList" class="file-list"></div>
     </section>
+
+    <section id="quizzesScreen" class="panel hidden">
+      <h2>الاختبارات</h2>
+      <p class="muted" style="margin-bottom: 12px;">تدرب على نماذج الامتحانات وحلولها حسب مادتك.</p>
+      <div class="file-list">
+        <div class="file-item">
+          <div>
+            <strong>اختبار سريع في مواد المسار</strong>
+            <div class="muted">اختر مادتك وابدأ مراجعة الامتحانات والحلول</div>
+          </div>
+          <button id="goToSubjectsFromQuiz" class="btn btn-blue" type="button">استعراض المواد</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="challengesScreen" class="panel hidden">
+      <h2>التحديات</h2>
+      <p class="muted" style="margin-bottom: 12px;">تحديات يومية بسيطة للمراجعة والالتزام.</p>
+      <div class="file-list">
+        <div class="file-item">
+          <div>
+            <strong>تحدي اليوم: مراجعة درس أو حل امتحان واحد</strong>
+            <div class="status-ready">متاح للبدء الآن</div>
+          </div>
+          <button id="goToPlanFromChallenge" class="btn btn-green" type="button">إضافة في خطتي</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="planScreen" class="panel hidden">
+      <h2>خطتي الدراسية</h2>
+      <p class="muted" style="margin-bottom: 12px;">أضف مهامك اليومية للمذاكرة وسيتم حفظها في جهازك.</p>
+      <form id="planForm" style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px;">
+        <input id="planInput" class="text-input" style="margin-bottom: 0; flex: 1; min-width: 200px;" type="text" placeholder="مثال: مراجعة الفيزياء أو الكيمياء..." required />
+        <button class="btn btn-green" type="submit">إضافة</button>
+      </form>
+      <div id="planList" class="file-list"></div>
+    </section>
+
+    <section id="globalSearchScreen" class="panel hidden">
+      <h2>البحث في المواد والكتب</h2>
+      <input id="globalSearchInput" class="search-box" type="search" placeholder="اكتب اسم المادة أو الكتاب..." />
+      <div id="globalSearchResults" class="file-list"></div>
+    </section>
+
+    <section id="savedScreen" class="panel hidden">
+      <h2>المحفوظات</h2>
+      <div id="savedList" class="file-list"></div>
+    </section>
   </div>
 
-  <!-- زر المساعدة الدائري بالأسفل -->
   <a
     id="waHelpLink"
     class="wa-float-wrap"
     target="_blank"
     rel="noopener noreferrer"
-    href="https://wa.me/249114805057?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D9%85%D8%B3%D8%A7%D8%B9%D8%AF%D8%A9%20%D9%81%D9%8A%20%D9%85%D9%86%D8%B5%D8%A9%20%D8%A3%D8%A8%D8%B7%D8%A7%D9%84%20%D8%A7%D9%84%D8%B4%D9%87%D8%A7%D8%AF%D8%A9%20%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A%D8%A9."
+    href="https://wa.me/249114805057"
   >
     <span class="wa-circle">WA</span>
     <span>مساعدة</span>
@@ -409,22 +639,18 @@
 
   <script>
     const WA_PHONE = "249114805057";
+    const SITE_URL = "https://mohammed0992160-bot.github.io/sudan-certificate-heroes/";
 
     const LIBRARY_DATA = {
-      "الحاسوب": {
-        exams: [{ title: "امتحان الحاسوب - نموذج", file: "" }],
-        solutions: [{ title: "حلول امتحان الحاسوب", file: "" }],
-        books: [{ title: "كتاب الحاسوب", file: "" }]
+      "الفيزياء": {
+        exams: [{ title: "امتحان الفيزياء - نموذج", file: "" }],
+        solutions: [{ title: "حلول امتحان الفيزياء", file: "" }],
+        books: [{ title: "كتاب الفيزياء", file: "" }]
       },
-      "العلوم الهندسية": {
-        exams: [{ title: "امتحان العلوم الهندسية - نموذج", file: "" }],
-        solutions: [{ title: "حلول امتحان العلوم الهندسية", file: "" }],
-        books: [{ title: "كتاب العلوم الهندسية", file: "" }]
-      },
-      "الأحياء": {
-        exams: [{ title: "امتحان الأحياء - نموذج", file: "" }],
-        solutions: [{ title: "حلول امتحان الأحياء", file: "" }],
-        books: [{ title: "كتاب الأحياء", file: "" }]
+      "الكيمياء": {
+        exams: [{ title: "امتحان الكيمياء - نموذج", file: "" }],
+        solutions: [{ title: "حلول امتحان الكيمياء", file: "" }],
+        books: [{ title: "كتاب الكيمياء", file: "" }]
       },
       "الرياضيات": {
         exams: [{ title: "امتحان الرياضيات - نموذج", file: "" }],
@@ -446,6 +672,21 @@
         solutions: [{ title: "حلول امتحان التربية الإسلامية", file: "" }],
         books: [{ title: "كتاب التربية الإسلامية", file: "" }]
       },
+      "الحاسوب": {
+        exams: [{ title: "امتحان الحاسوب - نموذج", file: "" }],
+        solutions: [{ title: "حلول امتحان الحاسوب", file: "" }],
+        books: [{ title: "كتاب الحاسوب", file: "" }]
+      },
+      "العلوم الهندسية": {
+        exams: [{ title: "امتحان العلوم الهندسية - نموذج", file: "" }],
+        solutions: [{ title: "حلول امتحان العلوم الهندسية", file: "" }],
+        books: [{ title: "كتاب العلوم الهندسية", file: "" }]
+      },
+      "الأحياء": {
+        exams: [{ title: "امتحان الأحياء - نموذج", file: "" }],
+        solutions: [{ title: "حلول امتحان الأحياء", file: "" }],
+        books: [{ title: "كتاب الأحياء", file: "" }]
+      },
       "التاريخ": {
         exams: [{ title: "امتحان التاريخ - نموذج", file: "" }],
         solutions: [{ title: "حلول امتحان التاريخ", file: "" }],
@@ -463,8 +704,9 @@
       }
     };
 
-    const SCIENCE_ELECTIVES = ["الحاسوب", "العلوم الهندسية", "الأحياء"];
+    const SCIENCE_FIRST_TWO = ["الفيزياء", "الكيمياء"];
     const SCIENCE_OTHERS = ["الرياضيات", "اللغة الإنجليزية", "اللغة العربية", "التربية الإسلامية"];
+    const SCIENCE_ELECTIVES = ["الحاسوب", "العلوم الهندسية", "الأحياء"];
     const ARTS_SUBJECTS = [
       "التاريخ",
       "الجغرافيا",
@@ -475,14 +717,17 @@
       "اللغة الإنجليزية"
     ];
 
-    let view = "welcome"; // welcome | track | subjects | detail | books
+    let view = "home";
     let track = localStorage.getItem("sch_track") || null;
     let elective = localStorage.getItem("sch_elective") || "الأحياء";
+    let savedSubjects = JSON.parse(localStorage.getItem("sch_saved") || "[]");
+    let planItems = JSON.parse(localStorage.getItem("sch_plan") || "[]");
     let activeSubject = null;
     let activeTab = "exams";
 
+    const drawerBackdrop = document.getElementById("drawerBackdrop");
+    const sideDrawer = document.getElementById("sideDrawer");
     const welcomeScreen = document.getElementById("welcomeScreen");
-    const mainTopbar = document.getElementById("mainTopbar");
     const trackScreen = document.getElementById("trackScreen");
     const electiveBox = document.getElementById("electiveBox");
     const electiveGrid = document.getElementById("electiveGrid");
@@ -491,12 +736,35 @@
     const subjectsGrid = document.getElementById("subjectsGrid");
     const subjectDetailScreen = document.getElementById("subjectDetailScreen");
     const subjectDetailTitle = document.getElementById("subjectDetailTitle");
+    const toggleSaveSubjectBtn = document.getElementById("toggleSaveSubjectBtn");
     const filesList = document.getElementById("filesList");
     const allBooksScreen = document.getElementById("allBooksScreen");
     const allBooksList = document.getElementById("allBooksList");
+    const quizzesScreen = document.getElementById("quizzesScreen");
+    const challengesScreen = document.getElementById("challengesScreen");
+    const planScreen = document.getElementById("planScreen");
+    const planForm = document.getElementById("planForm");
+    const planInput = document.getElementById("planInput");
+    const planList = document.getElementById("planList");
+    const globalSearchScreen = document.getElementById("globalSearchScreen");
+    const globalSearchInput = document.getElementById("globalSearchInput");
+    const globalSearchResults = document.getElementById("globalSearchResults");
+    const savedScreen = document.getElementById("savedScreen");
+    const savedList = document.getElementById("savedList");
     const trackBadge = document.getElementById("trackBadge");
     const searchInput = document.getElementById("searchInput");
     const waHelpLink = document.getElementById("waHelpLink");
+    const reportIssueLink = document.getElementById("reportIssueLink");
+
+    function openDrawer() {
+      sideDrawer.classList.remove("hidden");
+      drawerBackdrop.classList.remove("hidden");
+    }
+
+    function closeDrawer() {
+      sideDrawer.classList.add("hidden");
+      drawerBackdrop.classList.add("hidden");
+    }
 
     function updateWhatsApp() {
       const trackLabel = track === "science" ? "علمي" : track === "arts" ? "أدبي" : "غير محدد";
@@ -504,17 +772,22 @@
       const subjPart = activeSubject ? ` - المادة: ${activeSubject}` : "";
       const msg = `مرحباً، أحتاج مساعدة في منصة أبطال الشهادة السودانية. المسار: ${trackLabel}${extra}${subjPart}`;
       waHelpLink.href = `https://wa.me/${WA_PHONE}?text=${encodeURIComponent(msg)}`;
+
+      const reportMsg = `مرحباً، أريد الإبلاغ عن مشكلة أو إرسال اقتراح بخصوص منصة أبطال الشهادة السودانية.`;
+      reportIssueLink.href = `https://wa.me/${WA_PHONE}?text=${encodeURIComponent(reportMsg)}`;
     }
 
     function getSubjects() {
       if (track === "science") {
         return [
-          { name: elective, tag: "اختيارية" },
-          ...SCIENCE_OTHERS.map((name) => ({ name, tag: "مادة" }))
+          { name: SCIENCE_FIRST_TWO[0], tag: "مادة", special: "sci-gold" },
+          { name: SCIENCE_FIRST_TWO[1], tag: "مادة", special: "sci-blue" },
+          ...SCIENCE_OTHERS.map((name) => ({ name, tag: "مادة", special: "" })),
+          { name: elective, tag: "اختيارية", special: "" }
         ];
       }
       if (track === "arts") {
-        return ARTS_SUBJECTS.map((name) => ({ name, tag: "مادة" }));
+        return ARTS_SUBJECTS.map((name) => ({ name, tag: "مادة", special: "" }));
       }
       return [];
     }
@@ -548,7 +821,7 @@
       list.forEach((item) => {
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "subject-btn";
+        btn.className = `subject-btn ${item.special || ""}`.trim();
         btn.innerHTML = `<span>${item.name}</span><span class="subject-tag">${item.tag}</span>`;
         btn.onclick = () => {
           activeSubject = item.name;
@@ -563,6 +836,9 @@
     function renderDetail() {
       if (!activeSubject) return;
       subjectDetailTitle.textContent = activeSubject;
+      const isSaved = savedSubjects.includes(activeSubject);
+      toggleSaveSubjectBtn.textContent = isSaved ? "محفوظة ✓" : "حفظ المادة";
+
       document.querySelectorAll("#tabsBar .tab-btn").forEach((b) => {
         b.classList.toggle("active", b.dataset.tab === activeTab);
       });
@@ -628,23 +904,116 @@
       });
     }
 
-    function render() {
-      updateWhatsApp();
-
-      welcomeScreen.classList.add("hidden");
-      mainTopbar.classList.add("hidden");
-      trackScreen.classList.add("hidden");
-      electiveBox.classList.add("hidden");
-      subjectsScreen.classList.add("hidden");
-      subjectDetailScreen.classList.add("hidden");
-      allBooksScreen.classList.add("hidden");
-
-      if (view === "welcome") {
-        welcomeScreen.classList.remove("hidden");
+    function renderPlan() {
+      planList.innerHTML = "";
+      if (!planItems.length) {
+        planList.innerHTML = `<div class="muted">لا توجد مهام في خطتك بعد. أضف أول مهمة بالأعلى.</div>`;
         return;
       }
+      planItems.forEach((task, idx) => {
+        const row = document.createElement("div");
+        row.className = "file-item";
+        row.innerHTML = `
+          <div><strong>${task}</strong></div>
+          <button class="btn" type="button" data-del="${idx}">حذف</button>
+        `;
+        row.querySelector("[data-del]").onclick = () => {
+          planItems.splice(idx, 1);
+          localStorage.setItem("sch_plan", JSON.stringify(planItems));
+          renderPlan();
+        };
+        planList.appendChild(row);
+      });
+    }
 
-      mainTopbar.classList.remove("hidden");
+    function renderGlobalSearch() {
+      const q = globalSearchInput.value.trim().toLowerCase();
+      const allNames = Object.keys(LIBRARY_DATA).filter((name) => name.toLowerCase().includes(q));
+      globalSearchResults.innerHTML = "";
+      if (!allNames.length) {
+        globalSearchResults.innerHTML = `<div class="muted">لا توجد نتائج مطابقة.</div>`;
+        return;
+      }
+      allNames.forEach((subj) => {
+        const row = document.createElement("div");
+        row.className = "file-item";
+        row.innerHTML = `
+          <div>
+            <strong>${subj}</strong>
+            <div class="muted">امتحانات • حلول • كتب</div>
+          </div>
+          <button class="btn btn-blue" type="button">فتح المادة</button>
+        `;
+        row.querySelector("button").onclick = () => {
+          activeSubject = subj;
+          activeTab = "exams";
+          view = "detail";
+          render();
+        };
+        globalSearchResults.appendChild(row);
+      });
+    }
+
+    function renderSaved() {
+      savedList.innerHTML = "";
+      if (!savedSubjects.length) {
+        savedList.innerHTML = `<div class="muted">لم تقم بحفظ أي مادة بعد. افتح أي مادة واضغط «حفظ المادة».</div>`;
+        return;
+      }
+      savedSubjects.forEach((subj) => {
+        const row = document.createElement("div");
+        row.className = "file-item";
+        row.innerHTML = `
+          <div><strong>${subj}</strong></div>
+          <button class="btn btn-green" type="button">فتح المادة</button>
+        `;
+        row.querySelector("button").onclick = () => {
+          activeSubject = subj;
+          activeTab = "exams";
+          view = "detail";
+          render();
+        };
+        savedList.appendChild(row);
+      });
+    }
+
+    function updateDrawerActive() {
+      const navMap = {
+        home: "home",
+        track: "home",
+        subjects: "home",
+        detail: "home",
+        library: "library",
+        quizzes: "quizzes",
+        challenges: "challenges",
+        plan: "plan",
+        search: "search",
+        saved: "saved"
+      };
+      const current = navMap[view] || "home";
+      document.querySelectorAll(".drawer-item[data-nav]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.nav === current);
+      });
+    }
+
+    function render() {
+      updateWhatsApp();
+      updateDrawerActive();
+
+      [
+        welcomeScreen,
+        trackScreen,
+        electiveBox,
+        subjectsScreen,
+        subjectDetailScreen,
+        allBooksScreen,
+        quizzesScreen,
+        challengesScreen,
+        planScreen,
+        globalSearchScreen,
+        savedScreen
+      ].forEach((el) => el.classList.add("hidden"));
+
       trackBadge.textContent =
         track === "science"
           ? `المسار: علمي (${elective})`
@@ -652,22 +1021,46 @@
           ? "المسار: أدبي"
           : "المسار: غير محدد";
 
-      if (view === "books") {
+      if (view === "home") {
+        welcomeScreen.classList.remove("hidden");
+        return;
+      }
+      if (view === "library") {
         renderAllBooks();
         allBooksScreen.classList.remove("hidden");
         return;
       }
-
+      if (view === "quizzes") {
+        quizzesScreen.classList.remove("hidden");
+        return;
+      }
+      if (view === "challenges") {
+        challengesScreen.classList.remove("hidden");
+        return;
+      }
+      if (view === "plan") {
+        renderPlan();
+        planScreen.classList.remove("hidden");
+        return;
+      }
+      if (view === "search") {
+        renderGlobalSearch();
+        globalSearchScreen.classList.remove("hidden");
+        return;
+      }
+      if (view === "saved") {
+        renderSaved();
+        savedScreen.classList.remove("hidden");
+        return;
+      }
       if (!track || view === "track") {
         trackScreen.classList.remove("hidden");
         return;
       }
-
       if (track === "science") {
         electiveBox.classList.remove("hidden");
         renderElectives();
       }
-
       if (view === "detail" && activeSubject) {
         subjectDetailScreen.classList.remove("hidden");
         renderDetail();
@@ -677,6 +1070,38 @@
         renderSubjects();
       }
     }
+
+    document.getElementById("openDrawerBtn").onclick = openDrawer;
+    drawerBackdrop.onclick = closeDrawer;
+
+    document.querySelectorAll(".drawer-item[data-nav]").forEach((btn) => {
+      btn.onclick = () => {
+        const target = btn.dataset.nav;
+        view = target === "home" ? (track ? "subjects" : "track") : target;
+        closeDrawer();
+        render();
+      };
+    });
+
+    document.getElementById("shareAppBtn").onclick = async () => {
+      closeDrawer();
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: "أبطال الشهادة السودانية",
+            text: "منصة أبطال الشهادة السودانية للامتحانات والحلول والكتب المدرسية",
+            url: SITE_URL
+          });
+          return;
+        } catch (e) {}
+      }
+      if (navigator.clipboard) {
+        await navigator.clipboard.writeText(SITE_URL);
+        alert("تم نسخ رابط المنصة: " + SITE_URL);
+      } else {
+        alert("رابط المنصة: " + SITE_URL);
+      }
+    };
 
     document.getElementById("enterPortalBtn").onclick = () => {
       view = track ? "subjects" : "track";
@@ -711,6 +1136,42 @@
       render();
     };
 
+    document.getElementById("backFromBooksBtn").onclick = () => {
+      view = track ? "subjects" : "track";
+      render();
+    };
+
+    document.getElementById("goToSubjectsFromQuiz").onclick = () => {
+      view = track ? "subjects" : "track";
+      render();
+    };
+
+    document.getElementById("goToPlanFromChallenge").onclick = () => {
+      view = "plan";
+      render();
+    };
+
+    toggleSaveSubjectBtn.onclick = () => {
+      if (!activeSubject) return;
+      if (savedSubjects.includes(activeSubject)) {
+        savedSubjects = savedSubjects.filter((s) => s !== activeSubject);
+      } else {
+        savedSubjects.push(activeSubject);
+      }
+      localStorage.setItem("sch_saved", JSON.stringify(savedSubjects));
+      renderDetail();
+    };
+
+    planForm.onsubmit = (e) => {
+      e.preventDefault();
+      const val = planInput.value.trim();
+      if (!val) return;
+      planItems.unshift(val);
+      localStorage.setItem("sch_plan", JSON.stringify(planItems));
+      planInput.value = "";
+      renderPlan();
+    };
+
     document.querySelectorAll("#tabsBar .tab-btn").forEach((btn) => {
       btn.onclick = () => {
         activeTab = btn.dataset.tab;
@@ -718,17 +1179,8 @@
       };
     });
 
-    document.getElementById("allBooksBtn").onclick = () => {
-      view = "books";
-      render();
-    };
-
-    document.getElementById("backFromBooksBtn").onclick = () => {
-      view = track ? "subjects" : "track";
-      render();
-    };
-
     searchInput.oninput = () => renderSubjects();
+    globalSearchInput.oninput = () => renderGlobalSearch();
 
     render();
   </script>
