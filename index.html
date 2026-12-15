@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أبطال الشهادة السودانية</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: Tahoma, Arial, sans-serif;
+            background: #141714;
+            color: #fefce8;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 660px;
+            margin: 0 auto;
+        }
+        header {
+            text-align: center;
+            padding: 20px 16px;
+            background: linear-gradient(135deg, #14532d 0%, #7f1d1d 55%, #713f12 100%);
+            border-radius: 18px;
+            border: 2px solid #facc15;
+            margin-bottom: 18px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+        }
+        header h1 {
+            margin: 0 0 8px;
+            font-size: 25px;
+            color: #fde047;
+        }
+        .welcome-msg {
+            margin: 0;
+            font-size: 15px;
+            color: #fef9c3;
+            line-height: 1.7;
+        }
+        .search-box {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 12px;
+            border: 1.5px solid #eab308;
+            background: #1e241e;
+            color: #fefce8;
+            font-size: 15px;
+            margin-bottom: 18px;
+            outline: none;
+        }
+        .search-box::placeholder {
+            color: #d6d3d1;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .subj-btn {
+            background: #1a241d;
+            border: 1.5px solid #22c55e;
+            border-bottom: 4px solid #ef4444;
+            border-radius: 14px;
+            padding: 18px 12px;
+            color: #fde047;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .subj-btn:hover {
+            background: #166534;
+            border-color: #facc15;
+            color: #ffffff;
+        }
+        .section-box {
+            background: #1b211c;
+            border: 1.5px solid #eab308;
+            border-radius: 16px;
+            padding: 18px;
+            margin-bottom: 18px;
+        }
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #3f3f46;
+            gap: 10px;
+        }
+        .section-header h2 {
+            margin: 0;
+            font-size: 20px;
+            color: #fde047;
+        }
+        .back-btn {
+            background: #dc2626;
+            color: #ffffff;
+            border: 1px solid #fca5a5;
+            border-radius: 10px;
+            padding: 8px 14px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .back-btn:hover {
+            background: #b91c1c;
+        }
+        .file-card {
+            display: block;
+            text-decoration: none;
+            background: #121813;
+            border: 1px solid #22c55e;
+            border-right: 4px solid #facc15;
+            color: #fef08a;
+            padding: 14px 16px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            font-weight: bold;
+            font-size: 15px;
+        }
+        .file-card:hover {
+            background: #14532d;
+            border-color: #facc15;
+            color: #ffffff;
+        }
+        .empty-msg {
+            text-align: center;
+            color: #e7e5e4;
+            padding: 18px 10px;
+            line-height: 1.7;
+        }
+        footer {
+            text-align: center;
+            padding: 16px;
+            background: #18221b;
+            border-radius: 14px;
+            border-top: 3px solid #22c55e;
+            border-bottom: 3px solid #ef4444;
+            color: #fde047;
+            font-size: 16px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>أبطال الشهادة السودانية</h1>
+            <p class="welcome-msg">مرحباً بكم في منصتنا الدراسية المخصصة لطلاب الشهادة السودانية؛ هنا تجدون الامتحانات والحلول والمواد مرتبة ليسهل عليكم الوصول والمراجعة.</p>
+        </header>
+
+        <input type="text" id="searchInput" class="search-box" placeholder="ابحث عن مادة أو ملف (مثال: كيمياء 2019، رياضيات)...">
+
+        <div id="homeView" class="grid">
+            <button class="subj-btn" onclick="openSubject('chem')">الكيمياء</button>
+            <button class="subj-btn" onclick="openSubject('math')">الرياضيات</button>
+            <button class="subj-btn" onclick="openSubject('bio')">الأحياء</button>
+            <button class="subj-btn" onclick="openSubject('phy')">الفيزياء</button>
+            <button class="subj-btn" onclick="openSubject('eng')">اللغة الإنجليزية</button>
+            <button class="subj-btn" onclick="openSubject('ara')">اللغة العربية</button>
+        </div>
+
+        <div id="subjectView" class="section-box" style="display:none;">
+            <div class="section-header">
+                <h2 id="subjectTitle">المادة</h2>
+                <button class="back-btn" onclick="goHome()">رجوع</button>
+            </div>
+            <div id="filesList"></div>
+        </div>
+
+        <footer>نتمنى لكم التوفيق</footer>
+    </div>
+
+    <script>
+        const subjects = {
+            chem: {
+                name: "الكيمياء",
+                files: [
+                    { title: "حل الكيمياء 2019", href: "حل الكيمياء 2019.pdf" },
+                    { title: "حل الكيمياء 2018", href: "حل الكيمياء 2018.pdf" },
+                    { title: "حل الكيمياء 2017", href: "حل الكيمياء 2017.pdf" },
+                    { title: "حل الكيمياء 2016", href: "حل الكيمياء 2016.pdf" },
+                    { title: "حل الكيمياء 2011", href: "حل الكيمياء 2011.pdf" },
+                    { title: "حل الكيمياء 2010", href: "حل الكيمياء 2010.pdf" },
+                    { title: "حل الكيمياء 2009", href: "حل الكيمياء 2009.pdf" },
+                    { title: "حل الكيمياء 2008", href: "حل الكيمياء 2008.pdf" },
+                    { title: "حل الكيمياء 2007", href: "حل الكيمياء 2007.pdf" },
+                    { title: "حل الكيمياء 2006", href: "حل الكيمياء 2006.pdf" }
+                ]
+            },
+            math: { name: "الرياضيات", files: [] },
+            bio:  { name: "الأحياء", files: [] },
+            phy:  { name: "الفيزياء", files: [] },
+            eng:  { name: "اللغة الإنجليزية", files: [] },
+            ara:  { name: "اللغة العربية", files: [] }
+        };
+
+        let currentSubject = null;
+
+        function openSubject(key) {
+            currentSubject = key;
+            document.getElementById("homeView").style.display = "none";
+            document.getElementById("subjectView").style.display = "block";
+            document.getElementById("subjectTitle").textContent = "ملفات " + subjects[key].name;
+            renderFiles(subjects[key].files, subjects[key].name);
+        }
+
+        function goHome() {
+            currentSubject = null;
+            document.getElementById("subjectView").style.display = "none";
+            document.getElementById("homeView").style.display = "grid";
+        }
+
+        function renderFiles(files, subjName) {
+            const box = document.getElementById("filesList");
+            if (!files.length) {
+                box.innerHTML = `<div class="empty-msg">لا توجد ملفات مضافة لقسم <b>${subjName}</b> حالياً.<br>أضف ملفات PDF الخاصة بالمادة في مجلد study وسنربطها هنا.</div>`;
+                return;
+            }
+            box.innerHTML = files.map(f => `<a class="file-card" href="${encodeURI(f.href)}">${f.title}</a>`).join("");
+        }
+
+        document.getElementById("searchInput").addEventListener("input", function () {
+            const q = this.value.trim().toLowerCase();
+            if (!q) {
+                if (currentSubject) openSubject(currentSubject);
+                else goHome();
+                return;
+            }
+            document.getElementById("homeView").style.display = "none";
+            document.getElementById("subjectView").style.display = "block";
+            document.getElementById("subjectTitle").textContent = "نتائج البحث";
+
+            const matches = [];
+            Object.entries(subjects).forEach(([key, subj]) => {
+                if (subj.name.toLowerCase().includes(q)) {
+                    subj.files.forEach(f => matches.push({ ...f, subj: subj.name }));
+                }
+                subj.files.forEach(f => {
+                    if (f.title.toLowerCase().includes(q) && !matches.some(m => m.href === f.href)) {
+                        matches.push({ ...f, subj: subj.name });
+                    }
+                });
+            });
+
+            const box = document.getElementById("filesList");
+            if (!matches.length) {
+                box.innerHTML = `<div class="empty-msg">لا توجد نتائج مطابقة لـ <b>${this.value}</b>.</div>`;
+                return;
+            }
+            box.innerHTML = matches.map(m => `<a class="file-card" href="${encodeURI(m.href)}">${m.title} — <span style="color:#d6d3d1;font-size:13px;">${m.subj}</span></a>`).join("");
+        });
+    </script>
+</body>
+</html>
