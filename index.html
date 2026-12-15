@@ -1,258 +1,658 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>أبطال الشهادة السودانية</title>
-    <style>
-        * { box-sizing: border-box; }
-        body {
-            font-family: Tahoma, Arial, sans-serif;
-            background: #141714;
-            color: #fefce8;
-            margin: 0;
-            padding: 20px;
-        }
-        .container {
-            max-width: 660px;
-            margin: 0 auto;
-        }
-        header {
-            text-align: center;
-            padding: 20px 16px;
-            background: linear-gradient(135deg, #14532d 0%, #7f1d1d 55%, #713f12 100%);
-            border-radius: 18px;
-            border: 2px solid #facc15;
-            margin-bottom: 18px;
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
-        }
-        header h1 {
-            margin: 0 0 8px;
-            font-size: 25px;
-            color: #fde047;
-        }
-        .welcome-msg {
-            margin: 0;
-            font-size: 15px;
-            color: #fef9c3;
-            line-height: 1.7;
-        }
-        .search-box {
-            width: 100%;
-            padding: 12px 16px;
-            border-radius: 12px;
-            border: 1.5px solid #eab308;
-            background: #1e241e;
-            color: #fefce8;
-            font-size: 15px;
-            margin-bottom: 18px;
-            outline: none;
-        }
-        .search-box::placeholder {
-            color: #d6d3d1;
-        }
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 12px;
-            margin-bottom: 20px;
-        }
-        .subj-btn {
-            background: #1a241d;
-            border: 1.5px solid #22c55e;
-            border-bottom: 4px solid #ef4444;
-            border-radius: 14px;
-            padding: 18px 12px;
-            color: #fde047;
-            font-size: 17px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-        .subj-btn:hover {
-            background: #166534;
-            border-color: #facc15;
-            color: #ffffff;
-        }
-        .section-box {
-            background: #1b211c;
-            border: 1.5px solid #eab308;
-            border-radius: 16px;
-            padding: 18px;
-            margin-bottom: 18px;
-        }
-        .section-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 14px;
-            padding-bottom: 10px;
-            border-bottom: 1px solid #3f3f46;
-            gap: 10px;
-        }
-        .section-header h2 {
-            margin: 0;
-            font-size: 20px;
-            color: #fde047;
-        }
-        .back-btn {
-            background: #dc2626;
-            color: #ffffff;
-            border: 1px solid #fca5a5;
-            border-radius: 10px;
-            padding: 8px 14px;
-            font-size: 14px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-        .back-btn:hover {
-            background: #b91c1c;
-        }
-        .file-card {
-            display: block;
-            text-decoration: none;
-            background: #121813;
-            border: 1px solid #22c55e;
-            border-right: 4px solid #facc15;
-            color: #fef08a;
-            padding: 14px 16px;
-            border-radius: 12px;
-            margin-bottom: 10px;
-            font-weight: bold;
-            font-size: 15px;
-        }
-        .file-card:hover {
-            background: #14532d;
-            border-color: #facc15;
-            color: #ffffff;
-        }
-        .empty-msg {
-            text-align: center;
-            color: #e7e5e4;
-            padding: 18px 10px;
-            line-height: 1.7;
-        }
-        footer {
-            text-align: center;
-            padding: 16px;
-            background: #18221b;
-            border-radius: 14px;
-            border-top: 3px solid #22c55e;
-            border-bottom: 3px solid #ef4444;
-            color: #fde047;
-            font-size: 16px;
-            font-weight: bold;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أبطال الشهادة السودانية</title>
+  <style>
+    :root {
+      --bg: #0f1311;
+      --card: #171d1a;
+      --card-2: #1e2622;
+      --text: #f3f6f4;
+      --muted: #a6b3ac;
+      --accent: #1ea653;
+      --accent-2: #d9822b;
+      --danger: #d94848;
+      --border: rgba(255, 255, 255, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 48px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(30, 166, 83, 0.25), rgba(217, 130, 43, 0.22));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .badge {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+    }
+
+    .btn {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .btn-whatsapp {
+      background: #168a43;
+      border-color: #25d366;
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .panel h2, .panel h3 {
+      margin-bottom: 12px;
+      font-size: 1.15rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+    }
+
+    .choice-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: right;
+      cursor: pointer;
+      color: var(--text);
+      width: 100%;
+    }
+
+    .choice-card.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
+    .search-box {
+      width: 100%;
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+    }
+
+    .subject-btn {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 14px;
+      color: var(--text);
+      font-size: 1rem;
+      font-weight: 600;
+      text-align: right;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+    }
+
+    .subject-btn.elective {
+      border-right-color: var(--accent-2);
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .file-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .file-item {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .status-ready {
+      color: #5ce08c;
+      font-size: 0.85rem;
+    }
+
+    .status-pending {
+      color: #f3b26b;
+      font-size: 0.85rem;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .footer-note {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-top: 24px;
+    }
+  </style>
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1>أبطال الشهادة السودانية</h1>
-            <p class="welcome-msg">مرحباً بكم في منصتنا الدراسية المخصصة لطلاب الشهادة السودانية؛ هنا تجدون الامتحانات والحلول والمواد مرتبة ليسهل عليكم الوصول والمراجعة.</p>
-        </header>
-
-        <input type="text" id="searchInput" class="search-box" placeholder="ابحث عن مادة أو ملف (مثال: كيمياء 2019، رياضيات)...">
-
-        <div id="homeView" class="grid">
-            <button class="subj-btn" onclick="openSubject('chem')">الكيمياء</button>
-            <button class="subj-btn" onclick="openSubject('math')">الرياضيات</button>
-            <button class="subj-btn" onclick="openSubject('bio')">الأحياء</button>
-            <button class="subj-btn" onclick="openSubject('phy')">الفيزياء</button>
-            <button class="subj-btn" onclick="openSubject('eng')">اللغة الإنجليزية</button>
-            <button class="subj-btn" onclick="openSubject('ara')">اللغة العربية</button>
-        </div>
-
-        <div id="subjectView" class="section-box" style="display:none;">
-            <div class="section-header">
-                <h2 id="subjectTitle">المادة</h2>
-                <button class="back-btn" onclick="goHome()">رجوع</button>
-            </div>
-            <div id="filesList"></div>
-        </div>
-
-        <footer>نتمنى لكم التوفيق</footer>
+  <div class="container">
+    <div class="hero">
+      <h1>أبطال الشهادة السودانية</h1>
+      <p>منصة دراسية منظمة لطلاب الشهادة السودانية تضم الامتحانات، وحلول الامتحانات، والكتب المدرسية حسب المسار العلمي والأدبي.</p>
     </div>
 
-    <script>
-        const subjects = {
-            chem: {
-                name: "الكيمياء",
-                files: [
-                    { title: "حل الكيمياء 2019", href: "حل الكيمياء 2019.pdf" },
-                    { title: "حل الكيمياء 2018", href: "حل الكيمياء 2018.pdf" },
-                    { title: "حل الكيمياء 2017", href: "حل الكيمياء 2017.pdf" },
-                    { title: "حل الكيمياء 2016", href: "حل الكيمياء 2016.pdf" },
-                    { title: "حل الكيمياء 2011", href: "حل الكيمياء 2011.pdf" },
-                    { title: "حل الكيمياء 2010", href: "حل الكيمياء 2010.pdf" },
-                    { title: "حل الكيمياء 2009", href: "حل الكيمياء 2009.pdf" },
-                    { title: "حل الكيمياء 2008", href: "حل الكيمياء 2008.pdf" },
-                    { title: "حل الكيمياء 2007", href: "حل الكيمياء 2007.pdf" },
-                    { title: "حل الكيمياء 2006", href: "حل الكيمياء 2006.pdf" }
-                ]
-            },
-            math: { name: "الرياضيات", files: [] },
-            bio:  { name: "الأحياء", files: [] },
-            phy:  { name: "الفيزياء", files: [] },
-            eng:  { name: "اللغة الإنجليزية", files: [] },
-            ara:  { name: "اللغة العربية", files: [] }
+    <div class="topbar">
+      <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+        <span id="trackBadge" class="badge">المسار: غير محدد</span>
+        <button id="changeTrackBtn" class="btn hidden" type="button">تغيير المسار (علمي / أدبي)</button>
+        <button id="allBooksBtn" class="btn" type="button">مكتبة جميع الكتب</button>
+      </div>
+      <a
+        id="whatsappHelpBtn"
+        class="btn btn-whatsapp"
+        target="_blank"
+        rel="noopener noreferrer"
+        href="https://wa.me/249114805057?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D9%85%D8%B3%D8%A7%D8%B9%D8%AF%D8%A9%20%D9%81%D9%8A%20%D9%85%D9%86%D8%B5%D8%A9%20%D8%A3%D8%A8%D8%B7%D8%A7%D9%84%20%D8%A7%D9%84%D8%B4%D9%87%D8%A7%D8%AF%D8%A9%20%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A%D8%A9."
+      >
+        تواصل للمساعدة (واتساب)
+      </a>
+    </div>
+
+    <!-- 1. شاشة البداية لاختيار المسار -->
+    <section id="trackSelectionSection" class="panel">
+      <h2>اختر مسارك الدراسي قبل الدخول</h2>
+      <p class="muted" style="margin-bottom: 14px;">اختر القسم العلمي أو القسم الأدبي لعرض المواد المقررة لمسارك.</p>
+      <div class="grid-2">
+        <button id="selectScienceBtn" class="choice-card" type="button">
+          <strong style="font-size: 1.1rem; display: block; margin-bottom: 4px;">القسم العلمي</strong>
+          <span class="muted">اختياري (حاسوب، هندسية، أحياء) + رياضيات، إنجليزي، عربي، تربية إسلامية</span>
+        </button>
+        <button id="selectArtsBtn" class="choice-card" type="button">
+          <strong style="font-size: 1.1rem; display: block; margin-bottom: 4px;">القسم الأدبي</strong>
+          <span class="muted">تاريخ، جغرافيا، عربي، رياضيات، دراسات إسلامية، تربية إسلامية، إنجليزي</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. اختيار المادة الاختيارية للقسم العلمي -->
+    <section id="electiveSection" class="panel hidden">
+      <h2>اختر مادتك الاختيارية في القسم العلمي</h2>
+      <p class="muted" style="margin-bottom: 12px;">يمكنك التبديل بين المواد الاختيارية في أي وقت.</p>
+      <div class="grid-3" id="electiveChoices"></div>
+    </section>
+
+    <!-- 3. البحث وعرض المواد -->
+    <section id="subjectsSection" class="panel hidden">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
+        <h2 id="subjectsHeading" style="margin-bottom: 0;">مواد المسار</h2>
+        <span class="muted">اضغط على أي مادة لفتح الامتحانات والحلول والكتب</span>
+      </div>
+      <input id="searchInput" class="search-box" type="search" placeholder="ابحث عن مادة أو امتحان أو حل أو كتاب..." />
+      <div id="subjectsList" class="grid-2"></div>
+    </section>
+
+    <!-- 4. تفاصيل المادة المختارة -->
+    <section id="subjectDetailSection" class="panel hidden">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;">
+        <h2 id="selectedSubjectTitle" style="margin-bottom: 0;">اسم المادة</h2>
+        <button id="backToSubjectsBtn" class="btn" type="button">العودة إلى المواد</button>
+      </div>
+
+      <div class="tabs" id="categoryTabs">
+        <button class="tab-btn active" data-cat="exams" type="button">الامتحانات</button>
+        <button class="tab-btn" data-cat="solutions" type="button">حلول الامتحانات</button>
+        <button class="tab-btn" data-cat="books" type="button">الكتب</button>
+      </div>
+
+      <div id="subjectFilesContainer" class="file-list"></div>
+    </section>
+
+    <!-- 5. مكتبة جميع الكتب -->
+    <section id="allBooksSection" class="panel hidden">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;">
+        <h2 style="margin-bottom: 0;">مكتبة جميع الكتب المدرسية</h2>
+        <button id="closeAllBooksBtn" class="btn" type="button">العودة للمواد</button>
+      </div>
+      <div id="allBooksList" class="file-list"></div>
+    </section>
+
+    <div class="footer-note">
+      منصة أبطال الشهادة السودانية — للدعم وطلب الملفات: واتساب 249114805057+
+    </div>
+  </div>
+
+  <script>
+    const WHATSAPP_NUMBER = "249114805057";
+
+    // عدّل مسارات الملفات لتطابق أسماء ملفات PDF الفعلية في مستودعك على GitHub
+    const LIBRARY_DATA = {
+      "الحاسوب": {
+        exams: [{ title: "امتحان الحاسوب - نموذج تدريبي", file: "" }],
+        solutions: [{ title: "حلول امتحان الحاسوب", file: "" }],
+        books: [{ title: "كتاب الحاسوب المقرر", file: "" }]
+      },
+      "العلوم الهندسية": {
+        exams: [{ title: "امتحان العلوم الهندسية - نموذج تدريبي", file: "" }],
+        solutions: [{ title: "حلول امتحان العلوم الهندسية", file: "" }],
+        books: [{ title: "كتاب العلوم الهندسية المقرر", file: "" }]
+      },
+      "الأحياء": {
+        exams: [{ title: "امتحان الأحياء - نموذج تدريبي", file: "" }],
+        solutions: [{ title: "حلول امتحان الأحياء", file: "" }],
+        books: [{ title: "كتاب الأحياء المقرر", file: "" }]
+      },
+      "الرياضيات": {
+        exams: [{ title: "امتحان الرياضيات - نموذج تدريبي", file: "" }],
+        solutions: [{ title: "حلول امتحان الرياضيات", file: "" }],
+        books: [{ title: "كتاب الرياضيات المقرر", file: "" }]
+      },
+      "اللغة الإنجليزية": {
+        exams: [{ title: "امتحان اللغة الإنجليزية - نموذج تدريبي", file: "" }],
+        solutions: [{ title: "حلول امتحان اللغة الإنجليزية", file: "" }],
+        books: [{ title: "كتاب اللغة الإنجليزية المقرر", file: "" }]
+      },
+      "اللغة العربية": {
+        exams: [{ title: "امتحان اللغة العربية - نموذج تدريبي", file: "" }],
+        solutions: [{ title: "حلول امتحان اللغة العربية", file: "" }],
+        books: [{ title: "كتاب اللغة العربية المقرر", file: "" }]
+      },
+      "التربية الإسلامية": {
+        exams: [{ title: "امتحان التربية الإسلامية - نموذج تدريبي", file: "" }],
+        solutions: [{ title: "حلول امتحان التربية الإسلامية", file: "" }],
+        books: [{ title: "كتاب التربية الإسلامية المقرر", file: "" }]
+      },
+      "التاريخ": {
+        exams: [{ title: "امتحان التاريخ - نموذج تدريبي", file: "" }],
+        solutions: [{ title: "حلول امتحان التاريخ", file: "" }],
+        books: [{ title: "كتاب التاريخ المقرر", file: "" }]
+      },
+      "الجغرافيا": {
+        exams: [{ title: "امتحان الجغرافيا - نموذج تدريبي", file: "" }],
+        solutions: [{ title: "حلول امتحان الجغرافيا", file: "" }],
+        books: [{ title: "كتاب الجغرافيا المقرر", file: "" }]
+      },
+      "الدراسات الإسلامية": {
+        exams: [{ title: "امتحان الدراسات الإسلامية - نموذج تدريبي", file: "" }],
+        solutions: [{ title: "حلول امتحان الدراسات الإسلامية", file: "" }],
+        books: [{ title: "كتاب الدراسات الإسلامية المقرر", file: "" }]
+      }
+    };
+
+    const ELECTIVES_SCIENCE = ["الحاسوب", "العلوم الهندسية", "الأحياء"];
+    const CORE_SCIENCE = ["الرياضيات", "اللغة الإنجليزية", "اللغة العربية", "التربية الإسلامية"];
+    const SUBJECTS_ARTS = [
+      "التاريخ",
+      "الجغرافيا",
+      "اللغة العربية",
+      "الرياضيات",
+      "الدراسات الإسلامية",
+      "التربية الإسلامية",
+      "اللغة الإنجليزية"
+    ];
+
+    let state = {
+      track: localStorage.getItem("sch_track") || null,
+      elective: localStorage.getItem("sch_elective") || "الأحياء",
+      currentSubject: null,
+      currentCategory: "exams"
+    };
+
+    const trackSelectionSection = document.getElementById("trackSelectionSection");
+    const electiveSection = document.getElementById("electiveSection");
+    const electiveChoices = document.getElementById("electiveChoices");
+    const subjectsSection = document.getElementById("subjectsSection");
+    const subjectsHeading = document.getElementById("subjectsHeading");
+    const subjectsList = document.getElementById("subjectsList");
+    const subjectDetailSection = document.getElementById("subjectDetailSection");
+    const selectedSubjectTitle = document.getElementById("selectedSubjectTitle");
+    const subjectFilesContainer = document.getElementById("subjectFilesContainer");
+    const allBooksSection = document.getElementById("allBooksSection");
+    const allBooksList = document.getElementById("allBooksList");
+    const trackBadge = document.getElementById("trackBadge");
+    const changeTrackBtn = document.getElementById("changeTrackBtn");
+    const searchInput = document.getElementById("searchInput");
+    const whatsappHelpBtn = document.getElementById("whatsappHelpBtn");
+
+    function updateWhatsAppLink(extraText = "") {
+      const trackText = state.track === "science" ? "علمي" : state.track === "arts" ? "أدبي" : "غير محدد";
+      const electiveText = state.track === "science" ? ` (المادة الاختيارية: ${state.elective})` : "";
+      const baseMsg = `مرحباً، أحتاج مساعدة في منصة أبطال الشهادة السودانية. المسار: ${trackText}${electiveText}.${extraText ? " " + extraText : ""}`;
+      whatsappHelpBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(baseMsg)}`;
+    }
+
+    function setTrack(track) {
+      state.track = track;
+      state.currentSubject = null;
+      localStorage.setItem("sch_track", track);
+      render();
+    }
+
+    function setElective(subject) {
+      state.elective = subject;
+      localStorage.setItem("sch_elective", subject);
+      render();
+    }
+
+    function renderElectives() {
+      electiveChoices.innerHTML = "";
+      ELECTIVES_SCIENCE.forEach((subj) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `choice-card ${state.elective === subj ? "active" : ""}`;
+        btn.innerHTML = `<strong>${subj}</strong><div class="muted">مادة اختيارية (علمي)</div>`;
+        btn.onclick = () => setElective(subj);
+        electiveChoices.appendChild(btn);
+      });
+    }
+
+    function getSubjectsForCurrentTrack() {
+      if (state.track === "science") {
+        return [
+          { name: state.elective, isElective: true },
+          ...CORE_SCIENCE.map((name) => ({ name, isElective: false }))
+        ];
+      }
+      if (state.track === "arts") {
+        return SUBJECTS_ARTS.map((name) => ({ name, isElective: false }));
+      }
+      return [];
+    }
+
+    function renderSubjects() {
+      const query = searchInput.value.trim().toLowerCase();
+      const items = getSubjectsForCurrentTrack().filter((item) => {
+        if (!query) return true;
+        const data = LIBRARY_DATA[item.name];
+        const allTitles = [
+          ...(data?.exams || []),
+          ...(data?.solutions || []),
+          ...(data?.books || [])
+        ]
+          .map((f) => f.title)
+          .join(" ");
+        return `${item.name} ${allTitles}`.toLowerCase().includes(query);
+      });
+
+      subjectsHeading.textContent =
+        state.track === "science"
+          ? `مواد القسم العلمي (الاختيارية المختارة: ${state.elective})`
+          : "مواد القسم الأدبي";
+
+      subjectsList.innerHTML = "";
+      if (items.length === 0) {
+        subjectsList.innerHTML = `<p class="muted">لا توجد نتائج مطابقة لبحثك.</p>`;
+        return;
+      }
+
+      items.forEach((item) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `subject-btn ${item.isElective ? "elective" : ""}`;
+        btn.innerHTML = `
+          <span>${item.name}</span>
+          <span class="muted">${item.isElective ? "اختيارية" : "مادة"}</span>
+        `;
+        btn.onclick = () => {
+          state.currentSubject = item.name;
+          state.currentCategory = "exams";
+          render();
         };
+        subjectsList.appendChild(btn);
+      });
+    }
 
-        let currentSubject = null;
+    function renderSubjectFiles() {
+      const subj = state.currentSubject;
+      if (!subj) return;
+      selectedSubjectTitle.textContent = subj;
 
-        function openSubject(key) {
-            currentSubject = key;
-            document.getElementById("homeView").style.display = "none";
-            document.getElementById("subjectView").style.display = "block";
-            document.getElementById("subjectTitle").textContent = "ملفات " + subjects[key].name;
-            renderFiles(subjects[key].files, subjects[key].name);
+      document.querySelectorAll("#categoryTabs .tab-btn").forEach((tab) => {
+        tab.classList.toggle("active", tab.dataset.cat === state.currentCategory);
+      });
+
+      const list = LIBRARY_DATA[subj]?.[state.currentCategory] || [];
+      subjectFilesContainer.innerHTML = "";
+
+      list.forEach((entry) => {
+        const row = document.createElement("div");
+        row.className = "file-item";
+        if (entry.file) {
+          row.innerHTML = `
+            <div>
+              <strong>${entry.title}</strong>
+              <div class="status-ready">متوفر للفتح والتحميل</div>
+            </div>
+            <a class="btn btn-primary" href="${entry.file}" target="_blank" rel="noopener noreferrer">فتح الملف</a>
+          `;
+        } else {
+          const reqUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+            `مرحباً، أطلب إضافة ملف: (${entry.title}) لمادة (${subj}) في منصة أبطال الشهادة السودانية.`
+          )}`;
+          row.innerHTML = `
+            <div>
+              <strong>${entry.title}</strong>
+              <div class="status-pending">قيد الإضافة — يمكنك طلبه عبر الواتساب</div>
+            </div>
+            <a class="btn" href="${reqUrl}" target="_blank" rel="noopener noreferrer">طلب الملف</a>
+          `;
         }
+        subjectFilesContainer.appendChild(row);
+      });
+    }
 
-        function goHome() {
-            currentSubject = null;
-            document.getElementById("subjectView").style.display = "none";
-            document.getElementById("homeView").style.display = "grid";
-        }
-
-        function renderFiles(files, subjName) {
-            const box = document.getElementById("filesList");
-            if (!files.length) {
-                box.innerHTML = `<div class="empty-msg">لا توجد ملفات مضافة لقسم <b>${subjName}</b> حالياً.<br>أضف ملفات PDF الخاصة بالمادة في مجلد study وسنربطها هنا.</div>`;
-                return;
-            }
-            box.innerHTML = files.map(f => `<a class="file-card" href="${encodeURI(f.href)}">${f.title}</a>`).join("");
-        }
-
-        document.getElementById("searchInput").addEventListener("input", function () {
-            const q = this.value.trim().toLowerCase();
-            if (!q) {
-                if (currentSubject) openSubject(currentSubject);
-                else goHome();
-                return;
-            }
-            document.getElementById("homeView").style.display = "none";
-            document.getElementById("subjectView").style.display = "block";
-            document.getElementById("subjectTitle").textContent = "نتائج البحث";
-
-            const matches = [];
-            Object.entries(subjects).forEach(([key, subj]) => {
-                if (subj.name.toLowerCase().includes(q)) {
-                    subj.files.forEach(f => matches.push({ ...f, subj: subj.name }));
-                }
-                subj.files.forEach(f => {
-                    if (f.title.toLowerCase().includes(q) && !matches.some(m => m.href === f.href)) {
-                        matches.push({ ...f, subj: subj.name });
-                    }
-                });
-            });
-
-            const box = document.getElementById("filesList");
-            if (!matches.length) {
-                box.innerHTML = `<div class="empty-msg">لا توجد نتائج مطابقة لـ <b>${this.value}</b>.</div>`;
-                return;
-            }
-            box.innerHTML = matches.map(m => `<a class="file-card" href="${encodeURI(m.href)}">${m.title} — <span style="color:#d6d3d1;font-size:13px;">${m.subj}</span></a>`).join("");
+    function renderAllBooks() {
+      allBooksList.innerHTML = "";
+      Object.keys(LIBRARY_DATA).forEach((subj) => {
+        const books = LIBRARY_DATA[subj].books || [];
+        books.forEach((book) => {
+          const row = document.createElement("div");
+          row.className = "file-item";
+          if (book.file) {
+            row.innerHTML = `
+              <div>
+                <strong>${book.title}</strong>
+                <div class="muted">المادة: ${subj}</div>
+              </div>
+              <a class="btn btn-primary" href="${book.file}" target="_blank" rel="noopener noreferrer">فتح الكتاب</a>
+            `;
+          } else {
+            const reqUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+              `مرحباً، أطلب كتاب مادة (${subj}) في منصة أبطال الشهادة السودانية.`
+            )}`;
+            row.innerHTML = `
+              <div>
+                <strong>${book.title}</strong>
+                <div class="muted">المادة: ${subj} — قيد الإضافة</div>
+              </div>
+              <a class="btn" href="${reqUrl}" target="_blank" rel="noopener noreferrer">طلب الكتاب</a>
+            `;
+          }
+          allBooksList.appendChild(row);
         });
-    </script>
+      });
+    }
+
+    function render() {
+      updateWhatsAppLink();
+      allBooksSection.classList.add("hidden");
+
+      if (!state.track) {
+        trackBadge.textContent = "المسار: غير محدد";
+        changeTrackBtn.classList.add("hidden");
+        trackSelectionSection.classList.remove("hidden");
+        electiveSection.classList.add("hidden");
+        subjectsSection.classList.add("hidden");
+        subjectDetailSection.classList.add("hidden");
+        return;
+      }
+
+      changeTrackBtn.classList.remove("hidden");
+      trackSelectionSection.classList.add("hidden");
+
+      if (state.track === "science") {
+        trackBadge.textContent = `المسار: علمي (${state.elective})`;
+        electiveSection.classList.remove("hidden");
+        renderElectives();
+      } else {
+        trackBadge.textContent = "المسار: أدبي";
+        electiveSection.classList.add("hidden");
+      }
+
+      if (state.currentSubject) {
+        subjectsSection.classList.add("hidden");
+        subjectDetailSection.classList.remove("hidden");
+        renderSubjectFiles();
+      } else {
+        subjectDetailSection.classList.add("hidden");
+        subjectsSection.classList.remove("hidden");
+        renderSubjects();
+      }
+    }
+
+    document.getElementById("selectScienceBtn").onclick = () => setTrack("science");
+    document.getElementById("selectArtsBtn").onclick = () => setTrack("arts");
+    changeTrackBtn.onclick = () => {
+      state.track = null;
+      state.currentSubject = null;
+      localStorage.removeItem("sch_track");
+      render();
+    };
+    document.getElementById("backToSubjectsBtn").onclick = () => {
+      state.currentSubject = null;
+      render();
+    };
+    document.querySelectorAll("#categoryTabs .tab-btn").forEach((tab) => {
+      tab.onclick = () => {
+        state.currentCategory = tab.dataset.cat;
+        renderSubjectFiles();
+      };
+    });
+    document.getElementById("allBooksBtn").onclick = () => {
+      renderAllBooks();
+      trackSelectionSection.classList.add("hidden");
+      electiveSection.classList.add("hidden");
+      subjectsSection.classList.add("hidden");
+      subjectDetailSection.classList.add("hidden");
+      allBooksSection.classList.remove("hidden");
+    };
+    document.getElementById("closeAllBooksBtn").onclick = () => {
+      allBooksSection.classList.add("hidden");
+      render();
+    };
+    searchInput.oninput = () => renderSubjects();
+
+    render();
+  </script>
 </body>
 </html>
