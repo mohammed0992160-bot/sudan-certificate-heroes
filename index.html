@@ -211,7 +211,8 @@
     }
 
     .search-box,
-    .text-input {
+    .text-input,
+    .select-input {
       width: 100%;
       background: var(--bg-soft);
       color: var(--text);
@@ -219,6 +220,9 @@
       border-radius: 12px;
       padding: 11px 14px;
       font-size: 0.95rem;
+    }
+
+    .search-box {
       margin-bottom: 12px;
     }
 
@@ -228,7 +232,8 @@
     }
 
     .search-box:focus,
-    .text-input:focus {
+    .text-input:focus,
+    .select-input:focus {
       outline: none;
       border-color: var(--gold-bright);
       background: var(--surface-light);
@@ -332,6 +337,61 @@
       gap: 10px;
     }
 
+    .plan-form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .plan-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stat-box {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .stat-box strong {
+      display: block;
+      color: var(--gold-bright);
+      font-size: 1.15rem;
+    }
+
+    .plan-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .plan-pill {
+      background: rgba(25, 118, 210, 0.25);
+      border: 1px solid rgba(144, 202, 249, 0.3);
+      color: #e3f2fd;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .plan-pill.gold {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: var(--gold-bright);
+    }
+
+    .done-text {
+      text-decoration: line-through;
+      opacity: 0.7;
+    }
+
     .status-ready {
       color: var(--gold-bright);
       font-size: 0.85rem;
@@ -372,25 +432,46 @@
     .drawer-header {
       background: linear-gradient(135deg, var(--blue-dark), var(--bg));
       color: #ffffff;
-      padding: 20px 16px;
+      padding: 18px 16px;
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       gap: 12px;
     }
 
-    .drawer-logo {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
+    .drawer-logo-wrap {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 2px solid var(--gold-bright);
+      background: var(--bg);
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    .drawer-logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .drawer-logo-fallback {
+      width: 100%;
+      height: 100%;
       background: linear-gradient(135deg, var(--gold-bright), var(--gold));
       color: #0b192c;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       font-weight: 900;
-      font-size: 1rem;
-      flex-shrink: 0;
+      font-size: 0.85rem;
+      text-align: center;
+      line-height: 1.1;
     }
 
     .drawer-nav {
@@ -481,7 +562,15 @@
 
   <aside id="sideDrawer" class="drawer hidden" aria-label="القائمة الرئيسية">
     <div class="drawer-header">
-      <span class="drawer-logo">SCH</span>
+      <div class="drawer-logo-wrap">
+        <img
+          src="logo.jpg"
+          alt="شعار أبطال الشهادة السودانية"
+          class="drawer-logo-img"
+          onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='inline-flex';"
+        />
+        <span id="logoFallback" class="drawer-logo-fallback" style="display: none;">أبطال<br/>الشهادة</span>
+      </div>
       <div>
         <div style="font-weight: 800; font-size: 1.05rem; color: #facc15;">أبطال الشهادة السودانية</div>
         <div style="font-size: 0.85rem; color: #e3f2fd;">زادك إلى التفوق</div>
@@ -491,8 +580,6 @@
     <div class="drawer-nav">
       <button class="drawer-item active" data-nav="home" type="button">🏠 الرئيسية</button>
       <button class="drawer-item" data-nav="library" type="button">📚 المكتبة</button>
-      <button class="drawer-item" data-nav="quizzes" type="button">✅ الاختبارات</button>
-      <button class="drawer-item" data-nav="challenges" type="button">🏆 التحديات</button>
       <button class="drawer-item" data-nav="plan" type="button">📅 خطتي</button>
 
       <div class="drawer-divider"></div>
@@ -528,7 +615,7 @@
       <h1>مرحباً بك في منصة أبطال الشهادة السودانية</h1>
       <p>أهلاً بك! سجل دخولك للوصول إلى امتحانات الشهادة السودانية، وحلول الامتحانات، والكتب المدرسية، وخطتك الدراسية.</p>
       <form id="loginForm" style="display: flex; flex-direction: column; gap: 10px; max-width: 420px;">
-        <input id="studentNameInput" class="text-input" style="margin-bottom: 0;" type="text" placeholder="اكتب اسمك أو كود الدخول (اختياري)" />
+        <input id="studentNameInput" class="text-input" type="text" placeholder="اكتب اسمك أو كود الدخول (اختياري)" />
         <button id="enterPortalBtn" class="btn btn-gold" type="submit">دخول</button>
       </form>
     </section>
@@ -589,44 +676,62 @@
       <div id="allBooksList" class="file-list"></div>
     </section>
 
-    <!-- الاختبارات -->
-    <section id="quizzesScreen" class="panel hidden">
-      <h2>الاختبارات</h2>
-      <p class="muted" style="margin-bottom: 12px;">تدرب على نماذج الامتحانات وحلولها حسب مادتك.</p>
-      <div class="file-list">
-        <div class="file-item">
-          <div>
-            <strong>اختبار سريع في مواد المسار</strong>
-            <div class="muted">اختر مادتك وابدأ مراجعة الامتحانات والحلول</div>
-          </div>
-          <button id="goToSubjectsFromQuiz" class="btn btn-blue" type="button">استعراض المواد</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- التحديات -->
-    <section id="challengesScreen" class="panel hidden">
-      <h2>التحديات</h2>
-      <p class="muted" style="margin-bottom: 12px;">تحديات يومية بسيطة للمراجعة والالتزام.</p>
-      <div class="file-list">
-        <div class="file-item">
-          <div>
-            <strong>تحدي اليوم: مراجعة درس أو حل امتحان واحد</strong>
-            <div class="status-ready">متاح للبدء الآن</div>
-          </div>
-          <button id="goToPlanFromChallenge" class="btn btn-gold" style="padding: 9px 16px; font-size: 0.9rem;" type="button">إضافة في خطتي</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- خطتي -->
+    <!-- خطتي المرنة (يومية / أسبوعية / شهرية + ساعات الدراسة) -->
     <section id="planScreen" class="panel hidden">
       <h2>خطتي الدراسية</h2>
-      <p class="muted" style="margin-bottom: 12px;">أضف مهامك اليومية للمذاكرة وسيتم حفظها في جهازك.</p>
-      <form id="planForm" style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px;">
-        <input id="planInput" class="text-input" style="margin-bottom: 0; flex: 1; min-width: 200px;" type="text" placeholder="مثال: مراجعة الفيزياء أو الكيمياء..." required />
-        <button class="btn btn-gold" style="padding: 10px 18px; font-size: 0.92rem;" type="submit">إضافة</button>
+      <p class="muted" style="margin-bottom: 12px;">صمم خطتك بالطريقة التي تناسبك: حدد نوع الخطة (يومية، أسبوعية، شهرية)، المادة، وعدد ساعات الدراسة المطلوبة، وسيتم حفظ خطتك في جهازك.</p>
+
+      <div class="plan-stats">
+        <div class="stat-box">
+          <strong id="totalTasksCount">0</strong>
+          <span class="muted">إجمالي بنود الخطة</span>
+        </div>
+        <div class="stat-box">
+          <strong id="totalHoursCount">0 ساعة</strong>
+          <span class="muted">إجمالي ساعات الدراسة</span>
+        </div>
+        <div class="stat-box">
+          <strong id="completedTasksCount">0</strong>
+          <span class="muted">المهام المنجزة</span>
+        </div>
+      </div>
+
+      <div class="tabs" id="planFilterTabs">
+        <button class="tab-btn active" data-plan-filter="all" type="button">الكل</button>
+        <button class="tab-btn" data-plan-filter="daily" type="button">خطة يومية</button>
+        <button class="tab-btn" data-plan-filter="weekly" type="button">خطة أسبوعية</button>
+        <button class="tab-btn" data-plan-filter="monthly" type="button">خطة شهرية</button>
+      </div>
+
+      <form id="planForm" class="plan-form-grid">
+        <select id="planTypeSelect" class="select-input" aria-label="نوع الخطة">
+          <option value="daily">خطة يومية</option>
+          <option value="weekly">خطة أسبوعية</option>
+          <option value="monthly">خطة شهرية</option>
+        </select>
+
+        <select id="planSubjectSelect" class="select-input" aria-label="المادة">
+          <option value="عام">كل المواد / عام</option>
+          <option value="الفيزياء">الفيزياء</option>
+          <option value="الكيمياء">الكيمياء</option>
+          <option value="الرياضيات">الرياضيات</option>
+          <option value="اللغة الإنجليزية">اللغة الإنجليزية</option>
+          <option value="اللغة العربية">اللغة العربية</option>
+          <option value="التربية الإسلامية">التربية الإسلامية</option>
+          <option value="الأحياء">الأحياء</option>
+          <option value="الحاسوب">الحاسوب</option>
+          <option value="العلوم الهندسية">العلوم الهندسية</option>
+          <option value="التاريخ">التاريخ</option>
+          <option value="الجغرافيا">الجغرافيا</option>
+          <option value="الدراسات الإسلامية">الدراسات الإسلامية</option>
+        </select>
+
+        <input id="planHoursInput" class="text-input" type="number" min="0.5" max="24" step="0.5" placeholder="عدد الساعات (مثال: 2)" />
+        <input id="planPeriodInput" class="text-input" type="text" placeholder="الفترة (مثال: مساءً / الأسبوع 1 / شهر يناير)" />
+        <input id="planInput" class="text-input" style="grid-column: 1 / -1;" type="text" placeholder="اكتب هدف الخطة أو الدرس أو المراجعة..." required />
+        <button class="btn btn-gold" style="grid-column: 1 / -1; padding: 11px 18px; font-size: 0.95rem;" type="submit">إضافة إلى خطتي</button>
       </form>
+
       <div id="planList" class="file-list"></div>
     </section>
 
@@ -736,13 +841,44 @@
       "اللغة الإنجليزية"
     ];
 
+    const PLAN_TYPE_LABELS = {
+      daily: "يومية",
+      weekly: "أسبوعية",
+      monthly: "شهرية"
+    };
+
+    function normalizePlanItems(raw) {
+      if (!Array.isArray(raw)) return [];
+      return raw.map((item) => {
+        if (typeof item === "string") {
+          return {
+            title: item,
+            type: "daily",
+            subject: "عام",
+            hours: 1,
+            period: "",
+            done: false
+          };
+        }
+        return {
+          title: item.title || "",
+          type: item.type || "daily",
+          subject: item.subject || "عام",
+          hours: Number(item.hours) > 0 ? Number(item.hours) : 1,
+          period: item.period || "",
+          done: Boolean(item.done)
+        };
+      });
+    }
+
     let isLoggedIn = false;
     let studentName = localStorage.getItem("sch_student") || "";
     let view = "track";
     let track = localStorage.getItem("sch_track") || null;
     let elective = localStorage.getItem("sch_elective") || "الأحياء";
     let savedSubjects = JSON.parse(localStorage.getItem("sch_saved") || "[]");
-    let planItems = JSON.parse(localStorage.getItem("sch_plan") || "[]");
+    let planItems = normalizePlanItems(JSON.parse(localStorage.getItem("sch_plan") || "[]"));
+    let activePlanFilter = "all";
     let activeSubject = null;
     let activeTab = "exams";
 
@@ -765,12 +901,17 @@
     const filesList = document.getElementById("filesList");
     const allBooksScreen = document.getElementById("allBooksScreen");
     const allBooksList = document.getElementById("allBooksList");
-    const quizzesScreen = document.getElementById("quizzesScreen");
-    const challengesScreen = document.getElementById("challengesScreen");
     const planScreen = document.getElementById("planScreen");
     const planForm = document.getElementById("planForm");
+    const planTypeSelect = document.getElementById("planTypeSelect");
+    const planSubjectSelect = document.getElementById("planSubjectSelect");
+    const planHoursInput = document.getElementById("planHoursInput");
+    const planPeriodInput = document.getElementById("planPeriodInput");
     const planInput = document.getElementById("planInput");
     const planList = document.getElementById("planList");
+    const totalTasksCount = document.getElementById("totalTasksCount");
+    const totalHoursCount = document.getElementById("totalHoursCount");
+    const completedTasksCount = document.getElementById("completedTasksCount");
     const globalSearchScreen = document.getElementById("globalSearchScreen");
     const globalSearchInput = document.getElementById("globalSearchInput");
     const globalSearchResults = document.getElementById("globalSearchResults");
@@ -783,6 +924,10 @@
 
     if (studentName) {
       studentNameInput.value = studentName;
+    }
+
+    function savePlanToStorage() {
+      localStorage.setItem("sch_plan", JSON.stringify(planItems));
     }
 
     function openDrawer() {
@@ -936,23 +1081,64 @@
     }
 
     function renderPlan() {
+      document.querySelectorAll("#planFilterTabs .tab-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.planFilter === activePlanFilter);
+      });
+
+      const filtered =
+        activePlanFilter === "all"
+          ? planItems.map((item, originalIndex) => ({ item, originalIndex }))
+          : planItems
+              .map((item, originalIndex) => ({ item, originalIndex }))
+              .filter(({ item }) => item.type === activePlanFilter);
+
+      const totalHours = filtered.reduce((sum, { item }) => sum + (Number(item.hours) || 0), 0);
+      const completedCount = filtered.filter(({ item }) => item.done).length;
+
+      totalTasksCount.textContent = String(filtered.length);
+      totalHoursCount.textContent = `${totalHours} ساعة`;
+      completedTasksCount.textContent = String(completedCount);
+
       planList.innerHTML = "";
-      if (!planItems.length) {
-        planList.innerHTML = `<div class="muted">لا توجد مهام في خطتك بعد. أضف أول مهمة بالأعلى.</div>`;
+      if (!filtered.length) {
+        planList.innerHTML = `<div class="muted">لا توجد بنود في هذه الخطة بعد. أضف خطتك بالأعلى حسب وقتك وساعات دراستك.</div>`;
         return;
       }
-      planItems.forEach((task, idx) => {
+
+      filtered.forEach(({ item, originalIndex }) => {
         const row = document.createElement("div");
         row.className = "file-item";
+        const typeLabel = PLAN_TYPE_LABELS[item.type] || "يومية";
         row.innerHTML = `
-          <div><strong>${task}</strong></div>
-          <button class="btn" type="button" data-del="${idx}">حذف</button>
+          <div>
+            <strong class="${item.done ? "done-text" : ""}">${item.title}</strong>
+            <div class="plan-meta">
+              <span class="plan-pill gold">خطة ${typeLabel}</span>
+              <span class="plan-pill">${item.subject}</span>
+              <span class="plan-pill">${item.hours} ساعة</span>
+              ${item.period ? `<span class="plan-pill">${item.period}</span>` : ""}
+            </div>
+          </div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button class="btn ${item.done ? "btn-gold" : "btn-blue"}" style="padding: 8px 14px; font-size: 0.88rem;" type="button" data-toggle="${originalIndex}">
+              ${item.done ? "منجز ✓" : "تحديد كمنجز"}
+            </button>
+            <button class="btn" style="padding: 8px 14px; font-size: 0.88rem;" type="button" data-del="${originalIndex}">حذف</button>
+          </div>
         `;
-        row.querySelector("[data-del]").onclick = () => {
-          planItems.splice(idx, 1);
-          localStorage.setItem("sch_plan", JSON.stringify(planItems));
+
+        row.querySelector("[data-toggle]").onclick = () => {
+          planItems[originalIndex].done = !planItems[originalIndex].done;
+          savePlanToStorage();
           renderPlan();
         };
+
+        row.querySelector("[data-del]").onclick = () => {
+          planItems.splice(originalIndex, 1);
+          savePlanToStorage();
+          renderPlan();
+        };
+
         planList.appendChild(row);
       });
     }
@@ -1014,8 +1200,6 @@
         subjects: "home",
         detail: "home",
         library: "library",
-        quizzes: "quizzes",
-        challenges: "challenges",
         plan: "plan",
         search: "search",
         saved: "saved"
@@ -1038,8 +1222,6 @@
         subjectsScreen,
         subjectDetailScreen,
         allBooksScreen,
-        quizzesScreen,
-        challengesScreen,
         planScreen,
         globalSearchScreen,
         savedScreen
@@ -1064,14 +1246,6 @@
       if (view === "library") {
         renderAllBooks();
         allBooksScreen.classList.remove("hidden");
-        return;
-      }
-      if (view === "quizzes") {
-        quizzesScreen.classList.remove("hidden");
-        return;
-      }
-      if (view === "challenges") {
-        challengesScreen.classList.remove("hidden");
         return;
       }
       if (view === "plan") {
@@ -1190,16 +1364,6 @@
       render();
     };
 
-    document.getElementById("goToSubjectsFromQuiz").onclick = () => {
-      view = track ? "subjects" : "track";
-      render();
-    };
-
-    document.getElementById("goToPlanFromChallenge").onclick = () => {
-      view = "plan";
-      render();
-    };
-
     toggleSaveSubjectBtn.onclick = () => {
       if (!activeSubject) return;
       if (savedSubjects.includes(activeSubject)) {
@@ -1215,11 +1379,28 @@
       e.preventDefault();
       const val = planInput.value.trim();
       if (!val) return;
-      planItems.unshift(val);
-      localStorage.setItem("sch_plan", JSON.stringify(planItems));
+      const hours = Number(planHoursInput.value);
+      planItems.unshift({
+        title: val,
+        type: planTypeSelect.value,
+        subject: planSubjectSelect.value,
+        hours: hours > 0 ? hours : 1,
+        period: planPeriodInput.value.trim(),
+        done: false
+      });
+      savePlanToStorage();
       planInput.value = "";
+      planHoursInput.value = "";
+      planPeriodInput.value = "";
       renderPlan();
     };
+
+    document.querySelectorAll("#planFilterTabs .tab-btn").forEach((btn) => {
+      btn.onclick = () => {
+        activePlanFilter = btn.dataset.planFilter;
+        renderPlan();
+      };
+    });
 
     document.querySelectorAll("#tabsBar .tab-btn").forEach((btn) => {
       btn.onclick = () => {
