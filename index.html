@@ -17,7 +17,6 @@
       --purple-arts: #7c3aed;
       --gold-warm: #f59e0b;
       --gold-bright: #fbbf24;
-      --green-soft: #15803d;
     }
 
     * {
@@ -158,12 +157,6 @@
       background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
       border-color: #d97706;
       color: #1b1203;
-    }
-
-    .btn-success {
-      background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
-      border-color: #166534;
-      color: #ffffff;
     }
 
     .welcome-card {
@@ -318,22 +311,15 @@
     }
 
     .challenge-card {
-      background: linear-gradient(135deg, #eef7ff 0%, #e0f2fe 100%);
-      border: 1.5px solid #bae6fd;
+      background: #f4fafe;
+      border: 1px solid #cde3f5;
       border-radius: 18px;
-      padding: 15px 16px;
+      padding: 14px 16px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-    }
-
-    .challenge-card strong {
-      display: block;
-      color: var(--sidebar-dark);
-      font-size: 1rem;
-      margin-bottom: 3px;
     }
 
     .section-heading {
@@ -409,7 +395,7 @@
 
     .services-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
       gap: 12px;
     }
 
@@ -452,7 +438,7 @@
     }
 
     .service-card strong {
-      font-size: 0.94rem;
+      font-size: 0.96rem;
       font-weight: 800;
     }
 
@@ -472,7 +458,7 @@
 
     .stats-mini-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 8px;
       text-align: center;
     }
@@ -646,31 +632,30 @@
 
     .timer-box {
       text-align: center;
-      padding: 14px 10px;
+      padding: 12px 8px;
     }
 
     .timer-clock {
-      font-size: clamp(2.4rem, 8vw, 3.6rem);
+      font-size: clamp(2.3rem, 7vw, 3.4rem);
       font-weight: 900;
       color: var(--sidebar-dark);
-      margin: 14px 0;
-      letter-spacing: 2px;
+      margin: 12px 0;
     }
 
     .timer-controls {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 10px;
-      margin-bottom: 14px;
+      gap: 8px;
+      margin-bottom: 12px;
     }
 
     .calc-result {
-      background: #eef7ff;
-      border: 1px solid #bae6fd;
-      border-radius: 16px;
-      padding: 16px;
-      margin-top: 14px;
+      background: #f4fafe;
+      border: 1px solid #cde3f5;
+      border-radius: 14px;
+      padding: 14px;
+      margin-top: 12px;
     }
 
     .quiz-option {
@@ -679,15 +664,10 @@
       background: #ffffff;
       border: 1.5px solid #cfe3f4;
       border-radius: 12px;
-      padding: 10px 13px;
+      padding: 9px 12px;
       cursor: pointer;
       font-weight: 700;
       color: var(--ink-main);
-    }
-
-    .quiz-option:hover {
-      border-color: var(--blue-royal);
-      background: #f0f9ff;
     }
 
     .quiz-option.correct {
@@ -917,9 +897,9 @@
       cursor: pointer;
     }
 
-    @media (max-width: 720px) {
+    @media (max-width: 640px) {
       .stats-mini-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: 1fr;
       }
     }
   </style>
@@ -976,7 +956,6 @@
 
     <div id="platformBanner" class="banner hidden"></div>
 
-    <!-- شاشة الدخول -->
     <section id="welcomeScreen" class="welcome-card">
       <span class="welcome-top-tag">منصة أبطال الشهادة السودانية</span>
 
@@ -991,7 +970,6 @@
       </div>
     </section>
 
-    <!-- شاشة الدعاء مباشرة بعد الدخول -->
     <section id="duaScreen" class="dua-gate-card hidden">
       <span class="dua-gate-lead">بالتوفيق في رحلتك يا بطل — اقرأ الدعاء</span>
       <h2 id="duaTitle">دعاء التوفيق والتفوق</h2>
@@ -1001,7 +979,6 @@
       <button id="startAfterDuaBtn" class="btn btn-primary" type="button">ابدأ</button>
     </section>
 
-    <!-- الواجهة الرئيسية -->
     <section id="dashboardScreen" class="dashboard-shell hidden">
       <div class="greeting-bar">
         <div>
@@ -1014,12 +991,11 @@
         </div>
       </div>
 
-      <!-- تحدي اليوم -->
       <div class="challenge-card">
         <div>
           <span class="pill-badge">🎯 تحدي اليوم</span>
-          <strong id="dailyChallengeText">حل 10 أسئلة من امتحان سابق لمادتك الأساسية مع مراجعة الأخطاء.</strong>
-          <span id="dailyChallengeStatus" class="muted">حالة التحدي: غير مكتمل بعد</span>
+          <div id="dailyChallengeText" style="font-weight: 800; margin-top: 4px;">حل 10 أسئلة من امتحان سابق مع مراجعة الأخطاء.</div>
+          <span id="dailyChallengeStatus" class="muted">حالة التحدي: غير مكتمل</span>
         </div>
         <button id="toggleChallengeBtn" class="btn btn-gold" type="button">إتمام التحدي</button>
       </div>
@@ -1049,7 +1025,7 @@
 
       <div>
         <div class="section-heading">
-          <span>خدمات المنصة وأدوات التفوق</span>
+          <span>خدمات المنصة</span>
         </div>
         <div class="services-row">
           <button id="serviceExamsBtn" class="service-card service-exams" type="button">
@@ -1062,412 +1038,4 @@
             <strong>حلول الامتحانات</strong>
           </button>
 
-          <button id="serviceBooksBtn" class="service-card service-books" type="button">
-            <span class="service-badge">📚</span>
-            <strong>كتب قسمي</strong>
-          </button>
-
-          <button id="servicePlanBtn" class="service-card service-plan" type="button">
-            <span class="service-badge">📅</span>
-            <strong>خطتي الدراسية</strong>
-          </button>
-
-          <button id="serviceTimerBtn" class="service-card service-timer" type="button">
-            <span class="service-badge">⏱️</span>
-            <strong>مؤقت المذاكرة</strong>
-          </button>
-
-          <button id="serviceCalcBtn" class="service-card service-calc" type="button">
-            <span class="service-badge">🧮</span>
-            <strong>حاسبة النسبة</strong>
-          </button>
-
-          <button id="serviceQuizBtn" class="service-card service-quiz" type="button">
-            <span class="service-badge">⚡</span>
-            <strong>بنك الأسئلة السريع</strong>
-          </button>
-
-          <button id="serviceTipsBtn" class="service-card service-tips" type="button">
-            <span class="service-badge">💡</span>
-            <strong>نصائح وقوانين</strong>
-          </button>
-        </div>
-      </div>
-
-      <div class="stats-box">
-        <h4>إحصائيات سريعة</h4>
-        <div class="stats-mini-grid">
-          <div class="stat-mini-card">
-            <strong>100%</strong>
-            <span>للتفوق بإذن الله</span>
-          </div>
-          <div class="stat-mini-card">
-            <strong id="quickSavedCount">0</strong>
-            <span>مادة محفوظة</span>
-          </div>
-          <div class="stat-mini-card">
-            <strong id="quickPlanCount">0</strong>
-            <span>بند في خطتي</span>
-          </div>
-          <div class="stat-mini-card">
-            <strong id="quickSessionsCount">0</strong>
-            <span>جلسة مذاكرة اليوم</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="electiveScreen" class="sub-panel hidden">
-      <div class="section-heading">
-        <h2>اختر مادتك الاختيارية للقسم العلمي</h2>
-        <button id="backDashFromElectiveBtn" class="btn" type="button">العودة للرئيسية</button>
-      </div>
-      <div id="electiveGrid" class="grid-3"></div>
-    </section>
-
-    <section id="subjectsScreen" class="sub-panel hidden">
-      <div class="section-heading">
-        <h2 id="subjectsTitle">مواد القسم</h2>
-        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-          <button id="changeElectiveBtn" class="btn hidden" type="button">تغيير المادة الاختيارية</button>
-          <button id="backDashFromSubjectsBtn" class="btn" type="button">الرئيسية</button>
-        </div>
-      </div>
-      <input id="searchInput" class="input-field" style="margin-bottom: 12px;" type="search" placeholder="ابحث في مواد قسمك..." />
-      <div id="subjectsGrid" class="grid-2"></div>
-    </section>
-
-    <section id="subjectDetailScreen" class="sub-panel hidden">
-      <div class="section-heading">
-        <h2 id="subjectDetailTitle">المادة</h2>
-        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-          <button id="toggleSaveSubjectBtn" class="btn" type="button">حفظ المادة</button>
-          <button id="backSubjectsBtn" class="btn btn-gold" type="button">العودة لمواد قسمي</button>
-        </div>
-      </div>
-      <div class="tabs" id="tabsBar">
-        <button class="tab-btn active" data-tab="exams" type="button">الامتحانات</button>
-        <button class="tab-btn" data-tab="solutions" type="button">حلول الامتحانات</button>
-        <button class="tab-btn" data-tab="books" type="button">الكتب</button>
-        <button class="tab-btn" data-tab="reviews" type="button">المراجعات</button>
-      </div>
-      <div id="filesList" class="file-list"></div>
-    </section>
-
-    <section id="allBooksScreen" class="sub-panel hidden">
-      <div class="section-heading">
-        <h2 id="allBooksTitle">كتب قسمي الدراسي</h2>
-        <button id="backFromBooksBtn" class="btn" type="button">العودة للرئيسية</button>
-      </div>
-      <div id="allBooksList" class="file-list"></div>
-    </section>
-
-    <section id="planScreen" class="sub-panel hidden">
-      <div class="section-heading">
-        <h2>خطتي الدراسية</h2>
-        <button id="backFromPlanBtn" class="btn" type="button">العودة للرئيسية</button>
-      </div>
-
-      <div class="tabs" id="planFilterTabs">
-        <button class="tab-btn active" data-plan-filter="all" type="button">الكل (<span id="totalTasksCount">0</span>)</button>
-        <button class="tab-btn" data-plan-filter="daily" type="button">يومية</button>
-        <button class="tab-btn" data-plan-filter="weekly" type="button">أسبوعية</button>
-        <button class="tab-btn" data-plan-filter="monthly" type="button">شهرية</button>
-        <span class="pill-badge" id="totalHoursCount">0 ساعة</span>
-        <span class="pill-badge" id="completedTasksCount">0 منجز</span>
-      </div>
-
-      <form id="planForm" class="plan-form-grid">
-        <select id="planTypeSelect" class="select-field" aria-label="نوع الخطة">
-          <option value="daily">خطة يومية</option>
-          <option value="weekly">خطة أسبوعية</option>
-          <option value="monthly">خطة شهرية</option>
-        </select>
-
-        <select id="planSubjectSelect" class="select-field" aria-label="المادة">
-          <option value="عام">كل مواد قسمي</option>
-        </select>
-
-        <input id="planHoursInput" class="input-field" type="number" min="0.5" max="24" step="0.5" placeholder="عدد الساعات" />
-        <input id="planPeriodInput" class="input-field" type="text" placeholder="الفترة" />
-        <input id="planInput" class="input-field" style="grid-column: 1 / -1;" type="text" placeholder="اكتب هدف الخطة..." required />
-        <button class="btn btn-primary" style="grid-column: 1 / -1;" type="submit">إضافة إلى خطتي</button>
-      </form>
-
-      <div id="planList" class="file-list"></div>
-    </section>
-
-    <!-- مؤقت المذاكرة -->
-    <section id="timerScreen" class="sub-panel hidden">
-      <div class="section-heading">
-        <h2>مؤقت المذاكرة</h2>
-        <button id="backFromTimerBtn" class="btn" type="button">العودة للرئيسية</button>
-      </div>
-
-      <div class="timer-box">
-        <div class="tabs" style="justify-content: center;">
-          <button class="tab-btn active" data-minutes="25" type="button">جلسة 25 دقيقة</button>
-          <button class="tab-btn" data-minutes="45" type="button">جلسة 45 دقيقة</button>
-          <button class="tab-btn" data-minutes="5" type="button">راحة 5 دقائق</button>
-        </div>
-
-        <div id="timerDisplay" class="timer-clock">25:00</div>
-
-        <div class="timer-controls">
-          <button id="startTimerBtn" class="btn btn-primary" type="button">بدء</button>
-          <button id="pauseTimerBtn" class="btn" type="button">إيقاف مؤقت</button>
-          <button id="resetTimerBtn" class="btn btn-gold" type="button">إعادة ضبط</button>
-        </div>
-
-        <div class="pill-badge" id="completedSessionsBadge">جلسات المذاكرة المنجزة اليوم: 0</div>
-      </div>
-    </section>
-
-    <!-- حاسبة النسبة المتوقعة -->
-    <section id="calcScreen" class="sub-panel hidden">
-      <div class="section-heading">
-        <h2>حاسبة النسبة المئوية المتوقعة</h2>
-        <button id="backFromCalcBtn" class="btn" type="button">العودة للرئيسية</button>
-      </div>
-      <p class="muted" style="margin-bottom: 12px;">أدخل درجاتك المتوقعة أو التجريبية (من 100) لحساب متوسط النسبة المئوية وتحديد المواد التي تحتاج تركيزاً أكبر.</p>
-
-      <div id="calcInputsGrid" class="grid-2" style="margin-bottom: 12px;"></div>
-      <button id="calculateGradeBtn" class="btn btn-primary" type="button">احسب النسبة المتوقعة</button>
-
-      <div id="calcResultBox" class="calc-result hidden"></div>
-    </section>
-
-    <!-- بنك الأسئلة السريع -->
-    <section id="quizScreen" class="sub-panel hidden">
-      <div class="section-heading">
-        <h2>بنك الأسئلة السريع</h2>
-        <button id="backFromQuizBtn" class="btn" type="button">العودة للرئيسية</button>
-      </div>
-      <div style="margin-bottom: 12px;">
-        <select id="quizSubjectSelect" class="select-field" aria-label="اختر المادة للأسئلة"></select>
-      </div>
-      <div id="quizList" class="file-list"></div>
-    </section>
-
-    <!-- نصائح الامتحان والقوانين المهمة -->
-    <section id="tipsScreen" class="sub-panel hidden">
-      <div class="section-heading">
-        <h2>نصائح الامتحان والقوانين المهمة</h2>
-        <button id="backFromTipsBtn" class="btn" type="button">العودة للرئيسية</button>
-      </div>
-
-      <div class="tabs" id="tipsTabs">
-        <button class="tab-btn active" data-tips-tab="advice" type="button">نصائح وإدارة الوقت</button>
-        <button class="tab-btn" data-tips-tab="laws" type="button">قوانين ونقاط سريعة</button>
-      </div>
-
-      <div id="tipsContent" class="file-list"></div>
-    </section>
-
-    <section id="globalSearchScreen" class="sub-panel hidden">
-      <div class="section-heading">
-        <h2>البحث في مواد قسمي</h2>
-        <button id="backFromSearchBtn" class="btn" type="button">العودة للرئيسية</button>
-      </div>
-      <input id="globalSearchInput" class="input-field" style="margin-bottom: 12px;" type="search" placeholder="ابحث عن مادة ضمن قسمك..." />
-      <div id="globalSearchResults" class="file-list"></div>
-    </section>
-
-    <section id="savedScreen" class="sub-panel hidden">
-      <div class="section-heading">
-        <h2>المحفوظات</h2>
-        <button id="backFromSavedBtn" class="btn" type="button">العودة للرئيسية</button>
-      </div>
-      <div id="savedList" class="file-list"></div>
-    </section>
-  </div>
-
-  <button id="helpFloatBtn" class="help-float-btn" type="button" aria-label="المساعدة والشكاوى">
-    <span class="help-circle">؟</span>
-    <span>مساعدة</span>
-  </button>
-
-  <div id="complaintModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="complaintModalTitle">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h3 id="complaintModalTitle">إرسال شكوى أو اقتراح</h3>
-        <button id="closeComplaintModalBtn" class="close-x" type="button" aria-label="إغلاق">✕</button>
-      </div>
-      <form id="complaintForm" style="display: flex; flex-direction: column; gap: 10px;">
-        <input id="complaintSenderInput" class="input-field" type="text" placeholder="اسمك أو لقبك (اختياري)" />
-        <textarea id="complaintTextInput" class="textarea-field" placeholder="اكتب الشكوى أو الاقتراح..." required></textarea>
-        <button class="btn btn-primary" type="submit">إرسال الشكوى</button>
-      </form>
-    </div>
-  </div>
-
-  <script>
-    const SITE_URL = "https://mohammed0992160-bot.github.io/sudan-certificate-heroes/";
-    const OWNER_EMAIL = "your-email@example.com";
-
-    // سهولة الإضافة مستقبلاً: أضف أي ملف أو سؤال أو قانون جديد مباشرة هنا
-    const LIBRARY_DATA = {
-      "الفيزياء": {
-        exams: [{ title: "امتحان الفيزياء - نموذج", file: "" }],
-        solutions: [{ title: "حلول امتحان الفيزياء", file: "" }],
-        books: [{ title: "كتاب الفيزياء", file: "" }],
-        reviews: [{ title: "مراجعة شاملة - الفيزياء", file: "" }]
-      },
-      "الكيمياء": {
-        exams: [
-          { title: "إمتحان الكيمياء 2003", file: "إمتحان الكيمياء 2003.pdf" },
-          { title: "إمتحان الكيمياء 2004", file: "إمتحان الكيمياء 2004.pdf" },
-          { title: "إمتحان الكيمياء 2005", file: "إمتحان الكيمياء 2005.pdf" },
-          { title: "إمتحان الكيمياء 2006", file: "إمتحان الكيمياء 2006.pdf" },
-          { title: "إمتحان الكيمياء 2007", file: "إمتحان الكيمياء 2007.pdf" },
-          { title: "إمتحان الكيمياء 2008", file: "إمتحان الكيمياء 2008.pdf" },
-          { title: "إمتحان الكيمياء 2009", file: "إمتحان الكيمياء 2009.pdf" },
-          { title: "إمتحان الكيمياء 2010", file: "إمتحان الكيمياء 2010.pdf" },
-          { title: "إمتحان الكيمياء 2011", file: "إمتحان الكيمياء 2011.pdf" },
-          { title: "إمتحان الكيمياء 2012", file: "إمتحان الكيمياء 2012.pdf" },
-          { title: "إمتحان الكيمياء 2013", file: "إمتحان الكيمياء 2013.pdf" }
-        ],
-        solutions: [
-          { title: "حل الكيمياء 2006", file: "حل الكيمياء 2006.pdf" },
-          { title: "حل الكيمياء 2007", file: "حل الكيمياء 2007.pdf" },
-          { title: "حل الكيمياء 2008", file: "حل الكيمياء 2008.pdf" },
-          { title: "حل الكيمياء 2009", file: "حل الكيمياء 2009.pdf" },
-          { title: "حل الكيمياء 2010", file: "حل الكيمياء 2010.pdf" },
-          { title: "حل الكيمياء 2011", file: "حل الكيمياء 2011.pdf" },
-          { title: "حل الكيمياء 2012", file: "حل الكيمياء 2012.pdf" },
-          { title: "حل الكيمياء 2013", file: "حل الكيمياء 2013.pdf" },
-          { title: "حل الكيمياء 2014", file: "حل الكيمياء 2014.pdf" },
-          { title: "حل الكيمياء 2015", file: "حل الكيمياء 2015.pdf" },
-          { title: "حل الكيمياء 2016", file: "حل الكيمياء 2016.pdf" },
-          { title: "حل الكيمياء 2017", file: "حل الكيمياء 2017.pdf" },
-          { title: "حل الكيمياء 2018", file: "حل الكيمياء 2018.pdf" },
-          { title: "حل الكيمياء 2019", file: "حل الكيمياء 2019.pdf" },
-          { title: "حل الكيمياء 2020", file: "حل الكيمياء 2020.pdf" },
-          { title: "حل الكيمياء 2021", file: "حل الكيمياء 2021.pdf" },
-          { title: "حل الكيمياء 2022", file: "حل الكيمياء 2022.pdf" }
-        ],
-        books: [{ title: "كتاب الكيمياء", file: "" }],
-        reviews: [{ title: "مراجعة شاملة - الكيمياء", file: "" }]
-      },
-      "الرياضيات": {
-        exams: [{ title: "امتحان الرياضيات - نموذج", file: "" }],
-        solutions: [{ title: "حلول امتحان الرياضيات", file: "" }],
-        books: [{ title: "كتاب الرياضيات", file: "" }],
-        reviews: [{ title: "مراجعة شاملة - الرياضيات", file: "" }]
-      },
-      "اللغة الإنجليزية": {
-        exams: [{ title: "امتحان اللغة الإنجليزية - نموذج", file: "" }],
-        solutions: [{ title: "حلول امتحان اللغة الإنجليزية", file: "" }],
-        books: [{ title: "كتاب اللغة الإنجليزية", file: "" }],
-        reviews: [{ title: "مراجعة شاملة - اللغة الإنجليزية", file: "" }]
-      },
-      "اللغة العربية": {
-        exams: [{ title: "امتحان اللغة العربية - نموذج", file: "" }],
-        solutions: [{ title: "حلول امتحان اللغة العربية", file: "" }],
-        books: [{ title: "كتاب اللغة العربية", file: "" }],
-        reviews: [{ title: "مراجعة شاملة - اللغة العربية", file: "" }]
-      },
-      "التربية الإسلامية": {
-        exams: [{ title: "امتحان التربية الإسلامية - نموذج", file: "" }],
-        solutions: [{ title: "حلول امتحان التربية الإسلامية", file: "" }],
-        books: [{ title: "كتاب التربية الإسلامية", file: "" }],
-        reviews: [{ title: "مراجعة شاملة - التربية الإسلامية", file: "" }]
-      },
-      "الحاسوب": {
-        exams: [{ title: "امتحان الحاسوب - نموذج", file: "" }],
-        solutions: [{ title: "حلول امتحان الحاسوب", file: "" }],
-        books: [{ title: "كتاب الحاسوب", file: "" }],
-        reviews: [{ title: "مراجعة شاملة - الحاسوب", file: "" }]
-      },
-      "العلوم الهندسية": {
-        exams: [{ title: "امتحان العلوم الهندسية - نموذج", file: "" }],
-        solutions: [{ title: "حلول امتحان العلوم الهندسية", file: "" }],
-        books: [{ title: "كتاب العلوم الهندسية", file: "" }],
-        reviews: [{ title: "مراجعة شاملة - العلوم الهندسية", file: "" }]
-      },
-      "الأحياء": {
-        exams: [{ title: "امتحان الأحياء - نموذج", file: "" }],
-        solutions: [{ title: "حلول امتحان الأحياء", file: "" }],
-        books: [{ title: "كتاب الأحياء", file: "" }],
-        reviews: [{ title: "مراجعة شاملة - الأحياء", file: "" }]
-      },
-      "التاريخ": {
-        exams: [{ title: "امتحان التاريخ - نموذج", file: "" }],
-        solutions: [{ title: "حلول امتحان التاريخ", file: "" }],
-        books: [{ title: "كتاب التاريخ", file: "" }],
-        reviews: [{ title: "مراجعة شاملة - التاريخ", file: "" }]
-      },
-      "الجغرافيا": {
-        exams: [{ title: "امتحان الجغرافيا - نموذج", file: "" }],
-        solutions: [{ title: "حلول امتحان الجغرافيا", file: "" }],
-        books: [{ title: "كتاب الجغرافيا", file: "" }],
-        reviews: [{ title: "مراجعة شاملة - الجغرافيا", file: "" }]
-      },
-      "الدراسات الإسلامية": {
-        exams: [{ title: "امتحان الدراسات الإسلامية - نموذج", file: "" }],
-        solutions: [{ title: "حلول امتحان الدراسات الإسلامية", file: "" }],
-        books: [{ title: "كتاب الدراسات الإسلامية", file: "" }],
-        reviews: [{ title: "مراجعة شاملة - الدراسات الإسلامية", file: "" }]
-      }
-    };
-
-    const QUICK_QUIZZES = {
-      "الكيمياء": [
-        {
-          q: "ما الوحدة الدولية لقياس كمية المادة؟",
-          options: ["المول (mol)", "الجرام (g)", "اللتر (L)"],
-          answer: 0,
-          explain: "المول هو وحدة قياس كمية المادة في النظام الدولي."
-        },
-        {
-          q: "تفاعل الحمض مع القاعدة لتكوين ملح وماء يُسمى:",
-          options: ["أكسدة", "تعادل", "تحلل حراري"],
-          answer: 1,
-          explain: "تفاعل التعادل ينتج عنه ملح وماء."
-        }
-      ],
-      "الفيزياء": [
-        {
-          q: "وحدة قياس القوة في النظام الدولي هي:",
-          options: ["الجول", "النيوتن", "الواط"],
-          answer: 1,
-          explain: "القوة تُقاس بالنيوتن (N) حيث 1 نيوتن = كجم · م / ث²."
-        }
-      ],
-      "الرياضيات": [
-        {
-          q: "مشتقة الثابت بالنسبة لـ س تساوي:",
-          options: ["1", "صفر", "س"],
-          answer: 1,
-          explain: "معدل تغير مقدار ثابت يساوي صفراً."
-        }
-      ],
-      "الأحياء": [
-        {
-          q: "الميتوكندريا تُعرف بأنها مركز إنتاج:",
-          options: ["البروتين", "الطاقة (ATP)", "الدهون فقط"],
-          answer: 1,
-          explain: "تتم داخل الميتوكندريا عمليات التنفس الخلوي لإنتاج الطاقة."
-        }
-      ],
-      "اللغة العربية": [
-        {
-          q: "الفاعل في الجملة الفعلية حكمه الإعرابي الغالب:",
-          options: ["الرفع", "النصب", "الجر"],
-          answer: 0,
-          explain: "الأصل في الفاعل أن يكون مرفوعاً."
-        }
-      ],
-      "اللغة الإنجليزية": [
-        {
-          q: "Choose the correct form: She ___ to school every day.",
-          options: ["go", "goes", "going"],
-          answer: 1,
-          explain: "With singular third-person (She) in Present Simple, we add -es."
-        }
-      ]
-    };
-
-    const SUBJECT_LAWS = {
-      "الفيزياء": ["القوة = الكتلة × العجلة (ق = ك × جـ)", "السرعة المتوسطة = المسافة الكلية ÷ الزمن الكلي"],
-      "الكيمياء": ["عدد المولات = الكتلة بالجرام ÷ الكتلة المولية", "التركيز الم
+          <button id="serviceBooksBtn" class
