@@ -220,7 +220,7 @@
       font-weight: 800;
     }
 
-    .login-form {
+    .login-box {
       position: relative;
       z-index: 1;
       width: 100%;
@@ -942,7 +942,7 @@
     <section id="welcomeScreen" class="welcome-screen">
       <span class="welcome-tag">منصة أبطال الشهادة السودانية</span>
 
-      <form id="loginForm" class="login-form">
+      <div class="login-box">
         <div class="welcome-center">
           <h1>أهلاً بك في منصة أبطال الشهادة السودانية</h1>
           <p>ادخل إلى قسمك الدراسي لتجد موادك الخاصة فقط، مع الامتحانات والحلول والكتب وخطتك الدراسية.</p>
@@ -950,9 +950,9 @@
         </div>
 
         <div class="welcome-bottom">
-          <button id="enterPortalBtn" class="btn btn-primary" type="submit">دخول</button>
+          <button id="enterPortalBtn" class="btn btn-primary" type="button">دخول</button>
         </div>
-      </form>
+      </div>
     </section>
 
     <section id="duaScreen" class="dua-card hidden">
@@ -1279,7 +1279,6 @@
 
     let isLoggedIn = false;
     let showDuaGate = false;
-    let isEnteringPortal = false;
     let studentName = localStorage.getItem("sch_student") || "";
     let view = "track";
     let track = localStorage.getItem("sch_track") || null;
@@ -1299,7 +1298,6 @@
     const duaScreen = document.getElementById("duaScreen");
     const duaGreeting = document.getElementById("duaGreeting");
     const startAfterDuaBtn = document.getElementById("startAfterDuaBtn");
-    const loginForm = document.getElementById("loginForm");
     const enterPortalBtn = document.getElementById("enterPortalBtn");
     const studentNameInput = document.getElementById("studentNameInput");
     const studentBadge = document.getElementById("studentBadge");
@@ -1815,5 +1813,260 @@
       renderSubjects();
     }
 
-    function completeLoginFlow() {
-      if (isEnteringPortal || isLoggedIn) return;
+    function handleEnterClick() {
+      hideBanner();
+      const typed = studentNameInput.value.trim();
+      if (typed) {
+        studentName = typed;
+        localStorage.setItem("sch_student", studentName);
+      }
+      isLoggedIn = true;
+      showDuaGate = true;
+      render();
+    }
+
+    enterPortalBtn.onclick = handleEnterClick;
+
+    studentNameInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        handleEnterClick();
+      }
+    });
+
+    startAfterDuaBtn.onclick = () => {
+      showDuaGate = false;
+      if (!track) {
+        view = "track";
+      } else if (track === "science" && !elective) {
+        view = "elective";
+      } else {
+        view = "subjects";
+      }
+      render();
+    };
+
+    document.getElementById("logoutBtn").onclick = () => {
+      isLoggedIn = false;
+      showDuaGate = false;
+      activeSubject = null;
+      hideBanner();
+      closeDrawer();
+      render();
+    };
+
+    document.getElementById("openDrawerBtn").onclick = openDrawer;
+    drawerBackdrop.onclick = closeDrawer;
+
+    document.querySelectorAll(".drawer-item[data-nav]").forEach((btn) => {
+      btn.onclick = () => {
+        showDuaGate = false;
+        const target = btn.dataset.nav;
+        if (target === "home") {
+          view = !track ? "track" : track === "science" && !elective ? "elective" : "subjects";
+        } else {
+          view = target;
+        }
+        closeDrawer();
+        render();
+      };
+    });
+
+    document.getElementById("shareAppBtn").onclick = async () => {
+      closeDrawer();
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: "أبطال الشهادة السودانية",
+            text: "منصة أبطال الشهادة السودانية للامتحانات والحلول والكتب المدرسية والمراجعات",
+            url: SITE_URL
+          });
+          return;
+        } catch (err) {}
+      }
+      if (navigator.clipboard) {
+        await navigator.clipboard.writeText(SITE_URL);
+      }
+      showBanner("تم نسخ رابط المنصة: " + SITE_URL);
+    };
+
+    document.getElementById("helpFloatBtn").onclick = openComplaintModal;
+    document.getElementById("openComplaintFromDrawerBtn").onclick = () => {
+      closeDrawer();
+      openComplaintModal();
+    };
+    document.getElementById("openInboxBtn").onclick = () => {
+      closeDrawer();
+      openInboxModal();
+    };
+    document.getElementById("closeComplaintModalBtn").onclick = closeComplaintModal;
+    document.getElementById("closeInboxModalBtn").onclick = closeInboxModal;
+
+    complaintModal.onclick = (e) => {
+      if (e.target === complaintModal) closeComplaintModal();
+    };
+    inboxModal.onclick = (e) => {
+      if (e.target === inboxModal) closeInboxModal();
+    };
+
+    complaintForm.onsubmit = async (e) => {
+      e.preventDefault();
+      const bodyText = complaintTextInput.value.trim();
+      if (!bodyText) return;
+      const sender = (complaintSenderInput.value || studentName || "بطل").trim();
+      const trackLabel =
+        track === "science" ? `علمي (${elective || "لم يحدد الاختيارية"})` : track === "arts" ? "أدبي" : "غير محدد";
+      const nowLabel = new Date().toLocaleString("ar-SD", { hour12: true });
+      let deliveryStatus = "محفوظ محلياً";
+
+      if (OWNER_EMAIL && OWNER_EMAIL !== "your-email@example.com") {
+        try {
+          const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(OWNER_EMAIL)}`, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "Accept": "application/json"
+            },
+            body: JSON.stringify({
+              _subject: "شكوى / اقتراح جديد - منصة أبطال الشهادة السودانية",
+              المرسل: sender,
+              القسم: trackLabel,
+              الوقت: nowLabel,
+              الرسالة: bodyText
+            })
+          });
+          if (res.ok) {
+            deliveryStatus = "تم الإرسال إلى بريد الإدارة";
+          }
+        } catch (err) {
+          deliveryStatus = "محفوظ محلياً (تعذر الاتصال بالإرسال الخارجي)";
+        }
+      }
+
+      complaintBox.unshift({
+        sender,
+        track: trackLabel,
+        text: bodyText,
+        time: nowLabel,
+        deliveryStatus
+      });
+      saveComplaintsToStorage();
+      complaintTextInput.value = "";
+      closeComplaintModal();
+      showBanner(
+        OWNER_EMAIL !== "your-email@example.com"
+          ? "تم إرسال شكواك بنجاح وحفظها في المنصة."
+          : "تم حفظ شكواك في المنصة. حدّث OWNER_EMAIL في الكود ببريدك ليصلك إشعار فوري."
+      );
+    };
+
+    document.getElementById("chooseScienceBtn").onclick = () => {
+      track = "science";
+      localStorage.setItem("sch_track", "science");
+      activeSubject = null;
+      view = elective ? "subjects" : "elective";
+      render();
+    };
+
+    document.getElementById("chooseArtsBtn").onclick = () => {
+      track = "arts";
+      localStorage.setItem("sch_track", "arts");
+      activeSubject = null;
+      view = "subjects";
+      render();
+    };
+
+    document.getElementById("changeTrackBtn").onclick = () => {
+      activeSubject = null;
+      view = "track";
+      render();
+    };
+
+    document.getElementById("backToTrackFromElectiveBtn").onclick = () => {
+      view = "track";
+      render();
+    };
+
+    changeElectiveBtn.onclick = () => {
+      view = "elective";
+      render();
+    };
+
+    document.getElementById("backSubjectsBtn").onclick = () => {
+      activeSubject = null;
+      view = "subjects";
+      render();
+    };
+
+    document.getElementById("backFromBooksBtn").onclick = () => {
+      view = "subjects";
+      render();
+    };
+
+    document.getElementById("backFromPlanBtn").onclick = () => {
+      view = track ? "subjects" : "track";
+      render();
+    };
+
+    document.getElementById("backFromSearchBtn").onclick = () => {
+      view = "subjects";
+      render();
+    };
+
+    document.getElementById("backFromSavedBtn").onclick = () => {
+      view = track ? "subjects" : "track";
+      render();
+    };
+
+    toggleSaveSubjectBtn.onclick = () => {
+      if (!activeSubject) return;
+      if (savedSubjects.includes(activeSubject)) {
+        savedSubjects = savedSubjects.filter((s) => s !== activeSubject);
+      } else {
+        savedSubjects.push(activeSubject);
+      }
+      localStorage.setItem("sch_saved", JSON.stringify(savedSubjects));
+      renderDetail();
+    };
+
+    planForm.onsubmit = (e) => {
+      e.preventDefault();
+      const val = planInput.value.trim();
+      if (!val) return;
+      const hours = Number(planHoursInput.value);
+      planItems.unshift({
+        title: val,
+        type: planTypeSelect.value,
+        subject: planSubjectSelect.value,
+        hours: hours > 0 ? hours : 1,
+        period: planPeriodInput.value.trim(),
+        done: false
+      });
+      savePlanToStorage();
+      planInput.value = "";
+      planHoursInput.value = "";
+      planPeriodInput.value = "";
+      renderPlan();
+    };
+
+    document.querySelectorAll("#planFilterTabs .tab-btn").forEach((btn) => {
+      btn.onclick = () => {
+        activePlanFilter = btn.dataset.planFilter;
+        renderPlan();
+      };
+    });
+
+    document.querySelectorAll("#tabsBar .tab-btn").forEach((btn) => {
+      btn.onclick = () => {
+        activeTab = btn.dataset.tab;
+        renderDetail();
+      };
+    });
+
+    searchInput.oninput = () => renderSubjects();
+    globalSearchInput.oninput = () => renderGlobalSearch();
+
+    render();
+  </script>
+</body>
+</html>
