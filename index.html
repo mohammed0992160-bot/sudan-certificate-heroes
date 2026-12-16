@@ -238,7 +238,6 @@
       font-size: 1.02rem;
     }
 
-    /* شاشة الدعاء المباشرة بعد الدخول */
     .dua-gate-card {
       max-width: 600px;
       margin: 28px auto;
@@ -858,9 +857,8 @@
 
       <button class="drawer-item" data-nav="search" type="button">🔍 البحث في قسمي</button>
       <button class="drawer-item" data-nav="saved" type="button">🔖 المحفوظات</button>
-      <button class="drawer-item" id="shareAppBtn" type="button">🔗 شارك التطبيق</button>
+      <button class="drawer-item" id="shareSiteBtn" type="button">🔗 شارك المنصة</button>
       <button class="drawer-item" id="openComplaintFromDrawerBtn" type="button">✉️ إرسال شكوى أو اقتراح</button>
-      <button class="drawer-item" id="openInboxBtn" type="button">📥 صندوق الشكاوى</button>
       <button class="drawer-item" id="logoutBtn" type="button">🚪 تسجيل خروج</button>
     </div>
 
@@ -886,7 +884,6 @@
 
     <div id="platformBanner" class="banner hidden"></div>
 
-    <!-- شاشة الدخول -->
     <section id="welcomeScreen" class="welcome-card">
       <span class="welcome-top-tag">منصة أبطال الشهادة السودانية</span>
 
@@ -901,7 +898,6 @@
       </div>
     </section>
 
-    <!-- شاشة الدعاء مباشرة بعد الدخول -->
     <section id="duaScreen" class="dua-gate-card hidden">
       <span class="dua-gate-lead">بالتوفيق في رحلتك يا بطل — اقرأ الدعاء</span>
       <h2 id="duaTitle">دعاء التوفيق والتفوق</h2>
@@ -911,7 +907,6 @@
       <button id="startAfterDuaBtn" class="btn btn-primary" type="button">ابدأ</button>
     </section>
 
-    <!-- الواجهة الرئيسية -->
     <section id="dashboardScreen" class="dashboard-shell hidden">
       <div class="greeting-bar">
         <div>
@@ -1110,20 +1105,9 @@
     </div>
   </div>
 
-  <div id="inboxModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="inboxModalTitle">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h3 id="inboxModalTitle">صندوق الشكاوى</h3>
-        <button id="closeInboxModalBtn" class="close-x" type="button" aria-label="إغلاق">✕</button>
-      </div>
-      <div id="inboxList" class="file-list"></div>
-    </div>
-  </div>
-
   <script>
     const SITE_URL = "https://mohammed0992160-bot.github.io/sudan-certificate-heroes/";
     const OWNER_EMAIL = "your-email@example.com";
-    const ADMIN_PASSCODE = "2026";
 
     const LIBRARY_DATA = {
       "الفيزياء": {
@@ -1324,8 +1308,6 @@
     const complaintForm = document.getElementById("complaintForm");
     const complaintSenderInput = document.getElementById("complaintSenderInput");
     const complaintTextInput = document.getElementById("complaintTextInput");
-    const inboxModal = document.getElementById("inboxModal");
-    const inboxList = document.getElementById("inboxList");
 
     if (studentName) {
       studentNameInput.value = studentName;
@@ -1358,56 +1340,6 @@
 
     function closeComplaintModal() {
       complaintModal.classList.add("hidden");
-    }
-
-    function renderInboxList() {
-      inboxList.innerHTML = "";
-      if (!complaintBox.length) {
-        inboxList.innerHTML = `<div class="muted">لا توجد شكاوى حتى الآن.</div>`;
-        return;
-      }
-      complaintBox.forEach((item, idx) => {
-        const row = document.createElement("div");
-        row.className = "file-item";
-        row.innerHTML = `
-          <div>
-            <strong>${item.sender} • ${item.track}</strong>
-            <div class="muted">${item.time} • ${item.deliveryStatus || "محفوظ"}</div>
-            <div style="margin-top: 4px;">${item.text}</div>
-          </div>
-          <div style="display: flex; gap: 6px;">
-            <button class="btn" style="padding: 6px 11px; font-size: 0.84rem;" type="button" data-copy="${idx}">نسخ</button>
-            <button class="btn" style="padding: 6px 11px; font-size: 0.84rem;" type="button" data-del="${idx}">حذف</button>
-          </div>
-        `;
-        row.querySelector("[data-copy]").onclick = async () => {
-          if (navigator.clipboard) {
-            await navigator.clipboard.writeText(`${item.sender}: ${item.text}`);
-          }
-          showBanner("تم نسخ نص الشكوى.");
-        };
-        row.querySelector("[data-del]").onclick = () => {
-          complaintBox.splice(idx, 1);
-          localStorage.setItem("sch_complaints", JSON.stringify(complaintBox));
-          renderInboxList();
-        };
-        inboxList.appendChild(row);
-      });
-    }
-
-    function openInboxModal() {
-      const code = prompt("أدخل رمز الإدارة لعرض الشكاوى:");
-      if (code !== ADMIN_PASSCODE) {
-        showBanner("رمز الإدارة غير صحيح.");
-        return;
-      }
-      hideBanner();
-      renderInboxList();
-      inboxModal.classList.remove("hidden");
-    }
-
-    function closeInboxModal() {
-      inboxModal.classList.add("hidden");
     }
 
     function getSectionSubjects() {
@@ -1963,12 +1895,12 @@
       };
     });
 
-    document.getElementById("shareAppBtn").onclick = async () => {
+    document.getElementById("shareSiteBtn").onclick = async () => {
       closeDrawer();
       if (navigator.share) {
         try {
           await navigator.share({
-            title: "أبطال الشهادة السودانية",
+            title: "منصة أبطال الشهادة السودانية",
             text: "منصة أبطال الشهادة السودانية للامتحانات والحلول والكتب والمراجعات",
             url: SITE_URL
           });
@@ -1986,18 +1918,10 @@
       closeDrawer();
       openComplaintModal();
     };
-    document.getElementById("openInboxBtn").onclick = () => {
-      closeDrawer();
-      openInboxModal();
-    };
     document.getElementById("closeComplaintModalBtn").onclick = closeComplaintModal;
-    document.getElementById("closeInboxModalBtn").onclick = closeInboxModal;
 
     complaintModal.onclick = (e) => {
       if (e.target === complaintModal) closeComplaintModal();
-    };
-    inboxModal.onclick = (e) => {
-      if (e.target === inboxModal) closeInboxModal();
     };
 
     complaintForm.onsubmit = async (e) => {
@@ -2016,7 +1940,7 @@
             method: "POST",
             headers: { "Content-Type": "application/json", "Accept": "application/json" },
             body: JSON.stringify({
-              _subject: "شكوى / اقتراح - أبطال الشهادة السودانية",
+              _subject: "شكوى / اقتراح - منصة أبطال الشهادة السودانية",
               المرسل: sender,
               القسم: trackLabel,
               الوقت: nowLabel,
