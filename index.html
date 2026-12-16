@@ -238,6 +238,7 @@
       font-size: 1.02rem;
     }
 
+    /* شاشة الدعاء المباشرة بعد الدخول */
     .dua-gate-card {
       max-width: 600px;
       margin: 28px auto;
@@ -308,18 +309,6 @@
       font-size: 0.9rem;
       color: var(--ink-muted);
       font-weight: 600;
-    }
-
-    .challenge-card {
-      background: #f4fafe;
-      border: 1px solid #cde3f5;
-      border-radius: 18px;
-      padding: 14px 16px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
     }
 
     .section-heading {
@@ -421,10 +410,6 @@
     .service-solutions { background: linear-gradient(180deg, #ffedd5 0%, #fed7aa 100%); color: #6c2704; }
     .service-books { background: linear-gradient(180deg, #e0e7ff 0%, #c7d2fe 100%); color: #1e296b; }
     .service-plan { background: linear-gradient(180deg, #dcfce7 0%, #bbf7d0 100%); color: #0f4c2c; }
-    .service-timer { background: linear-gradient(180deg, #fef9c3 0%, #fef08a 100%); color: #713f12; }
-    .service-calc { background: linear-gradient(180deg, #f3e8ff 0%, #e9d5ff 100%); color: #4c1d95; }
-    .service-quiz { background: linear-gradient(180deg, #e0f2fe 0%, #bae6fd 100%); color: #075985; }
-    .service-tips { background: linear-gradient(180deg, #fce7f3 0%, #fbcfe8 100%); color: #831843; }
 
     .service-badge {
       width: 42px;
@@ -628,58 +613,6 @@
       color: #b45309;
       font-size: 0.84rem;
       font-weight: 700;
-    }
-
-    .timer-box {
-      text-align: center;
-      padding: 12px 8px;
-    }
-
-    .timer-clock {
-      font-size: clamp(2.3rem, 7vw, 3.4rem);
-      font-weight: 900;
-      color: var(--sidebar-dark);
-      margin: 12px 0;
-    }
-
-    .timer-controls {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .calc-result {
-      background: #f4fafe;
-      border: 1px solid #cde3f5;
-      border-radius: 14px;
-      padding: 14px;
-      margin-top: 12px;
-    }
-
-    .quiz-option {
-      width: 100%;
-      text-align: right;
-      background: #ffffff;
-      border: 1.5px solid #cfe3f4;
-      border-radius: 12px;
-      padding: 9px 12px;
-      cursor: pointer;
-      font-weight: 700;
-      color: var(--ink-main);
-    }
-
-    .quiz-option.correct {
-      border-color: #16a34a;
-      background: #dcfce7;
-      color: #14532d;
-    }
-
-    .quiz-option.wrong {
-      border-color: #dc2626;
-      background: #fee2e2;
-      color: #7f1d1d;
     }
 
     .plan-form-grid {
@@ -920,17 +853,14 @@
       <button class="drawer-item active" data-nav="home" type="button">🏠 قسمي الدراسي</button>
       <button class="drawer-item" data-nav="library" type="button">📚 كتب قسمي</button>
       <button class="drawer-item" data-nav="plan" type="button">📅 خطتي الدراسية</button>
-      <button class="drawer-item" data-nav="timer" type="button">⏱️ مؤقت المذاكرة</button>
-      <button class="drawer-item" data-nav="calc" type="button">🧮 حاسبة النسبة</button>
-      <button class="drawer-item" data-nav="quiz" type="button">⚡ بنك الأسئلة السريع</button>
-      <button class="drawer-item" data-nav="tips" type="button">💡 نصائح وقوانين</button>
 
       <div class="drawer-divider"></div>
 
       <button class="drawer-item" data-nav="search" type="button">🔍 البحث في قسمي</button>
       <button class="drawer-item" data-nav="saved" type="button">🔖 المحفوظات</button>
-      <button class="drawer-item" id="shareSiteBtn" type="button">🔗 شارك المنصة</button>
+      <button class="drawer-item" id="shareAppBtn" type="button">🔗 شارك التطبيق</button>
       <button class="drawer-item" id="openComplaintFromDrawerBtn" type="button">✉️ إرسال شكوى أو اقتراح</button>
+      <button class="drawer-item" id="openInboxBtn" type="button">📥 صندوق الشكاوى</button>
       <button class="drawer-item" id="logoutBtn" type="button">🚪 تسجيل خروج</button>
     </div>
 
@@ -956,6 +886,7 @@
 
     <div id="platformBanner" class="banner hidden"></div>
 
+    <!-- شاشة الدخول -->
     <section id="welcomeScreen" class="welcome-card">
       <span class="welcome-top-tag">منصة أبطال الشهادة السودانية</span>
 
@@ -970,6 +901,7 @@
       </div>
     </section>
 
+    <!-- شاشة الدعاء مباشرة بعد الدخول -->
     <section id="duaScreen" class="dua-gate-card hidden">
       <span class="dua-gate-lead">بالتوفيق في رحلتك يا بطل — اقرأ الدعاء</span>
       <h2 id="duaTitle">دعاء التوفيق والتفوق</h2>
@@ -979,6 +911,7 @@
       <button id="startAfterDuaBtn" class="btn btn-primary" type="button">ابدأ</button>
     </section>
 
+    <!-- الواجهة الرئيسية -->
     <section id="dashboardScreen" class="dashboard-shell hidden">
       <div class="greeting-bar">
         <div>
@@ -989,15 +922,6 @@
           <button id="openElectiveQuickBtn" class="btn hidden" type="button">تغيير المادة الاختيارية</button>
           <button id="openSubjectsQuickBtn" class="btn btn-primary" type="button">عرض مواد قسمي</button>
         </div>
-      </div>
-
-      <div class="challenge-card">
-        <div>
-          <span class="pill-badge">🎯 تحدي اليوم</span>
-          <div id="dailyChallengeText" style="font-weight: 800; margin-top: 4px;">حل 10 أسئلة من امتحان سابق مع مراجعة الأخطاء.</div>
-          <span id="dailyChallengeStatus" class="muted">حالة التحدي: غير مكتمل</span>
-        </div>
-        <button id="toggleChallengeBtn" class="btn btn-gold" type="button">إتمام التحدي</button>
       </div>
 
       <div>
@@ -1038,4 +962,1082 @@
             <strong>حلول الامتحانات</strong>
           </button>
 
-          <button id="serviceBooksBtn" class
+          <button id="serviceBooksBtn" class="service-card service-books" type="button">
+            <span class="service-badge">📚</span>
+            <strong>كتب قسمي</strong>
+          </button>
+
+          <button id="servicePlanBtn" class="service-card service-plan" type="button">
+            <span class="service-badge">📅</span>
+            <strong>خطتي الدراسية</strong>
+          </button>
+        </div>
+      </div>
+
+      <div class="stats-box">
+        <h4>إحصائيات سريعة</h4>
+        <div class="stats-mini-grid">
+          <div class="stat-mini-card">
+            <strong>100%</strong>
+            <span>للتفوق بإذن الله</span>
+          </div>
+          <div class="stat-mini-card">
+            <strong id="quickSavedCount">0</strong>
+            <span>مادة محفوظة</span>
+          </div>
+          <div class="stat-mini-card">
+            <strong id="quickPlanCount">0</strong>
+            <span>بند في خطتي</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="electiveScreen" class="sub-panel hidden">
+      <div class="section-heading">
+        <h2>اختر مادتك الاختيارية للقسم العلمي</h2>
+        <button id="backDashFromElectiveBtn" class="btn" type="button">العودة للرئيسية</button>
+      </div>
+      <div id="electiveGrid" class="grid-3"></div>
+    </section>
+
+    <section id="subjectsScreen" class="sub-panel hidden">
+      <div class="section-heading">
+        <h2 id="subjectsTitle">مواد القسم</h2>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button id="changeElectiveBtn" class="btn hidden" type="button">تغيير المادة الاختيارية</button>
+          <button id="backDashFromSubjectsBtn" class="btn" type="button">الرئيسية</button>
+        </div>
+      </div>
+      <input id="searchInput" class="input-field" style="margin-bottom: 12px;" type="search" placeholder="ابحث في مواد قسمك..." />
+      <div id="subjectsGrid" class="grid-2"></div>
+    </section>
+
+    <section id="subjectDetailScreen" class="sub-panel hidden">
+      <div class="section-heading">
+        <h2 id="subjectDetailTitle">المادة</h2>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button id="toggleSaveSubjectBtn" class="btn" type="button">حفظ المادة</button>
+          <button id="backSubjectsBtn" class="btn btn-gold" type="button">العودة لمواد قسمي</button>
+        </div>
+      </div>
+      <div class="tabs" id="tabsBar">
+        <button class="tab-btn active" data-tab="exams" type="button">الامتحانات</button>
+        <button class="tab-btn" data-tab="solutions" type="button">حلول الامتحانات</button>
+        <button class="tab-btn" data-tab="books" type="button">الكتب</button>
+        <button class="tab-btn" data-tab="reviews" type="button">المراجعات</button>
+      </div>
+      <div id="filesList" class="file-list"></div>
+    </section>
+
+    <section id="allBooksScreen" class="sub-panel hidden">
+      <div class="section-heading">
+        <h2 id="allBooksTitle">كتب قسمي الدراسي</h2>
+        <button id="backFromBooksBtn" class="btn" type="button">العودة للرئيسية</button>
+      </div>
+      <div id="allBooksList" class="file-list"></div>
+    </section>
+
+    <section id="planScreen" class="sub-panel hidden">
+      <div class="section-heading">
+        <h2>خطتي الدراسية</h2>
+        <button id="backFromPlanBtn" class="btn" type="button">العودة للرئيسية</button>
+      </div>
+
+      <div class="tabs" id="planFilterTabs">
+        <button class="tab-btn active" data-plan-filter="all" type="button">الكل (<span id="totalTasksCount">0</span>)</button>
+        <button class="tab-btn" data-plan-filter="daily" type="button">يومية</button>
+        <button class="tab-btn" data-plan-filter="weekly" type="button">أسبوعية</button>
+        <button class="tab-btn" data-plan-filter="monthly" type="button">شهرية</button>
+        <span class="pill-badge" id="totalHoursCount">0 ساعة</span>
+        <span class="pill-badge" id="completedTasksCount">0 منجز</span>
+      </div>
+
+      <form id="planForm" class="plan-form-grid">
+        <select id="planTypeSelect" class="select-field" aria-label="نوع الخطة">
+          <option value="daily">خطة يومية</option>
+          <option value="weekly">خطة أسبوعية</option>
+          <option value="monthly">خطة شهرية</option>
+        </select>
+
+        <select id="planSubjectSelect" class="select-field" aria-label="المادة">
+          <option value="عام">كل مواد قسمي</option>
+        </select>
+
+        <input id="planHoursInput" class="input-field" type="number" min="0.5" max="24" step="0.5" placeholder="عدد الساعات" />
+        <input id="planPeriodInput" class="input-field" type="text" placeholder="الفترة" />
+        <input id="planInput" class="input-field" style="grid-column: 1 / -1;" type="text" placeholder="اكتب هدف الخطة..." required />
+        <button class="btn btn-primary" style="grid-column: 1 / -1;" type="submit">إضافة إلى خطتي</button>
+      </form>
+
+      <div id="planList" class="file-list"></div>
+    </section>
+
+    <section id="globalSearchScreen" class="sub-panel hidden">
+      <div class="section-heading">
+        <h2>البحث في مواد قسمي</h2>
+        <button id="backFromSearchBtn" class="btn" type="button">العودة للرئيسية</button>
+      </div>
+      <input id="globalSearchInput" class="input-field" style="margin-bottom: 12px;" type="search" placeholder="ابحث عن مادة ضمن قسمك..." />
+      <div id="globalSearchResults" class="file-list"></div>
+    </section>
+
+    <section id="savedScreen" class="sub-panel hidden">
+      <div class="section-heading">
+        <h2>المحفوظات</h2>
+        <button id="backFromSavedBtn" class="btn" type="button">العودة للرئيسية</button>
+      </div>
+      <div id="savedList" class="file-list"></div>
+    </section>
+  </div>
+
+  <button id="helpFloatBtn" class="help-float-btn" type="button" aria-label="المساعدة والشكاوى">
+    <span class="help-circle">؟</span>
+    <span>مساعدة</span>
+  </button>
+
+  <div id="complaintModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="complaintModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="complaintModalTitle">إرسال شكوى أو اقتراح</h3>
+        <button id="closeComplaintModalBtn" class="close-x" type="button" aria-label="إغلاق">✕</button>
+      </div>
+      <form id="complaintForm" style="display: flex; flex-direction: column; gap: 10px;">
+        <input id="complaintSenderInput" class="input-field" type="text" placeholder="اسمك أو لقبك (اختياري)" />
+        <textarea id="complaintTextInput" class="textarea-field" placeholder="اكتب الشكوى أو الاقتراح..." required></textarea>
+        <button class="btn btn-primary" type="submit">إرسال الشكوى</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="inboxModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="inboxModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="inboxModalTitle">صندوق الشكاوى</h3>
+        <button id="closeInboxModalBtn" class="close-x" type="button" aria-label="إغلاق">✕</button>
+      </div>
+      <div id="inboxList" class="file-list"></div>
+    </div>
+  </div>
+
+  <script>
+    const SITE_URL = "https://mohammed0992160-bot.github.io/sudan-certificate-heroes/";
+    const OWNER_EMAIL = "your-email@example.com";
+    const ADMIN_PASSCODE = "2026";
+
+    const LIBRARY_DATA = {
+      "الفيزياء": {
+        exams: [{ title: "امتحان الفيزياء - نموذج", file: "" }],
+        solutions: [{ title: "حلول امتحان الفيزياء", file: "" }],
+        books: [{ title: "كتاب الفيزياء", file: "" }],
+        reviews: [{ title: "مراجعة شاملة - الفيزياء", file: "" }]
+      },
+      "الكيمياء": {
+        exams: [
+          { title: "إمتحان الكيمياء 2003", file: "إمتحان الكيمياء 2003.pdf" },
+          { title: "إمتحان الكيمياء 2004", file: "إمتحان الكيمياء 2004.pdf" },
+          { title: "إمتحان الكيمياء 2005", file: "إمتحان الكيمياء 2005.pdf" },
+          { title: "إمتحان الكيمياء 2006", file: "إمتحان الكيمياء 2006.pdf" },
+          { title: "إمتحان الكيمياء 2007", file: "إمتحان الكيمياء 2007.pdf" },
+          { title: "إمتحان الكيمياء 2008", file: "إمتحان الكيمياء 2008.pdf" },
+          { title: "إمتحان الكيمياء 2009", file: "إمتحان الكيمياء 2009.pdf" },
+          { title: "إمتحان الكيمياء 2010", file: "إمتحان الكيمياء 2010.pdf" },
+          { title: "إمتحان الكيمياء 2011", file: "إمتحان الكيمياء 2011.pdf" },
+          { title: "إمتحان الكيمياء 2012", file: "إمتحان الكيمياء 2012.pdf" },
+          { title: "إمتحان الكيمياء 2013", file: "إمتحان الكيمياء 2013.pdf" }
+        ],
+        solutions: [
+          { title: "حل الكيمياء 2006", file: "حل الكيمياء 2006.pdf" },
+          { title: "حل الكيمياء 2007", file: "حل الكيمياء 2007.pdf" },
+          { title: "حل الكيمياء 2008", file: "حل الكيمياء 2008.pdf" },
+          { title: "حل الكيمياء 2009", file: "حل الكيمياء 2009.pdf" },
+          { title: "حل الكيمياء 2010", file: "حل الكيمياء 2010.pdf" },
+          { title: "حل الكيمياء 2011", file: "حل الكيمياء 2011.pdf" },
+          { title: "حل الكيمياء 2012", file: "حل الكيمياء 2012.pdf" },
+          { title: "حل الكيمياء 2013", file: "حل الكيمياء 2013.pdf" },
+          { title: "حل الكيمياء 2014", file: "حل الكيمياء 2014.pdf" },
+          { title: "حل الكيمياء 2015", file: "حل الكيمياء 2015.pdf" },
+          { title: "حل الكيمياء 2016", file: "حل الكيمياء 2016.pdf" },
+          { title: "حل الكيمياء 2017", file: "حل الكيمياء 2017.pdf" },
+          { title: "حل الكيمياء 2018", file: "حل الكيمياء 2018.pdf" },
+          { title: "حل الكيمياء 2019", file: "حل الكيمياء 2019.pdf" },
+          { title: "حل الكيمياء 2020", file: "حل الكيمياء 2020.pdf" },
+          { title: "حل الكيمياء 2021", file: "حل الكيمياء 2021.pdf" },
+          { title: "حل الكيمياء 2022", file: "حل الكيمياء 2022.pdf" }
+        ],
+        books: [{ title: "كتاب الكيمياء", file: "" }],
+        reviews: [{ title: "مراجعة شاملة - الكيمياء", file: "" }]
+      },
+      "الرياضيات": {
+        exams: [{ title: "امتحان الرياضيات - نموذج", file: "" }],
+        solutions: [{ title: "حلول امتحان الرياضيات", file: "" }],
+        books: [{ title: "كتاب الرياضيات", file: "" }],
+        reviews: [{ title: "مراجعة شاملة - الرياضيات", file: "" }]
+      },
+      "اللغة الإنجليزية": {
+        exams: [{ title: "امتحان اللغة الإنجليزية - نموذج", file: "" }],
+        solutions: [{ title: "حلول امتحان اللغة الإنجليزية", file: "" }],
+        books: [{ title: "كتاب اللغة الإنجليزية", file: "" }],
+        reviews: [{ title: "مراجعة شاملة - اللغة الإنجليزية", file: "" }]
+      },
+      "اللغة العربية": {
+        exams: [{ title: "امتحان اللغة العربية - نموذج", file: "" }],
+        solutions: [{ title: "حلول امتحان اللغة العربية", file: "" }],
+        books: [{ title: "كتاب اللغة العربية", file: "" }],
+        reviews: [{ title: "مراجعة شاملة - اللغة العربية", file: "" }]
+      },
+      "التربية الإسلامية": {
+        exams: [{ title: "امتحان التربية الإسلامية - نموذج", file: "" }],
+        solutions: [{ title: "حلول امتحان التربية الإسلامية", file: "" }],
+        books: [{ title: "كتاب التربية الإسلامية", file: "" }],
+        reviews: [{ title: "مراجعة شاملة - التربية الإسلامية", file: "" }]
+      },
+      "الحاسوب": {
+        exams: [{ title: "امتحان الحاسوب - نموذج", file: "" }],
+        solutions: [{ title: "حلول امتحان الحاسوب", file: "" }],
+        books: [{ title: "كتاب الحاسوب", file: "" }],
+        reviews: [{ title: "مراجعة شاملة - الحاسوب", file: "" }]
+      },
+      "العلوم الهندسية": {
+        exams: [{ title: "امتحان العلوم الهندسية - نموذج", file: "" }],
+        solutions: [{ title: "حلول امتحان العلوم الهندسية", file: "" }],
+        books: [{ title: "كتاب العلوم الهندسية", file: "" }],
+        reviews: [{ title: "مراجعة شاملة - العلوم الهندسية", file: "" }]
+      },
+      "الأحياء": {
+        exams: [{ title: "امتحان الأحياء - نموذج", file: "" }],
+        solutions: [{ title: "حلول امتحان الأحياء", file: "" }],
+        books: [{ title: "كتاب الأحياء", file: "" }],
+        reviews: [{ title: "مراجعة شاملة - الأحياء", file: "" }]
+      },
+      "التاريخ": {
+        exams: [{ title: "امتحان التاريخ - نموذج", file: "" }],
+        solutions: [{ title: "حلول امتحان التاريخ", file: "" }],
+        books: [{ title: "كتاب التاريخ", file: "" }],
+        reviews: [{ title: "مراجعة شاملة - التاريخ", file: "" }]
+      },
+      "الجغرافيا": {
+        exams: [{ title: "امتحان الجغرافيا - نموذج", file: "" }],
+        solutions: [{ title: "حلول امتحان الجغرافيا", file: "" }],
+        books: [{ title: "كتاب الجغرافيا", file: "" }],
+        reviews: [{ title: "مراجعة شاملة - الجغرافيا", file: "" }]
+      },
+      "الدراسات الإسلامية": {
+        exams: [{ title: "امتحان الدراسات الإسلامية - نموذج", file: "" }],
+        solutions: [{ title: "حلول امتحان الدراسات الإسلامية", file: "" }],
+        books: [{ title: "كتاب الدراسات الإسلامية", file: "" }],
+        reviews: [{ title: "مراجعة شاملة - الدراسات الإسلامية", file: "" }]
+      }
+    };
+
+    const SCIENCE_CORE = ["الفيزياء", "الكيمياء", "الرياضيات", "اللغة الإنجليزية", "اللغة العربية", "التربية الإسلامية"];
+    const SCIENCE_ELECTIVES = ["الحاسوب", "الأحياء", "العلوم الهندسية"];
+    const ARTS_SUBJECTS = [
+      "التاريخ",
+      "الجغرافيا",
+      "اللغة العربية",
+      "الرياضيات",
+      "الدراسات الإسلامية",
+      "التربية الإسلامية",
+      "اللغة الإنجليزية"
+    ];
+    const PLAN_TYPE_LABELS = { daily: "يومية", weekly: "أسبوعية", monthly: "شهرية" };
+
+    function normalizePlanItems(raw) {
+      if (!Array.isArray(raw)) return [];
+      return raw.map((item) =>
+        typeof item === "string"
+          ? { title: item, type: "daily", subject: "عام", hours: 1, period: "", done: false }
+          : {
+              title: item.title || "",
+              type: item.type || "daily",
+              subject: item.subject || "عام",
+              hours: Number(item.hours) > 0 ? Number(item.hours) : 1,
+              period: item.period || "",
+              done: Boolean(item.done)
+            }
+      );
+    }
+
+    let isLoggedIn = false;
+    let showDuaGate = false;
+    let studentName = localStorage.getItem("sch_student") || "";
+    let view = "dashboard";
+    let track = localStorage.getItem("sch_track") || null;
+    let elective = localStorage.getItem("sch_elective") || null;
+    let savedSubjects = JSON.parse(localStorage.getItem("sch_saved") || "[]");
+    let planItems = normalizePlanItems(JSON.parse(localStorage.getItem("sch_plan") || "[]"));
+    let complaintBox = JSON.parse(localStorage.getItem("sch_complaints") || "[]");
+    let activePlanFilter = "all";
+    let activeSubject = null;
+    let activeTab = "exams";
+
+    const drawerBackdrop = document.getElementById("drawerBackdrop");
+    const sideDrawer = document.getElementById("sideDrawer");
+    const mainTopbar = document.getElementById("mainTopbar");
+    const platformBanner = document.getElementById("platformBanner");
+    const welcomeScreen = document.getElementById("welcomeScreen");
+    const duaScreen = document.getElementById("duaScreen");
+    const duaTitle = document.getElementById("duaTitle");
+    const startAfterDuaBtn = document.getElementById("startAfterDuaBtn");
+    const dashboardScreen = document.getElementById("dashboardScreen");
+    const dashboardGreeting = document.getElementById("dashboardGreeting");
+    const enterPortalBtn = document.getElementById("enterPortalBtn");
+    const studentNameInput = document.getElementById("studentNameInput");
+    const studentBadge = document.getElementById("studentBadge");
+    const trackBadge = document.getElementById("trackBadge");
+    const openElectiveQuickBtn = document.getElementById("openElectiveQuickBtn");
+    const quickSavedCount = document.getElementById("quickSavedCount");
+    const quickPlanCount = document.getElementById("quickPlanCount");
+    const electiveScreen = document.getElementById("electiveScreen");
+    const electiveGrid = document.getElementById("electiveGrid");
+    const changeElectiveBtn = document.getElementById("changeElectiveBtn");
+    const subjectsScreen = document.getElementById("subjectsScreen");
+    const subjectsTitle = document.getElementById("subjectsTitle");
+    const subjectsGrid = document.getElementById("subjectsGrid");
+    const subjectDetailScreen = document.getElementById("subjectDetailScreen");
+    const subjectDetailTitle = document.getElementById("subjectDetailTitle");
+    const toggleSaveSubjectBtn = document.getElementById("toggleSaveSubjectBtn");
+    const filesList = document.getElementById("filesList");
+    const allBooksScreen = document.getElementById("allBooksScreen");
+    const allBooksTitle = document.getElementById("allBooksTitle");
+    const allBooksList = document.getElementById("allBooksList");
+    const planScreen = document.getElementById("planScreen");
+    const planForm = document.getElementById("planForm");
+    const planTypeSelect = document.getElementById("planTypeSelect");
+    const planSubjectSelect = document.getElementById("planSubjectSelect");
+    const planHoursInput = document.getElementById("planHoursInput");
+    const planPeriodInput = document.getElementById("planPeriodInput");
+    const planInput = document.getElementById("planInput");
+    const planList = document.getElementById("planList");
+    const totalTasksCount = document.getElementById("totalTasksCount");
+    const totalHoursCount = document.getElementById("totalHoursCount");
+    const completedTasksCount = document.getElementById("completedTasksCount");
+    const globalSearchScreen = document.getElementById("globalSearchScreen");
+    const globalSearchInput = document.getElementById("globalSearchInput");
+    const globalSearchResults = document.getElementById("globalSearchResults");
+    const savedScreen = document.getElementById("savedScreen");
+    const savedList = document.getElementById("savedList");
+    const searchInput = document.getElementById("searchInput");
+
+    const complaintModal = document.getElementById("complaintModal");
+    const complaintForm = document.getElementById("complaintForm");
+    const complaintSenderInput = document.getElementById("complaintSenderInput");
+    const complaintTextInput = document.getElementById("complaintTextInput");
+    const inboxModal = document.getElementById("inboxModal");
+    const inboxList = document.getElementById("inboxList");
+
+    if (studentName) {
+      studentNameInput.value = studentName;
+      complaintSenderInput.value = studentName;
+    }
+
+    function showBanner(msg) {
+      platformBanner.textContent = msg;
+      platformBanner.classList.remove("hidden");
+    }
+
+    function hideBanner() {
+      platformBanner.classList.add("hidden");
+    }
+
+    function openDrawer() {
+      if (!isLoggedIn || showDuaGate) return;
+      sideDrawer.classList.remove("hidden");
+      drawerBackdrop.classList.remove("hidden");
+    }
+
+    function closeDrawer() {
+      sideDrawer.classList.add("hidden");
+      drawerBackdrop.classList.add("hidden");
+    }
+
+    function openComplaintModal() {
+      complaintModal.classList.remove("hidden");
+    }
+
+    function closeComplaintModal() {
+      complaintModal.classList.add("hidden");
+    }
+
+    function renderInboxList() {
+      inboxList.innerHTML = "";
+      if (!complaintBox.length) {
+        inboxList.innerHTML = `<div class="muted">لا توجد شكاوى حتى الآن.</div>`;
+        return;
+      }
+      complaintBox.forEach((item, idx) => {
+        const row = document.createElement("div");
+        row.className = "file-item";
+        row.innerHTML = `
+          <div>
+            <strong>${item.sender} • ${item.track}</strong>
+            <div class="muted">${item.time} • ${item.deliveryStatus || "محفوظ"}</div>
+            <div style="margin-top: 4px;">${item.text}</div>
+          </div>
+          <div style="display: flex; gap: 6px;">
+            <button class="btn" style="padding: 6px 11px; font-size: 0.84rem;" type="button" data-copy="${idx}">نسخ</button>
+            <button class="btn" style="padding: 6px 11px; font-size: 0.84rem;" type="button" data-del="${idx}">حذف</button>
+          </div>
+        `;
+        row.querySelector("[data-copy]").onclick = async () => {
+          if (navigator.clipboard) {
+            await navigator.clipboard.writeText(`${item.sender}: ${item.text}`);
+          }
+          showBanner("تم نسخ نص الشكوى.");
+        };
+        row.querySelector("[data-del]").onclick = () => {
+          complaintBox.splice(idx, 1);
+          localStorage.setItem("sch_complaints", JSON.stringify(complaintBox));
+          renderInboxList();
+        };
+        inboxList.appendChild(row);
+      });
+    }
+
+    function openInboxModal() {
+      const code = prompt("أدخل رمز الإدارة لعرض الشكاوى:");
+      if (code !== ADMIN_PASSCODE) {
+        showBanner("رمز الإدارة غير صحيح.");
+        return;
+      }
+      hideBanner();
+      renderInboxList();
+      inboxModal.classList.remove("hidden");
+    }
+
+    function closeInboxModal() {
+      inboxModal.classList.add("hidden");
+    }
+
+    function getSectionSubjects() {
+      if (track === "science") {
+        const list = SCIENCE_CORE.map((name) => ({ name, tag: "علمي", isElective: false }));
+        if (elective && SCIENCE_ELECTIVES.includes(elective)) {
+          list.push({ name: elective, tag: "اختيارية", isElective: true });
+        }
+        return list;
+      }
+      if (track === "arts") {
+        return ARTS_SUBJECTS.map((name) => ({ name, tag: "أدبي", isElective: false }));
+      }
+      return [];
+    }
+
+    function ensureSectionReady(targetTab = "exams") {
+      if (!track) {
+        showBanner("اختر أولاً «القسم العلمي» أو «القسم الأدبي».");
+        return false;
+      }
+      if (track === "science" && !elective) {
+        activeTab = targetTab;
+        view = "elective";
+        render();
+        return false;
+      }
+      hideBanner();
+      return true;
+    }
+
+    function syncPlanSubjectOptions() {
+      const allowed = getSectionSubjects().map((s) => s.name);
+      const prev = planSubjectSelect.value;
+      planSubjectSelect.innerHTML = `<option value="عام">كل مواد قسمي</option>`;
+      allowed.forEach((subj) => {
+        const opt = document.createElement("option");
+        opt.value = subj;
+        opt.textContent = subj;
+        planSubjectSelect.appendChild(opt);
+      });
+      if (allowed.includes(prev) || prev === "عام") {
+        planSubjectSelect.value = prev;
+      }
+    }
+
+    function renderElectives() {
+      electiveGrid.innerHTML = "";
+      SCIENCE_ELECTIVES.forEach((subj) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `elective-card ${elective === subj ? "active" : ""}`;
+        btn.innerHTML = `<strong>${subj}</strong><span class="muted">مادة اختيارية للقسم العلمي</span>`;
+        btn.onclick = () => {
+          elective = subj;
+          localStorage.setItem("sch_elective", subj);
+          view = "subjects";
+          render();
+        };
+        electiveGrid.appendChild(btn);
+      });
+    }
+
+    function renderSubjects() {
+      const q = searchInput.value.trim().toLowerCase();
+      if (track === "science") {
+        subjectsTitle.textContent = `مواد القسم العلمي (${elective || ""})`;
+        changeElectiveBtn.classList.remove("hidden");
+      } else {
+        subjectsTitle.textContent = "مواد القسم الأدبي";
+        changeElectiveBtn.classList.add("hidden");
+      }
+
+      const list = getSectionSubjects().filter((s) => s.name.toLowerCase().includes(q));
+      subjectsGrid.innerHTML = "";
+      list.forEach((item) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `subject-btn ${item.isElective ? "elective-item" : ""}`.trim();
+        btn.innerHTML = `<span>${item.name}</span><span class="tag-pill">${item.tag}</span>`;
+        btn.onclick = () => {
+          activeSubject = item.name;
+          view = "detail";
+          render();
+        };
+        subjectsGrid.appendChild(btn);
+      });
+    }
+
+    function renderDetail() {
+      if (!activeSubject) return;
+      subjectDetailTitle.textContent = activeSubject;
+      const isSaved = savedSubjects.includes(activeSubject);
+      toggleSaveSubjectBtn.textContent = isSaved ? "محفوظة ✓" : "حفظ المادة";
+
+      document.querySelectorAll("#tabsBar .tab-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.tab === activeTab);
+      });
+
+      const items = LIBRARY_DATA[activeSubject]?.[activeTab] || [];
+      filesList.innerHTML = "";
+      items.forEach((item) => {
+        const row = document.createElement("div");
+        row.className = "file-item";
+        if (item.file) {
+          row.innerHTML = `
+            <div>
+              <strong>${item.title}</strong>
+              <div class="status-ready">جاهز للفتح</div>
+            </div>
+            <a class="btn btn-primary" href="${encodeURI(item.file)}" target="_blank" rel="noopener noreferrer">فتح الملف</a>
+          `;
+        } else {
+          row.innerHTML = `
+            <div>
+              <strong>${item.title}</strong>
+              <div class="status-pending">سيتم إضافته قريباً</div>
+            </div>
+            <span class="pill-badge">قريباً</span>
+          `;
+        }
+        filesList.appendChild(row);
+      });
+    }
+
+    function renderAllBooks() {
+      const sectionNames = getSectionSubjects().map((s) => s.name);
+      allBooksTitle.textContent =
+        track === "science" ? `كتب القسم العلمي (${elective || ""})` : "كتب القسم الأدبي";
+      allBooksList.innerHTML = "";
+
+      sectionNames.forEach((subj) => {
+        (LIBRARY_DATA[subj]?.books || []).forEach((book) => {
+          const row = document.createElement("div");
+          row.className = "file-item";
+          if (book.file) {
+            row.innerHTML = `
+              <div>
+                <strong>${book.title}</strong>
+                <div class="muted">${subj} — متوفر</div>
+              </div>
+              <a class="btn btn-primary" href="${encodeURI(book.file)}" target="_blank" rel="noopener noreferrer">فتح الكتاب</a>
+            `;
+          } else {
+            row.innerHTML = `
+              <div>
+                <strong>${book.title}</strong>
+                <div class="muted">${subj} — سيتم إضافته قريباً</div>
+              </div>
+              <span class="pill-badge">قريباً</span>
+            `;
+          }
+          allBooksList.appendChild(row);
+        });
+      });
+    }
+
+    function renderPlan() {
+      syncPlanSubjectOptions();
+      document.querySelectorAll("#planFilterTabs .tab-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.planFilter === activePlanFilter);
+      });
+
+      const filtered =
+        activePlanFilter === "all"
+          ? planItems.map((item, idx) => ({ item, idx }))
+          : planItems.map((item, idx) => ({ item, idx })).filter(({ item }) => item.type === activePlanFilter);
+
+      const hoursSum = filtered.reduce((acc, { item }) => acc + (Number(item.hours) || 0), 0);
+      const doneSum = filtered.filter(({ item }) => item.done).length;
+
+      totalTasksCount.textContent = String(filtered.length);
+      totalHoursCount.textContent = `${hoursSum} ساعة`;
+      completedTasksCount.textContent = `${doneSum} منجز`;
+
+      planList.innerHTML = "";
+      if (!filtered.length) {
+        planList.innerHTML = `<div class="muted">لا توجد بنود في هذه الخطة بعد.</div>`;
+        return;
+      }
+
+      filtered.forEach(({ item, idx }) => {
+        const row = document.createElement("div");
+        row.className = "file-item";
+        row.innerHTML = `
+          <div>
+            <strong class="${item.done ? "done-text" : ""}">${item.title}</strong>
+            <div class="plan-meta">
+              <span class="plan-pill gold">خطة ${PLAN_TYPE_LABELS[item.type] || "يومية"}</span>
+              <span class="plan-pill">${item.subject}</span>
+              <span class="plan-pill">${item.hours} ساعة</span>
+              ${item.period ? `<span class="plan-pill">${item.period}</span>` : ""}
+            </div>
+          </div>
+          <div style="display: flex; gap: 6px;">
+            <button class="btn ${item.done ? "btn-gold" : "btn-primary"}" style="padding: 7px 12px; font-size: 0.85rem;" type="button" data-done="${idx}">
+              ${item.done ? "منجز ✓" : "إنجاز"}
+            </button>
+            <button class="btn" style="padding: 7px 12px; font-size: 0.85rem;" type="button" data-del="${idx}">حذف</button>
+          </div>
+        `;
+        row.querySelector("[data-done]").onclick = () => {
+          planItems[idx].done = !planItems[idx].done;
+          localStorage.setItem("sch_plan", JSON.stringify(planItems));
+          renderPlan();
+        };
+        row.querySelector("[data-del]").onclick = () => {
+          planItems.splice(idx, 1);
+          localStorage.setItem("sch_plan", JSON.stringify(planItems));
+          renderPlan();
+        };
+        planList.appendChild(row);
+      });
+    }
+
+    function renderGlobalSearch() {
+      const q = globalSearchInput.value.trim().toLowerCase();
+      const list = getSectionSubjects()
+        .map((s) => s.name)
+        .filter((n) => n.toLowerCase().includes(q));
+      globalSearchResults.innerHTML = "";
+      if (!list.length) {
+        globalSearchResults.innerHTML = `<div class="muted">لا توجد نتائج مطابقة داخل قسمك.</div>`;
+        return;
+      }
+      list.forEach((subj) => {
+        const row = document.createElement("div");
+        row.className = "file-item";
+        row.innerHTML = `
+          <div><strong>${subj}</strong><div class="muted">امتحانات • حلول • كتب • مراجعات</div></div>
+          <button class="btn btn-primary" type="button">فتح المادة</button>
+        `;
+        row.querySelector("button").onclick = () => {
+          activeSubject = subj;
+          activeTab = "exams";
+          view = "detail";
+          render();
+        };
+        globalSearchResults.appendChild(row);
+      });
+    }
+
+    function renderSaved() {
+      const allowed = new Set(getSectionSubjects().map((s) => s.name));
+      const list = savedSubjects.filter((s) => allowed.has(s));
+      savedList.innerHTML = "";
+      if (!list.length) {
+        savedList.innerHTML = `<div class="muted">لا توجد مواد محفوظة في قسمك بعد.</div>`;
+        return;
+      }
+      list.forEach((subj) => {
+        const row = document.createElement("div");
+        row.className = "file-item";
+        row.innerHTML = `
+          <div><strong>${subj}</strong></div>
+          <button class="btn btn-primary" type="button">فتح المادة</button>
+        `;
+        row.querySelector("button").onclick = () => {
+          activeSubject = subj;
+          activeTab = "exams";
+          view = "detail";
+          render();
+        };
+        savedList.appendChild(row);
+      });
+    }
+
+    function render() {
+      [
+        mainTopbar,
+        welcomeScreen,
+        duaScreen,
+        dashboardScreen,
+        electiveScreen,
+        subjectsScreen,
+        subjectDetailScreen,
+        allBooksScreen,
+        planScreen,
+        globalSearchScreen,
+        savedScreen
+      ].forEach((el) => el.classList.add("hidden"));
+
+      if (!isLoggedIn) {
+        closeDrawer();
+        welcomeScreen.classList.remove("hidden");
+        return;
+      }
+
+      if (showDuaGate) {
+        duaTitle.textContent = studentName ? `بالتوفيق يا ${studentName}` : "بالتوفيق في رحلتك يا بطل";
+        duaScreen.classList.remove("hidden");
+        return;
+      }
+
+      mainTopbar.classList.remove("hidden");
+      studentBadge.textContent = studentName ? `البطل: ${studentName}` : "مرحباً بك";
+      trackBadge.textContent =
+        track === "science"
+          ? elective
+            ? `القسم: علمي (${elective})`
+            : "القسم: علمي"
+          : track === "arts"
+          ? "القسم: أدبي"
+          : "القسم: غير محدد";
+
+      dashboardGreeting.textContent = studentName ? `مرحباً بك يا ${studentName}` : "مرحباً بك يا بطل";
+      quickSavedCount.textContent = String(savedSubjects.length);
+      quickPlanCount.textContent = String(planItems.length);
+      openElectiveQuickBtn.classList.toggle("hidden", track !== "science");
+
+      document.querySelectorAll(".drawer-item[data-nav]").forEach((btn) => {
+        const nav = btn.dataset.nav;
+        const active =
+          (nav === "home" && ["dashboard", "elective", "subjects", "detail"].includes(view)) ||
+          nav === view;
+        btn.classList.toggle("active", active);
+      });
+
+      if (view === "elective") {
+        renderElectives();
+        electiveScreen.classList.remove("hidden");
+      } else if (view === "subjects") {
+        renderSubjects();
+        subjectsScreen.classList.remove("hidden");
+      } else if (view === "detail" && activeSubject) {
+        renderDetail();
+        subjectDetailScreen.classList.remove("hidden");
+      } else if (view === "library") {
+        renderAllBooks();
+        allBooksScreen.classList.remove("hidden");
+      } else if (view === "plan") {
+        renderPlan();
+        planScreen.classList.remove("hidden");
+      } else if (view === "search") {
+        renderGlobalSearch();
+        globalSearchScreen.classList.remove("hidden");
+      } else if (view === "saved") {
+        renderSaved();
+        savedScreen.classList.remove("hidden");
+      } else {
+        view = "dashboard";
+        dashboardScreen.classList.remove("hidden");
+      }
+    }
+
+    function enterApp() {
+      hideBanner();
+      const typed = studentNameInput.value.trim();
+      if (typed) {
+        studentName = typed;
+        localStorage.setItem("sch_student", studentName);
+      }
+      isLoggedIn = true;
+      showDuaGate = true;
+      render();
+    }
+
+    enterPortalBtn.onclick = enterApp;
+    studentNameInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        enterApp();
+      }
+    });
+
+    startAfterDuaBtn.onclick = () => {
+      showDuaGate = false;
+      view = "dashboard";
+      render();
+    };
+
+    document.getElementById("logoutBtn").onclick = () => {
+      isLoggedIn = false;
+      showDuaGate = false;
+      activeSubject = null;
+      hideBanner();
+      closeDrawer();
+      render();
+    };
+
+    document.getElementById("openDrawerBtn").onclick = openDrawer;
+    drawerBackdrop.onclick = closeDrawer;
+
+    document.querySelectorAll(".drawer-item[data-nav]").forEach((btn) => {
+      btn.onclick = () => {
+        showDuaGate = false;
+        const target = btn.dataset.nav;
+        closeDrawer();
+        if (target === "home") {
+          hideBanner();
+          view = "dashboard";
+          render();
+        } else if (target === "plan" || target === "saved") {
+          hideBanner();
+          view = target;
+          render();
+        } else if (ensureSectionReady()) {
+          view = target;
+          render();
+        }
+      };
+    });
+
+    document.getElementById("chooseScienceBtn").onclick = () => {
+      hideBanner();
+      track = "science";
+      localStorage.setItem("sch_track", "science");
+      activeSubject = null;
+      view = elective ? "subjects" : "elective";
+      render();
+    };
+
+    document.getElementById("chooseArtsBtn").onclick = () => {
+      hideBanner();
+      track = "arts";
+      localStorage.setItem("sch_track", "arts");
+      activeSubject = null;
+      view = "subjects";
+      render();
+    };
+
+    document.getElementById("openSubjectsQuickBtn").onclick = () => {
+      if (ensureSectionReady()) {
+        view = "subjects";
+        render();
+      }
+    };
+
+    openElectiveQuickBtn.onclick = () => {
+      hideBanner();
+      view = "elective";
+      render();
+    };
+
+    document.getElementById("serviceExamsBtn").onclick = () => {
+      if (ensureSectionReady("exams")) {
+        activeTab = "exams";
+        view = "subjects";
+        render();
+      }
+    };
+
+    document.getElementById("serviceSolutionsBtn").onclick = () => {
+      if (ensureSectionReady("solutions")) {
+        activeTab = "solutions";
+        view = "subjects";
+        render();
+      }
+    };
+
+    document.getElementById("serviceBooksBtn").onclick = () => {
+      if (ensureSectionReady()) {
+        view = "library";
+        render();
+      }
+    };
+
+    document.getElementById("servicePlanBtn").onclick = () => {
+      hideBanner();
+      view = "plan";
+      render();
+    };
+
+    document.getElementById("changeTrackBtn").onclick = () => {
+      hideBanner();
+      view = "dashboard";
+      render();
+    };
+
+    document.getElementById("backDashFromElectiveBtn").onclick = () => {
+      view = "dashboard";
+      render();
+    };
+
+    document.getElementById("backDashFromSubjectsBtn").onclick = () => {
+      view = "dashboard";
+      render();
+    };
+
+    changeElectiveBtn.onclick = () => {
+      view = "elective";
+      render();
+    };
+
+    document.getElementById("backSubjectsBtn").onclick = () => {
+      activeSubject = null;
+      view = "subjects";
+      render();
+    };
+
+    document.getElementById("backFromBooksBtn").onclick = () => {
+      view = "dashboard";
+      render();
+    };
+
+    document.getElementById("backFromPlanBtn").onclick = () => {
+      view = "dashboard";
+      render();
+    };
+
+    document.getElementById("backFromSearchBtn").onclick = () => {
+      view = "dashboard";
+      render();
+    };
+
+    document.getElementById("backFromSavedBtn").onclick = () => {
+      view = "dashboard";
+      render();
+    };
+
+    toggleSaveSubjectBtn.onclick = () => {
+      if (!activeSubject) return;
+      if (savedSubjects.includes(activeSubject)) {
+        savedSubjects = savedSubjects.filter((s) => s !== activeSubject);
+      } else {
+        savedSubjects.push(activeSubject);
+      }
+      localStorage.setItem("sch_saved", JSON.stringify(savedSubjects));
+      renderDetail();
+    };
+
+    planForm.onsubmit = (e) => {
+      e.preventDefault();
+      const val = planInput.value.trim();
+      if (!val) return;
+      const hours = Number(planHoursInput.value);
+      planItems.unshift({
+        title: val,
+        type: planTypeSelect.value,
+        subject: planSubjectSelect.value,
+        hours: hours > 0 ? hours : 1,
+        period: planPeriodInput.value.trim(),
+        done: false
+      });
+      localStorage.setItem("sch_plan", JSON.stringify(planItems));
+      planInput.value = "";
+      planHoursInput.value = "";
+      planPeriodInput.value = "";
+      renderPlan();
+    };
+
+    document.querySelectorAll("#planFilterTabs .tab-btn").forEach((btn) => {
+      btn.onclick = () => {
+        activePlanFilter = btn.dataset.planFilter;
+        renderPlan();
+      };
+    });
+
+    document.querySelectorAll("#tabsBar .tab-btn").forEach((btn) => {
+      btn.onclick = () => {
+        activeTab = btn.dataset.tab;
+        renderDetail();
+      };
+    });
+
+    document.getElementById("shareAppBtn").onclick = async () => {
+      closeDrawer();
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: "أبطال الشهادة السودانية",
+            text: "منصة أبطال الشهادة السودانية للامتحانات والحلول والكتب والمراجعات",
+            url: SITE_URL
+          });
+          return;
+        } catch (err) {}
+      }
+      if (navigator.clipboard) {
+        await navigator.clipboard.writeText(SITE_URL);
+      }
+      showBanner("تم نسخ رابط المنصة: " + SITE_URL);
+    };
+
+    document.getElementById("helpFloatBtn").onclick = openComplaintModal;
+    document.getElementById("openComplaintFromDrawerBtn").onclick = () => {
+      closeDrawer();
+      openComplaintModal();
+    };
+    document.getElementById("openInboxBtn").onclick = () => {
+      closeDrawer();
+      openInboxModal();
+    };
+    document.getElementById("closeComplaintModalBtn").onclick = closeComplaintModal;
+    document.getElementById("closeInboxModalBtn").onclick = closeInboxModal;
+
+    complaintModal.onclick = (e) => {
+      if (e.target === complaintModal) closeComplaintModal();
+    };
+    inboxModal.onclick = (e) => {
+      if (e.target === inboxModal) closeInboxModal();
+    };
+
+    complaintForm.onsubmit = async (e) => {
+      e.preventDefault();
+      const bodyText = complaintTextInput.value.trim();
+      if (!bodyText) return;
+      const sender = (complaintSenderInput.value || studentName || "بطل").trim();
+      const trackLabel =
+        track === "science" ? `علمي (${elective || "اختيارية"})` : track === "arts" ? "أدبي" : "غير محدد";
+      const nowLabel = new Date().toLocaleString("ar-SD", { hour12: true });
+      let deliveryStatus = "محفوظ محلياً";
+
+      if (OWNER_EMAIL && OWNER_EMAIL !== "your-email@example.com") {
+        try {
+          const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(OWNER_EMAIL)}`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify({
+              _subject: "شكوى / اقتراح - أبطال الشهادة السودانية",
+              المرسل: sender,
+              القسم: trackLabel,
+              الوقت: nowLabel,
+              الرسالة: bodyText
+            })
+          });
+          if (res.ok) deliveryStatus = "تم الإرسال إلى البريد";
+        } catch (err) {}
+      }
+
+      complaintBox.unshift({ sender, track: trackLabel, text: bodyText, time: nowLabel, deliveryStatus });
+      localStorage.setItem("sch_complaints", JSON.stringify(complaintBox));
+      complaintTextInput.value = "";
+      closeComplaintModal();
+      showBanner("تم حفظ شكواك بنجاح.");
+    };
+
+    searchInput.oninput = () => renderSubjects();
+    globalSearchInput.oninput = () => renderGlobalSearch();
+
+    render();
+  </script>
+</body>
+</html>
