@@ -5,13 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>أبطال الشهادة السودانية</title>
   <style>
-    /* لوحة الألوان الجديدة:
-       1. الكحلي المخملي الداكن (--bg-main)
-       2. الأزرق البحري العميق (--bg-card)
-       3. السماوي المشرق (--sky-main)
-       4. الذهبي الرملي (--amber-accent)
-       5. الأبيض النقي (--text-light)
-    */
     :root {
       --bg-main: #0a1120;
       --bg-card: #111c33;
@@ -157,7 +150,6 @@
       margin-bottom: 0;
     }
 
-    /* واجهة الدخول: الرسالة في الوسط وزر الدخول في الأسفل */
     .welcome-screen {
       min-height: calc(100vh - 140px);
       display: flex;
@@ -216,7 +208,6 @@
       font-size: 1.05rem;
     }
 
-    /* دعاء التفوق بعد الدخول */
     .dua-card {
       max-width: 600px;
       margin: 24px auto;
@@ -628,7 +619,6 @@
       text-align: center;
     }
 
-    /* زر المساعدة في أسفل اليسار */
     .help-float-btn {
       position: fixed;
       bottom: 18px;
@@ -706,6 +696,409 @@
       font-size: 1rem;
       font-weight: 700;
     }
+
+    /* =========================================================
+       الهوية الملكية التعليمية
+       ========================================================= */
+    :root {
+      --bg-main: #08111f;
+      --bg-card: #101d31;
+      --bg-elevated: #172943;
+      --sky-main: #48c7f5;
+      --sky-deep: #168fc5;
+      --sky-tint: rgba(72, 199, 245, .12);
+      --amber-accent: #d99a32;
+      --amber-bright: #f5c66a;
+      --amber-tint: rgba(245, 198, 106, .12);
+      --text-light: #f5f7fb;
+      --text-muted: #aebed1;
+      --line-color: rgba(174, 190, 209, .15);
+      --surface-soft: rgba(255,255,255,.035);
+      --shadow-soft: 0 14px 36px rgba(0,0,0,.24);
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      background:
+        radial-gradient(ellipse at 90% -5%, rgba(56,189,248,.16), transparent 34rem),
+        radial-gradient(ellipse at -10% 28%, rgba(217,154,50,.10), transparent 30rem),
+        linear-gradient(180deg, #0a1526 0%, #070d18 100%);
+      line-height: 1.75;
+      letter-spacing: .05px;
+    }
+    button, input, select, textarea { font: inherit; }
+    button { -webkit-tap-highlight-color: transparent; }
+    ::selection { background: rgba(72,199,245,.28); color: #fff; }
+
+    .container {
+      max-width: 1080px;
+      padding: 20px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 10px;
+      z-index: 900;
+      backdrop-filter: blur(18px);
+      background: rgba(16,29,49,.91);
+      border: 1px solid rgba(72,199,245,.19);
+      border-radius: 20px;
+      padding: 13px 16px;
+      margin-bottom: 22px;
+      box-shadow: 0 12px 30px rgba(0,0,0,.24);
+    }
+    .brand-group { gap: 13px; }
+    .menu-toggle {
+      border: 1px solid rgba(72,199,245,.42);
+      border-radius: 14px;
+      background: linear-gradient(145deg, rgba(72,199,245,.18), rgba(22,143,197,.08));
+      box-shadow: inset 0 1px rgba(255,255,255,.08);
+      transition: .2s ease;
+    }
+    .menu-toggle:hover { transform: translateY(-2px); background: var(--sky-tint); }
+    .brand-title { font-size: 1.08rem; letter-spacing: -.3px; }
+    .badge {
+      padding: 6px 12px;
+      background: rgba(72,199,245,.10);
+      border-color: rgba(72,199,245,.22);
+      color: #a9e7ff;
+    }
+
+    .btn {
+      min-height: 42px;
+      border-radius: 13px;
+      padding: 10px 16px;
+      background: rgba(255,255,255,.045);
+      border-color: rgba(174,190,209,.19);
+      transition: transform .18s ease, border-color .18s ease, background .18s ease, box-shadow .18s ease;
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+      border-color: rgba(72,199,245,.55);
+      background: rgba(72,199,245,.09);
+      box-shadow: 0 7px 18px rgba(0,0,0,.16);
+    }
+    .btn:active { transform: translateY(0) scale(.985); }
+    .btn-primary {
+      background: linear-gradient(135deg, #63d5fb 0%, #168fc5 100%);
+      border: 1px solid rgba(125,224,255,.55);
+      color: #061421;
+      box-shadow: 0 8px 22px rgba(22,143,197,.22), inset 0 1px rgba(255,255,255,.35);
+    }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #83e1ff 0%, #28a5d8 100%);
+      box-shadow: 0 11px 25px rgba(22,143,197,.30);
+    }
+    .btn-amber {
+      background: linear-gradient(135deg, #f7d58b, #d99a32);
+      color: #201606;
+      border-color: rgba(255,218,148,.55);
+      box-shadow: 0 8px 20px rgba(217,154,50,.16);
+    }
+
+    .welcome-screen {
+      position: relative;
+      overflow: hidden;
+      min-height: min(690px, calc(100svh - 45px));
+      justify-content: space-between;
+      border-radius: 30px;
+      border: 1px solid rgba(245,198,106,.28);
+      padding: clamp(25px, 5vw, 54px) clamp(18px, 5vw, 48px) 30px;
+      background:
+        radial-gradient(circle at 50% 34%, rgba(72,199,245,.13), transparent 18rem),
+        linear-gradient(145deg, rgba(25,48,76,.98), rgba(12,25,43,.98) 60%, rgba(8,17,31,.98));
+      box-shadow: 0 25px 65px rgba(0,0,0,.34);
+    }
+    .welcome-screen::before,
+    .welcome-screen::after {
+      content: "";
+      position: absolute;
+      pointer-events: none;
+      border: 1px solid rgba(245,198,106,.13);
+      border-radius: 50%;
+    }
+    .welcome-screen::before { width: 340px; height: 340px; top: -220px; left: -120px; }
+    .welcome-screen::after { width: 250px; height: 250px; bottom: -190px; right: -90px; }
+    .welcome-tag {
+      position: relative;
+      z-index: 1;
+      background: rgba(245,198,106,.10);
+      color: #f8d995;
+      border-color: rgba(245,198,106,.30);
+      padding: 8px 17px;
+    }
+    .welcome-center {
+      position: relative;
+      z-index: 1;
+      max-width: 560px;
+      gap: 18px;
+      padding: 38px 8px;
+    }
+    .welcome-center h1 {
+      font-size: clamp(1.8rem, 5vw, 2.65rem);
+      line-height: 1.45;
+      color: #f8d995;
+      text-wrap: balance;
+    }
+    .welcome-center p {
+      max-width: 490px;
+      font-size: 1.03rem;
+      line-height: 1.95;
+    }
+    .welcome-center .text-input {
+      max-width: 420px;
+      margin-top: 8px;
+    }
+    .welcome-bottom { position: relative; z-index: 1; max-width: 420px; }
+    .welcome-bottom .btn-primary { min-height: 54px; border-radius: 16px; }
+
+    .panel, .dua-card {
+      border-radius: 22px;
+      padding: clamp(17px, 3vw, 26px);
+      background: linear-gradient(155deg, rgba(17,32,53,.98), rgba(13,25,43,.98));
+      border-color: rgba(174,190,209,.14);
+      box-shadow: var(--shadow-soft);
+    }
+    .panel h2 { font-size: 1.25rem; letter-spacing: -.2px; }
+    .screen-head { margin-bottom: 18px; gap: 12px; }
+    .muted { color: #aebed1; line-height: 1.8; }
+
+    .track-card {
+      position: relative;
+      overflow: hidden;
+      min-height: 142px;
+      border-radius: 18px;
+      padding: 20px;
+      background: linear-gradient(145deg, #142640, #0c192b);
+      border: 1px solid rgba(174,190,209,.16);
+      transition: transform .2s ease, border-color .2s ease, background .2s ease;
+    }
+    .track-card::after {
+      content: "";
+      position: absolute;
+      width: 100px;
+      height: 100px;
+      left: -38px;
+      bottom: -55px;
+      border-radius: 50%;
+      background: rgba(72,199,245,.08);
+    }
+    .track-card:hover, .track-card.active {
+      transform: translateY(-3px);
+      border-color: rgba(72,199,245,.62);
+      background: linear-gradient(145deg, rgba(24,58,82,.98), rgba(13,31,49,.98));
+    }
+    .track-card strong { font-size: 1.2rem; margin-bottom: 8px; }
+    .track-card .muted { display: block; }
+
+    .subject-btn {
+      min-height: 68px;
+      padding: 15px 17px;
+      border-radius: 15px;
+      border: 1px solid rgba(174,190,209,.14);
+      border-right: 4px solid var(--sky-main);
+      background: linear-gradient(110deg, rgba(72,199,245,.045), rgba(255,255,255,.018));
+      transition: transform .18s ease, border-color .18s ease, background .18s ease;
+    }
+    .subject-btn:hover {
+      transform: translateY(-2px);
+      border-color: rgba(72,199,245,.48);
+      background: rgba(72,199,245,.09);
+    }
+    .subject-btn.elective-item { border-right-color: var(--amber-bright); }
+    .subject-tag {
+      padding: 4px 10px;
+      background: rgba(72,199,245,.11);
+      color: #a9e7ff;
+    }
+    .subject-btn.elective-item .subject-tag { background: var(--amber-tint); color: #f8d995; }
+
+    .tabs {
+      padding: 5px;
+      gap: 6px;
+      border-radius: 15px;
+      background: rgba(0,0,0,.16);
+      border: 1px solid rgba(174,190,209,.09);
+    }
+    .tab-btn {
+      flex: 1 1 auto;
+      min-height: 42px;
+      border-radius: 11px;
+      border-color: transparent;
+      color: #c5d2e1;
+      transition: .18s ease;
+    }
+    .tab-btn:hover { background: rgba(72,199,245,.08); border-color: rgba(72,199,245,.18); }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #63d5fb, #168fc5);
+      color: #061421;
+      box-shadow: 0 5px 14px rgba(22,143,197,.2);
+    }
+
+    .file-list { gap: 11px; }
+    .file-item {
+      padding: 15px 16px;
+      border-radius: 15px;
+      background: linear-gradient(110deg, rgba(255,255,255,.035), rgba(255,255,255,.015));
+      border-color: rgba(174,190,209,.13);
+      transition: border-color .18s ease, background .18s ease;
+    }
+    .file-item:hover {
+      border-color: rgba(72,199,245,.32);
+      background: rgba(72,199,245,.045);
+    }
+    .file-item strong { line-height: 1.6; }
+    .status-ready { color: #75d9ff; }
+    .status-pending { color: #f5c66a; }
+
+    .search-box, .text-input, .select-input, .textarea-input {
+      min-height: 48px;
+      border-radius: 14px;
+      background: rgba(5,13,24,.72);
+      border-color: rgba(174,190,209,.17);
+      padding: 12px 15px;
+      transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
+    }
+    .search-box { margin-bottom: 16px; }
+    .search-box:focus, .text-input:focus, .select-input:focus, .textarea-input:focus {
+      border-color: rgba(72,199,245,.75);
+      background: #0d1b2d;
+      box-shadow: 0 0 0 3px rgba(72,199,245,.12);
+    }
+    .textarea-input { min-height: 135px; }
+    input, textarea, select { color-scheme: dark; }
+
+    .stat-box {
+      padding: 16px;
+      border-radius: 15px;
+      background: linear-gradient(145deg, rgba(72,199,245,.075), rgba(255,255,255,.02));
+      border-color: rgba(72,199,245,.16);
+    }
+    .stat-box strong { font-size: 1.45rem; color: #f5d28d; }
+    .plan-pill { background: rgba(72,199,245,.10); border-color: rgba(72,199,245,.17); color: #d5f4ff; }
+    .plan-pill.amber { color: #f8d995; border-color: rgba(245,198,106,.25); }
+
+    .drawer {
+      width: min(88vw, 350px);
+      background: linear-gradient(180deg, #12233b, #0b1728);
+      border-left: 1px solid rgba(72,199,245,.18);
+      box-shadow: -18px 0 50px rgba(0,0,0,.42);
+    }
+    .drawer-header {
+      padding: 22px 18px;
+      background: linear-gradient(135deg, rgba(72,199,245,.10), rgba(245,198,106,.07));
+    }
+    .drawer-logo-wrap { box-shadow: 0 0 0 5px rgba(245,198,106,.07); }
+    .drawer-nav { padding: 13px; gap: 6px; }
+    .drawer-item {
+      min-height: 46px;
+      border: 1px solid transparent;
+      border-radius: 13px;
+      transition: .18s ease;
+    }
+    .drawer-item:hover { background: rgba(72,199,245,.07); border-color: rgba(72,199,245,.12); }
+    .drawer-item.active {
+      background: linear-gradient(100deg, rgba(72,199,245,.16), rgba(72,199,245,.055));
+      border-color: rgba(72,199,245,.18);
+      color: #8fe0ff;
+    }
+    .drawer-footer { padding: 16px; }
+
+    .help-float-btn {
+      bottom: max(18px, env(safe-area-inset-bottom));
+      left: 18px;
+      padding: 7px 16px 7px 8px;
+      border-radius: 999px;
+      background: rgba(18,35,59,.96);
+      border-color: rgba(72,199,245,.55);
+      backdrop-filter: blur(12px);
+      transition: transform .2s ease;
+    }
+    .help-float-btn:hover { transform: translateY(-3px); }
+    .help-circle { background: linear-gradient(135deg, #63d5fb, #168fc5); }
+    .modal-backdrop { backdrop-filter: blur(7px); }
+    .modal-card {
+      max-height: min(88svh, 760px);
+      overflow-y: auto;
+      border-radius: 22px;
+      background: linear-gradient(155deg, #142640, #0d192b);
+      border-color: rgba(72,199,245,.35);
+      box-shadow: 0 25px 70px rgba(0,0,0,.48);
+    }
+    .close-x { transition: .18s ease; }
+    .close-x:hover { border-color: var(--sky-main); color: var(--sky-main); }
+
+    .feedback-banner {
+      border-radius: 14px;
+      padding: 13px 16px;
+      background: rgba(72,199,245,.10);
+      border-color: rgba(72,199,245,.32);
+      box-shadow: 0 8px 20px rgba(0,0,0,.12);
+    }
+
+    button:focus-visible, a:focus-visible {
+      outline: 3px solid rgba(72,199,245,.75);
+      outline-offset: 3px;
+    }
+    button:disabled { opacity: .55; cursor: not-allowed; transform: none; }
+
+    @media (max-width: 640px) {
+      body { padding-bottom: 100px; }
+      .container { padding: 12px; }
+      .topbar {
+        top: 6px;
+        padding: 10px;
+        border-radius: 16px;
+        gap: 9px;
+      }
+      .brand-title { font-size: .91rem; }
+      .brand-group { gap: 9px; }
+      .menu-toggle { width: 40px; height: 40px; }
+      #mainTopbar > div:last-child { width: 100%; }
+      #mainTopbar > div:last-child .badge { font-size: .76rem; }
+      #changeTrackBtn { flex: 1; }
+      .welcome-screen {
+        min-height: calc(100svh - 30px);
+        border-radius: 23px;
+        padding: 22px 16px;
+      }
+      .welcome-center { padding: 30px 4px; }
+      .welcome-center h1 { font-size: 1.72rem; }
+      .welcome-center p { font-size: .94rem; }
+      .panel, .dua-card { border-radius: 18px; padding: 16px; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .track-card { min-height: 125px; padding: 16px; }
+      .screen-head { align-items: stretch; }
+      .screen-head > button { white-space: normal; }
+      .screen-head h2 { width: 100%; }
+      .tabs { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .tab-btn { padding: 9px 8px; font-size: .86rem; }
+      .file-item { align-items: stretch; }
+      .file-item > div:first-child { min-width: 100%; }
+      .file-item > a, .file-item > button { flex: 1; }
+      .plan-form-grid { grid-template-columns: 1fr; }
+      .plan-form-grid > * { grid-column: 1 / -1 !important; }
+      .plan-stats { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 7px; }
+      .stat-box { padding: 10px 7px; }
+      .stat-box strong { font-size: 1.05rem; }
+      .stat-box .muted { font-size: .72rem; }
+      .help-float-btn { bottom: max(12px, env(safe-area-inset-bottom)); left: 12px; }
+    }
+    @media (max-width: 370px) {
+      .brand-title { max-width: 165px; }
+      .plan-stats { grid-template-columns: 1fr; }
+      .grid-3 { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -763,7 +1156,6 @@
 
     <div id="platformBanner" class="feedback-banner hidden"></div>
 
-    <!-- واجهة الدخول: الرسالة في الوسط وزر الدخول في الأسفل -->
     <section id="welcomeScreen" class="welcome-screen">
       <span class="welcome-tag">منصة طلاب الشهادة السودانية</span>
 
@@ -780,7 +1172,6 @@
       </form>
     </section>
 
-    <!-- دعاء التفوق بعد الدخول مباشرة -->
     <section id="duaScreen" class="dua-card hidden">
       <span class="dua-pill">دعاء التوفيق والتفوق</span>
       <h2 id="duaGreeting">اللهم افتح عليه فتوح العارفين</h2>
@@ -790,7 +1181,6 @@
       <button id="startAfterDuaBtn" class="btn btn-primary" type="button">ابدأ</button>
     </section>
 
-    <!-- اختيار القسم الدراسي -->
     <section id="trackScreen" class="panel hidden">
       <h2>اختر قسمك الدراسي</h2>
       <p class="muted" style="margin-bottom: 14px;">ستظهر لك مواد قسمك فقط دون خلط مع بقية الأقسام.</p>
@@ -806,7 +1196,6 @@
       </div>
     </section>
 
-    <!-- اختيار المادة الاختيارية للقسم العلمي مرة واحدة قبل عرض المواد -->
     <section id="electiveScreen" class="panel hidden">
       <div class="screen-head">
         <h2>اختر مادتك الاختيارية للقسم العلمي</h2>
@@ -816,7 +1205,6 @@
       <div id="electiveGrid" class="grid-3"></div>
     </section>
 
-    <!-- مواد القسم المختار فقط -->
     <section id="subjectsScreen" class="panel hidden">
       <div class="screen-head">
         <h2 id="subjectsTitle">مواد القسم</h2>
@@ -826,7 +1214,6 @@
       <div id="subjectsGrid" class="grid-2"></div>
     </section>
 
-    <!-- تفاصيل المادة -->
     <section id="subjectDetailScreen" class="panel hidden">
       <div class="screen-head">
         <h2 id="subjectDetailTitle">المادة</h2>
@@ -844,7 +1231,6 @@
       <div id="filesList" class="file-list"></div>
     </section>
 
-    <!-- كتب القسم المختار فقط -->
     <section id="allBooksScreen" class="panel hidden">
       <div class="screen-head">
         <h2 id="allBooksTitle">كتب قسمي الدراسي</h2>
@@ -853,7 +1239,6 @@
       <div id="allBooksList" class="file-list"></div>
     </section>
 
-    <!-- خطتي الدراسية -->
     <section id="planScreen" class="panel hidden">
       <div class="screen-head">
         <h2>خطتي الدراسية</h2>
@@ -891,7 +1276,7 @@
         </select>
 
         <select id="planSubjectSelect" class="select-input" aria-label="المادة">
-          <option value="عام">كل المواد / عام</option>
+          <option value="عام">كل مواد قسمي</option>
           <option value="الفيزياء">الفيزياء</option>
           <option value="الكيمياء">الكيمياء</option>
           <option value="الرياضيات">الرياضيات</option>
@@ -915,7 +1300,6 @@
       <div id="planList" class="file-list"></div>
     </section>
 
-    <!-- البحث داخل قسم الطالب فقط -->
     <section id="globalSearchScreen" class="panel hidden">
       <div class="screen-head">
         <h2>البحث في مواد قسمي</h2>
@@ -925,7 +1309,6 @@
       <div id="globalSearchResults" class="file-list"></div>
     </section>
 
-    <!-- المحفوظات -->
     <section id="savedScreen" class="panel hidden">
       <div class="screen-head">
         <h2>المحفوظات</h2>
@@ -935,13 +1318,11 @@
     </section>
   </div>
 
-  <!-- زر المساعدة في أسفل اليسار -->
   <button id="helpFloatBtn" class="help-float-btn" type="button" aria-label="المساعدة والشكاوى">
     <span class="help-circle">؟</span>
     <span>مساعدة</span>
   </button>
 
-  <!-- نافذة كتابة الشكوى وإرسالها إلى بريدك + صندوق المنصة -->
   <div id="complaintModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="complaintModalTitle">
     <div class="modal-card">
       <div class="modal-header">
@@ -957,7 +1338,6 @@
     </div>
   </div>
 
-  <!-- نافذة صندوق الشكاوى الواردة للمنصة -->
   <div id="inboxModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="inboxModalTitle">
     <div class="modal-card">
       <div class="modal-header">
@@ -974,7 +1354,6 @@
     const OWNER_EMAIL = "your-email@example.com";
     const ADMIN_PASSCODE = "2026";
 
-    // امتحانات الكيمياء (2003-2013) وحلول الكيمياء (2006-2022) مضبوطة داخل LIBRARY_DATA
     const LIBRARY_DATA = {
       "الفيزياء": {
         exams: [{ title: "امتحان الفيزياء - نموذج", file: "" }],
@@ -1278,7 +1657,6 @@
       inboxModal.classList.add("hidden");
     }
 
-    // إرجاع المواد الخاصة بقسم الطالب فقط
     function getSectionSubjects() {
       if (track === "science") {
         const list = SCIENCE_CORE.map((name) => ({ name, tag: "علمي", isElective: false }));
@@ -1531,372 +1909,4 @@
       visibleSaved.forEach((subj) => {
         const row = document.createElement("div");
         row.className = "file-item";
-        row.innerHTML = `
-          <div><strong>${subj}</strong></div>
-          <button class="btn btn-primary" style="padding: 9px 16px; font-size: 0.9rem;" type="button">فتح المادة</button>
-        `;
-        row.querySelector("button").onclick = () => {
-          activeSubject = subj;
-          activeTab = "exams";
-          view = "detail";
-          render();
-        };
-        savedList.appendChild(row);
-      });
-    }
-
-    function updateDrawerActive() {
-      const navMap = {
-        track: "home",
-        elective: "home",
-        subjects: "home",
-        detail: "home",
-        library: "library",
-        plan: "plan",
-        search: "search",
-        saved: "saved"
-      };
-      const current = navMap[view] || "home";
-      document.querySelectorAll(".drawer-item[data-nav]").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.nav === current);
-      });
-    }
-
-    function render() {
-      updateDrawerActive();
-
-      [
-        mainTopbar,
-        welcomeScreen,
-        duaScreen,
-        trackScreen,
-        electiveScreen,
-        subjectsScreen,
-        subjectDetailScreen,
-        allBooksScreen,
-        planScreen,
-        globalSearchScreen,
-        savedScreen
-      ].forEach((el) => el.classList.add("hidden"));
-
-      if (!isLoggedIn) {
-        closeDrawer();
-        welcomeScreen.classList.remove("hidden");
-        return;
-      }
-
-      if (showDuaGate) {
-        duaGreeting.textContent = studentName
-          ? `بالتوفيق يا ${studentName} — دعاء التفوق`
-          : "دعاء التوفيق والتفوق";
-        duaScreen.classList.remove("hidden");
-        return;
-      }
-
-      mainTopbar.classList.remove("hidden");
-      studentBadge.textContent = studentName ? `الطالب: ${studentName}` : "تم الدخول";
-      trackBadge.textContent =
-        track === "science"
-          ? elective
-            ? `القسم: علمي (${elective})`
-            : "القسم: علمي"
-          : track === "arts"
-          ? "القسم: أدبي"
-          : "القسم: غير محدد";
-
-      if (view === "library") {
-        if (!track) {
-          trackScreen.classList.remove("hidden");
-          return;
-        }
-        renderAllBooks();
-        allBooksScreen.classList.remove("hidden");
-        return;
-      }
-      if (view === "plan") {
-        renderPlan();
-        planScreen.classList.remove("hidden");
-        return;
-      }
-      if (view === "search") {
-        if (!track) {
-          trackScreen.classList.remove("hidden");
-          return;
-        }
-        renderGlobalSearch();
-        globalSearchScreen.classList.remove("hidden");
-        return;
-      }
-      if (view === "saved") {
-        renderSaved();
-        savedScreen.classList.remove("hidden");
-        return;
-      }
-      if (!track || view === "track") {
-        trackScreen.classList.remove("hidden");
-        return;
-      }
-      if (track === "science" && (!elective || view === "elective")) {
-        renderElectives();
-        electiveScreen.classList.remove("hidden");
-        return;
-      }
-      if (view === "detail" && activeSubject) {
-        subjectDetailScreen.classList.remove("hidden");
-        renderDetail();
-        return;
-      }
-
-      view = "subjects";
-      subjectsScreen.classList.remove("hidden");
-      renderSubjects();
-    }
-
-    loginForm.onsubmit = (e) => {
-      e.preventDefault();
-      hideBanner();
-      studentName = studentNameInput.value.trim();
-      if (studentName) {
-        localStorage.setItem("sch_student", studentName);
-      }
-      isLoggedIn = true;
-      showDuaGate = true;
-      render();
-    };
-
-    startAfterDuaBtn.onclick = () => {
-      showDuaGate = false;
-      if (!track) {
-        view = "track";
-      } else if (track === "science" && !elective) {
-        view = "elective";
-      } else {
-        view = "subjects";
-      }
-      render();
-    };
-
-    document.getElementById("logoutBtn").onclick = () => {
-      isLoggedIn = false;
-      showDuaGate = false;
-      activeSubject = null;
-      hideBanner();
-      closeDrawer();
-      render();
-    };
-
-    document.getElementById("openDrawerBtn").onclick = openDrawer;
-    drawerBackdrop.onclick = closeDrawer;
-
-    document.querySelectorAll(".drawer-item[data-nav]").forEach((btn) => {
-      btn.onclick = () => {
-        showDuaGate = false;
-        const target = btn.dataset.nav;
-        if (target === "home") {
-          view = !track ? "track" : track === "science" && !elective ? "elective" : "subjects";
-        } else {
-          view = target;
-        }
-        closeDrawer();
-        render();
-      };
-    });
-
-    document.getElementById("shareAppBtn").onclick = async () => {
-      closeDrawer();
-      if (navigator.share) {
-        try {
-          await navigator.share({
-            title: "أبطال الشهادة السودانية",
-            text: "منصة أبطال الشهادة السودانية للامتحانات والحلول والكتب المدرسية والمراجعات",
-            url: SITE_URL
-          });
-          return;
-        } catch (err) {}
-      }
-      if (navigator.clipboard) {
-        await navigator.clipboard.writeText(SITE_URL);
-      }
-      showBanner("تم نسخ رابط المنصة: " + SITE_URL);
-    };
-
-    document.getElementById("helpFloatBtn").onclick = openComplaintModal;
-    document.getElementById("openComplaintFromDrawerBtn").onclick = () => {
-      closeDrawer();
-      openComplaintModal();
-    };
-    document.getElementById("openInboxBtn").onclick = () => {
-      closeDrawer();
-      openInboxModal();
-    };
-    document.getElementById("closeComplaintModalBtn").onclick = closeComplaintModal;
-    document.getElementById("closeInboxModalBtn").onclick = closeInboxModal;
-
-    complaintModal.onclick = (e) => {
-      if (e.target === complaintModal) closeComplaintModal();
-    };
-    inboxModal.onclick = (e) => {
-      if (e.target === inboxModal) closeInboxModal();
-    };
-
-    complaintForm.onsubmit = async (e) => {
-      e.preventDefault();
-      const bodyText = complaintTextInput.value.trim();
-      if (!bodyText) return;
-      const sender = (complaintSenderInput.value || studentName || "طالب").trim();
-      const trackLabel =
-        track === "science" ? `علمي (${elective || "لم يحدد الاختيارية"})` : track === "arts" ? "أدبي" : "غير محدد";
-      const nowLabel = new Date().toLocaleString("ar-SD", { hour12: true });
-      let deliveryStatus = "محفوظ محلياً";
-
-      if (OWNER_EMAIL && OWNER_EMAIL !== "your-email@example.com") {
-        try {
-          const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(OWNER_EMAIL)}`, {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              "Accept": "application/json"
-            },
-            body: JSON.stringify({
-              _subject: "شكوى / اقتراح جديد - منصة أبطال الشهادة السودانية",
-              المرسل: sender,
-              القسم: trackLabel,
-              الوقت: nowLabel,
-              الرسالة: bodyText
-            })
-          });
-          if (res.ok) {
-            deliveryStatus = "تم الإرسال إلى بريد الإدارة";
-          }
-        } catch (err) {
-          deliveryStatus = "محفوظ محلياً (تعذر الاتصال بالإرسال الخارجي)";
-        }
-      }
-
-      complaintBox.unshift({
-        sender,
-        track: trackLabel,
-        text: bodyText,
-        time: nowLabel,
-        deliveryStatus
-      });
-      saveComplaintsToStorage();
-      complaintTextInput.value = "";
-      closeComplaintModal();
-      showBanner(
-        OWNER_EMAIL !== "your-email@example.com"
-          ? "تم إرسال شكواك بنجاح وحفظها في المنصة."
-          : "تم حفظ شكواك في المنصة. حدّث OWNER_EMAIL في الكود ببريدك ليصلك إشعار فوري."
-      );
-    };
-
-    document.getElementById("chooseScienceBtn").onclick = () => {
-      track = "science";
-      localStorage.setItem("sch_track", "science");
-      activeSubject = null;
-      view = elective ? "subjects" : "elective";
-      render();
-    };
-
-    document.getElementById("chooseArtsBtn").onclick = () => {
-      track = "arts";
-      localStorage.setItem("sch_track", "arts");
-      activeSubject = null;
-      view = "subjects";
-      render();
-    };
-
-    document.getElementById("changeTrackBtn").onclick = () => {
-      activeSubject = null;
-      view = "track";
-      render();
-    };
-
-    document.getElementById("backToTrackFromElectiveBtn").onclick = () => {
-      view = "track";
-      render();
-    };
-
-    changeElectiveBtn.onclick = () => {
-      view = "elective";
-      render();
-    };
-
-    document.getElementById("backSubjectsBtn").onclick = () => {
-      activeSubject = null;
-      view = "subjects";
-      render();
-    };
-
-    document.getElementById("backFromBooksBtn").onclick = () => {
-      view = "subjects";
-      render();
-    };
-
-    document.getElementById("backFromPlanBtn").onclick = () => {
-      view = track ? "subjects" : "track";
-      render();
-    };
-
-    document.getElementById("backFromSearchBtn").onclick = () => {
-      view = "subjects";
-      render();
-    };
-
-    document.getElementById("backFromSavedBtn").onclick = () => {
-      view = track ? "subjects" : "track";
-      render();
-    };
-
-    toggleSaveSubjectBtn.onclick = () => {
-      if (!activeSubject) return;
-      if (savedSubjects.includes(activeSubject)) {
-        savedSubjects = savedSubjects.filter((s) => s !== activeSubject);
-      } else {
-        savedSubjects.push(activeSubject);
-      }
-      localStorage.setItem("sch_saved", JSON.stringify(savedSubjects));
-      renderDetail();
-    };
-
-    planForm.onsubmit = (e) => {
-      e.preventDefault();
-      const val = planInput.value.trim();
-      if (!val) return;
-      const hours = Number(planHoursInput.value);
-      planItems.unshift({
-        title: val,
-        type: planTypeSelect.value,
-        subject: planSubjectSelect.value,
-        hours: hours > 0 ? hours : 1,
-        period: planPeriodInput.value.trim(),
-        done: false
-      });
-      savePlanToStorage();
-      planInput.value = "";
-      planHoursInput.value = "";
-      planPeriodInput.value = "";
-      renderPlan();
-    };
-
-    document.querySelectorAll("#planFilterTabs .tab-btn").forEach((btn) => {
-      btn.onclick = () => {
-        activePlanFilter = btn.dataset.planFilter;
-        renderPlan();
-      };
-    });
-
-    document.querySelectorAll("#tabsBar .tab-btn").forEach((btn) => {
-      btn.onclick = () => {
-        activeTab = btn.dataset.tab;
-        renderDetail();
-      };
-    });
-
-    searchInput.oninput = () => renderSubjects();
-    globalSearchInput.oninput = () => renderGlobalSearch();
-
-    render();
-  </script>
-</body>
-</html>
+        row.innerHTML
