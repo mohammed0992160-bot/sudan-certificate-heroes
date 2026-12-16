@@ -7,16 +7,16 @@
   <style>
     :root {
       --bg-surface: #ffffff;
-      --sidebar-dark: #0e2544;
-      --sidebar-deep: #09182e;
-      --ink-main: #0f2440;
-      --ink-muted: #526882;
-      --line-soft: #d5e6f3;
-      --blue-royal: #1967d2;
-      --blue-sky: #38bdf8;
-      --purple-arts: #7c3aed;
-      --gold-warm: #f59e0b;
-      --gold-bright: #fbbf24;
+      --sidebar-dark: #0b1f3a;
+      --sidebar-deep: #071426;
+      --ink-main: #0b1f3a;
+      --ink-muted: #4b627d;
+      --line-soft: #d6e2ef;
+      --navy-main: #0f2c59;
+      --navy-mid: #163a70;
+      --gold-warm: #d99b16;
+      --gold-bright: #f5b928;
+      --gold-soft: #fef6e4;
     }
 
     * {
@@ -32,9 +32,9 @@
       min-height: 100vh;
       color: var(--ink-main);
       background:
-        radial-gradient(circle at 12% 8%, rgba(56, 189, 248, 0.34), transparent 36rem),
-        radial-gradient(circle at 88% 18%, rgba(25, 103, 210, 0.22), transparent 34rem),
-        linear-gradient(180deg, #e7f5fe 0%, #cce6f8 100%);
+        radial-gradient(circle at 10% 6%, rgba(217, 155, 22, 0.14), transparent 34rem),
+        radial-gradient(circle at 90% 14%, rgba(15, 44, 89, 0.12), transparent 36rem),
+        linear-gradient(180deg, #f4f7fb 0%, #e7eef6 100%);
       line-height: 1.65;
       padding-bottom: 96px;
     }
@@ -43,7 +43,7 @@
     button { -webkit-tap-highlight-color: transparent; }
 
     .container {
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 0 auto;
       padding: 16px;
     }
@@ -54,13 +54,14 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(12px);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
       border: 1px solid var(--line-soft);
+      border-bottom: 3px solid var(--gold-warm);
       border-radius: 20px;
       padding: 12px 16px;
       margin-bottom: 16px;
-      box-shadow: 0 10px 26px rgba(15, 36, 64, 0.08);
+      box-shadow: 0 10px 26px rgba(11, 31, 58, 0.08);
     }
 
     .brand-group {
@@ -73,9 +74,9 @@
       width: 42px;
       height: 42px;
       border-radius: 12px;
-      border: 1px solid #bae0fa;
-      background: #e8f5fe;
-      color: var(--blue-royal);
+      border: 1px solid #cbd9e8;
+      background: var(--sidebar-dark);
+      color: var(--gold-bright);
       font-size: 1.2rem;
       font-weight: 800;
       cursor: pointer;
@@ -97,7 +98,7 @@
       width: 34px;
       height: 34px;
       border-radius: 10px;
-      background: linear-gradient(135deg, #2563eb, #0284c7);
+      background: linear-gradient(135deg, var(--sidebar-dark), var(--navy-mid));
       color: var(--gold-bright);
       display: inline-flex;
       align-items: center;
@@ -113,9 +114,9 @@
     }
 
     .pill-badge {
-      background: #e9f4fc;
-      color: var(--ink-main);
-      border: 1px solid #cde3f5;
+      background: var(--gold-soft);
+      color: var(--sidebar-dark);
+      border: 1px solid #f0d594;
       padding: 6px 12px;
       border-radius: 999px;
       font-size: 0.84rem;
@@ -126,7 +127,7 @@
       min-height: 40px;
       padding: 9px 15px;
       border-radius: 12px;
-      border: 1px solid #c9dff2;
+      border: 1px solid #c9d7e6;
       background: #ffffff;
       color: var(--ink-main);
       font-size: 0.92rem;
@@ -142,29 +143,30 @@
 
     .btn:hover {
       transform: translateY(-1px);
-      border-color: var(--blue-royal);
-      box-shadow: 0 6px 16px rgba(25, 103, 210, 0.12);
+      border-color: var(--navy-main);
+      box-shadow: 0 6px 16px rgba(11, 31, 58, 0.12);
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, #2563eb 0%, #0284c7 100%);
-      border-color: #1d4ed8;
+      background: linear-gradient(135deg, var(--sidebar-dark) 0%, var(--navy-mid) 100%);
+      border-color: var(--sidebar-dark);
       color: #ffffff;
-      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.25);
+      box-shadow: 0 8px 20px rgba(11, 31, 58, 0.22);
     }
 
     .btn-gold {
-      background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
-      border-color: #d97706;
-      color: #1b1203;
+      background: linear-gradient(135deg, var(--gold-bright) 0%, var(--gold-warm) 100%);
+      border-color: #b77908;
+      color: var(--sidebar-dark);
     }
 
     .welcome-card {
-      background: rgba(255, 255, 255, 0.95);
+      background: #ffffff;
       border: 1px solid var(--line-soft);
+      border-top: 4px solid var(--gold-warm);
       border-radius: 26px;
       padding: 28px 20px;
-      box-shadow: 0 18px 42px rgba(15, 36, 64, 0.12);
+      box-shadow: 0 18px 42px rgba(11, 31, 58, 0.11);
       min-height: calc(100svh - 140px);
       display: flex;
       flex-direction: column;
@@ -174,9 +176,9 @@
     }
 
     .welcome-top-tag {
-      background: #e6f3fd;
-      color: var(--blue-royal);
-      border: 1px solid #bfe0f8;
+      background: var(--gold-soft);
+      color: var(--sidebar-dark);
+      border: 1px solid #ebd08b;
       padding: 6px 16px;
       border-radius: 999px;
       font-size: 0.86rem;
@@ -184,7 +186,7 @@
     }
 
     .welcome-body {
-      max-width: 520px;
+      max-width: 540px;
       width: 100%;
       margin: auto 0;
       padding: 24px 6px;
@@ -195,7 +197,7 @@
     }
 
     .welcome-body h1 {
-      font-size: clamp(1.65rem, 4.5vw, 2.3rem);
+      font-size: clamp(1.65rem, 4.5vw, 2.35rem);
       color: var(--sidebar-dark);
       line-height: 1.35;
     }
@@ -207,9 +209,9 @@
 
     .input-field, .select-field, .textarea-field {
       width: 100%;
-      background: #f5fafe;
+      background: #f8fafd;
       color: var(--ink-main);
-      border: 1.5px solid #c6def2;
+      border: 1.5px solid #c9d7e6;
       border-radius: 14px;
       padding: 12px 14px;
       font-size: 0.95rem;
@@ -217,9 +219,9 @@
 
     .input-field:focus, .select-field:focus, .textarea-field:focus {
       outline: none;
-      border-color: var(--blue-royal);
+      border-color: var(--navy-main);
       background: #ffffff;
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+      box-shadow: 0 0 0 3px rgba(217, 155, 22, 0.22);
     }
 
     .textarea-field {
@@ -238,23 +240,23 @@
       font-size: 1.02rem;
     }
 
-    /* شاشة الدعاء المباشرة بعد الدخول */
     .dua-gate-card {
-      max-width: 600px;
+      max-width: 640px;
       margin: 28px auto;
-      background: rgba(255, 255, 255, 0.96);
-      border: 1.5px solid #bfe0f8;
+      background: #ffffff;
+      border: 1.5px solid #e7cfa0;
+      border-top: 4px solid var(--gold-warm);
       border-radius: 24px;
       padding: 26px 20px;
       text-align: center;
-      box-shadow: 0 16px 38px rgba(15, 36, 64, 0.12);
+      box-shadow: 0 16px 38px rgba(11, 31, 58, 0.12);
     }
 
     .dua-gate-lead {
       display: inline-block;
-      background: #e6f3fd;
-      color: var(--blue-royal);
-      border: 1px solid #bae0fa;
+      background: var(--gold-soft);
+      color: var(--sidebar-dark);
+      border: 1px solid #ebd08b;
       padding: 6px 16px;
       border-radius: 999px;
       font-size: 0.95rem;
@@ -265,26 +267,46 @@
     .dua-gate-card h2 {
       color: var(--sidebar-dark);
       font-size: 1.25rem;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .dua-gate-text {
-      background: #f4fafe;
-      border-right: 4px solid var(--blue-royal);
+      background: #f7f9fc;
+      border-right: 4px solid var(--sidebar-dark);
       border-radius: 14px;
       padding: 16px;
       color: var(--ink-main);
       font-size: 1rem;
       line-height: 1.9;
-      margin-bottom: 20px;
+      margin-bottom: 14px;
+    }
+
+    .daily-msg-box {
+      background: var(--gold-soft);
+      border: 1px solid #ebd08b;
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 18px;
+      text-align: right;
+    }
+
+    .daily-msg-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--sidebar-dark);
     }
 
     .dashboard-shell {
-      background: rgba(255, 255, 255, 0.93);
+      background: #ffffff;
       border: 1px solid var(--line-soft);
       border-radius: 26px;
-      padding: 20px;
-      box-shadow: 0 18px 44px rgba(15, 36, 64, 0.11);
+      padding: 22px;
+      box-shadow: 0 18px 44px rgba(11, 31, 58, 0.1);
       display: flex;
       flex-direction: column;
       gap: 18px;
@@ -311,6 +333,46 @@
       font-weight: 600;
     }
 
+    .countdown-banner {
+      background: linear-gradient(125deg, var(--sidebar-dark) 0%, var(--navy-mid) 100%);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 16px 18px;
+      border: 1px solid rgba(245, 185, 40, 0.45);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .countdown-clock-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .time-chip {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(245, 185, 40, 0.5);
+      border-radius: 12px;
+      padding: 6px 12px;
+      text-align: center;
+      min-width: 72px;
+    }
+
+    .time-chip strong {
+      display: block;
+      font-size: 1.15rem;
+      color: var(--gold-bright);
+      font-weight: 900;
+    }
+
+    .time-chip span {
+      font-size: 0.76rem;
+      color: #e2ecf7;
+    }
+
     .section-heading {
       font-size: 1.1rem;
       font-weight: 800;
@@ -325,12 +387,12 @@
 
     .tracks-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 14px;
     }
 
     .track-tile {
-      border: none;
+      border: 1px solid rgba(245, 185, 40, 0.45);
       border-radius: 18px;
       padding: 20px;
       color: #ffffff;
@@ -348,13 +410,13 @@
     }
 
     .track-science {
-      background: linear-gradient(125deg, #2563eb 0%, #0284c7 100%);
-      box-shadow: 0 10px 22px rgba(37, 99, 235, 0.24);
+      background: linear-gradient(125deg, var(--sidebar-dark) 0%, #173d78 100%);
+      box-shadow: 0 10px 22px rgba(11, 31, 58, 0.2);
     }
 
     .track-arts {
-      background: linear-gradient(125deg, #8b5cf6 0%, #6d28d9 100%);
-      box-shadow: 0 10px 22px rgba(109, 40, 217, 0.24);
+      background: linear-gradient(125deg, #132c52 0%, #244b86 100%);
+      box-shadow: 0 10px 22px rgba(19, 44, 82, 0.2);
     }
 
     .track-tile strong {
@@ -362,19 +424,21 @@
       font-size: 1.2rem;
       font-weight: 900;
       margin-bottom: 4px;
+      color: var(--gold-bright);
     }
 
     .track-tile small {
       display: block;
       font-size: 0.86rem;
-      opacity: 0.94;
+      color: #eef4fb;
     }
 
     .track-icon {
       width: 48px;
       height: 48px;
       border-radius: 14px;
-      background: rgba(255, 255, 255, 0.22);
+      background: rgba(245, 185, 40, 0.18);
+      color: var(--gold-bright);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -384,16 +448,19 @@
 
     .services-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
       gap: 12px;
     }
 
     .service-card {
+      background: #f8fafd;
+      color: var(--sidebar-dark);
       border-radius: 16px;
       padding: 15px 14px;
       text-align: center;
       cursor: pointer;
-      border: 1px solid rgba(255, 255, 255, 0.75);
+      border: 1px solid var(--line-soft);
+      border-bottom: 3px solid var(--gold-warm);
       transition: transform 0.16s ease, box-shadow 0.16s ease;
       display: flex;
       flex-direction: column;
@@ -403,19 +470,15 @@
 
     .service-card:hover {
       transform: translateY(-2px);
-      box-shadow: 0 8px 18px rgba(15, 36, 64, 0.1);
+      box-shadow: 0 8px 18px rgba(11, 31, 58, 0.1);
     }
-
-    .service-exams { background: linear-gradient(180deg, #dcf4fc 0%, #bce7f7 100%); color: #0b3954; }
-    .service-solutions { background: linear-gradient(180deg, #ffedd5 0%, #fed7aa 100%); color: #6c2704; }
-    .service-books { background: linear-gradient(180deg, #e0e7ff 0%, #c7d2fe 100%); color: #1e296b; }
-    .service-plan { background: linear-gradient(180deg, #dcfce7 0%, #bbf7d0 100%); color: #0f4c2c; }
 
     .service-badge {
       width: 42px;
       height: 42px;
       border-radius: 12px;
-      background: rgba(255, 255, 255, 0.78);
+      background: var(--gold-soft);
+      border: 1px solid #ebd08b;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -428,8 +491,8 @@
     }
 
     .stats-box {
-      background: #f5fafe;
-      border: 1px solid #d4e6f5;
+      background: #f8fafd;
+      border: 1px solid var(--line-soft);
       border-radius: 18px;
       padding: 16px;
     }
@@ -450,7 +513,7 @@
 
     .stat-mini-card {
       background: #ffffff;
-      border: 1px solid #dcebf7;
+      border: 1px solid var(--line-soft);
       border-radius: 14px;
       padding: 10px 6px;
     }
@@ -458,7 +521,7 @@
     .stat-mini-card strong {
       display: block;
       font-size: 1.02rem;
-      color: var(--blue-royal);
+      color: var(--gold-warm);
       font-weight: 900;
     }
 
@@ -468,11 +531,11 @@
     }
 
     .sub-panel {
-      background: rgba(255, 255, 255, 0.95);
+      background: #ffffff;
       border: 1px solid var(--line-soft);
       border-radius: 22px;
       padding: 20px;
-      box-shadow: 0 14px 34px rgba(15, 36, 64, 0.09);
+      box-shadow: 0 14px 34px rgba(11, 31, 58, 0.09);
       margin-bottom: 14px;
     }
 
@@ -500,8 +563,8 @@
     }
 
     .elective-card {
-      background: #f4fafe;
-      border: 1.5px solid #c7dff3;
+      background: #f8fafd;
+      border: 1.5px solid #c9d7e6;
       border-radius: 16px;
       padding: 16px;
       text-align: right;
@@ -510,21 +573,21 @@
     }
 
     .elective-card:hover, .elective-card.active {
-      border-color: var(--blue-royal);
-      background: #e6f3fd;
+      border-color: var(--gold-warm);
+      background: var(--gold-soft);
     }
 
     .elective-card strong {
       display: block;
       font-size: 1.08rem;
-      color: var(--blue-royal);
+      color: var(--sidebar-dark);
       margin-bottom: 4px;
     }
 
     .subject-btn {
-      background: #f5fafe;
-      border: 1px solid #cfe3f4;
-      border-right: 4px solid var(--blue-royal);
+      background: #f8fafd;
+      border: 1px solid #d2dfed;
+      border-right: 4px solid var(--sidebar-dark);
       border-radius: 14px;
       padding: 14px;
       color: var(--ink-main);
@@ -539,8 +602,8 @@
     }
 
     .subject-btn:hover {
-      background: #e8f4fc;
-      border-color: var(--blue-royal);
+      background: #f1f5fa;
+      border-color: var(--navy-main);
     }
 
     .subject-btn.elective-item {
@@ -548,8 +611,8 @@
     }
 
     .tag-pill {
-      background: #dceefb;
-      color: var(--blue-royal);
+      background: #e6eef7;
+      color: var(--sidebar-dark);
       padding: 3px 9px;
       border-radius: 999px;
       font-size: 0.78rem;
@@ -557,8 +620,8 @@
     }
 
     .subject-btn.elective-item .tag-pill {
-      background: #fef3c7;
-      color: #b45309;
+      background: var(--gold-soft);
+      color: #8a5a00;
     }
 
     .tabs {
@@ -569,8 +632,8 @@
     }
 
     .tab-btn {
-      background: #eef6fc;
-      border: 1px solid #cfe3f4;
+      background: #f3f6fa;
+      border: 1px solid #d2dfed;
       color: var(--ink-main);
       padding: 8px 14px;
       border-radius: 11px;
@@ -580,9 +643,9 @@
     }
 
     .tab-btn.active {
-      background: linear-gradient(135deg, #2563eb, #0284c7);
-      border-color: #1d4ed8;
-      color: #ffffff;
+      background: linear-gradient(135deg, var(--sidebar-dark), var(--navy-mid));
+      border-color: var(--sidebar-dark);
+      color: var(--gold-bright);
     }
 
     .file-list {
@@ -592,8 +655,8 @@
     }
 
     .file-item {
-      background: #f7fbfe;
-      border: 1px solid #d7e8f6;
+      background: #f8fafd;
+      border: 1px solid #dce6f1;
       border-radius: 14px;
       padding: 13px 14px;
       display: flex;
@@ -604,13 +667,13 @@
     }
 
     .status-ready {
-      color: #0284c7;
+      color: #0f4c81;
       font-size: 0.84rem;
       font-weight: 800;
     }
 
     .status-pending {
-      color: #b45309;
+      color: #9a6300;
       font-size: 0.84rem;
       font-weight: 700;
     }
@@ -630,8 +693,8 @@
     }
 
     .plan-pill {
-      background: #e3f1fc;
-      color: var(--ink-main);
+      background: #e7eef6;
+      color: var(--sidebar-dark);
       padding: 2px 9px;
       border-radius: 999px;
       font-size: 0.78rem;
@@ -639,8 +702,8 @@
     }
 
     .plan-pill.gold {
-      background: #fef3c7;
-      color: #92400e;
+      background: var(--gold-soft);
+      color: #8a5a00;
     }
 
     .done-text {
@@ -649,8 +712,8 @@
     }
 
     .banner {
-      background: #e3f2fd;
-      border: 1px solid #90caf9;
+      background: var(--gold-soft);
+      border: 1px solid #e7c678;
       color: var(--sidebar-dark);
       border-radius: 14px;
       padding: 11px 14px;
@@ -664,7 +727,7 @@
     .drawer-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(9, 24, 46, 0.55);
+      background: rgba(7, 20, 38, 0.58);
       z-index: 1100;
     }
 
@@ -685,7 +748,7 @@
 
     .drawer-header {
       padding: 18px 16px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      border-bottom: 1px solid rgba(245, 185, 40, 0.25);
       display: flex;
       align-items: center;
       gap: 12px;
@@ -695,8 +758,8 @@
       width: 48px;
       height: 48px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #fbbf24, #f59e0b);
-      color: #1a1203;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold-warm));
+      color: var(--sidebar-dark);
       font-weight: 900;
       display: inline-flex;
       align-items: center;
@@ -721,7 +784,7 @@
       border-radius: 12px;
       padding: 11px 14px;
       text-align: right;
-      color: #e2eefb;
+      color: #e6eef8;
       font-size: 0.95rem;
       font-weight: 600;
       cursor: pointer;
@@ -735,14 +798,14 @@
     }
 
     .drawer-item.active {
-      background: var(--blue-royal);
-      color: #ffffff;
+      background: var(--gold-warm);
+      color: var(--sidebar-dark);
       font-weight: 800;
     }
 
     .drawer-divider {
       height: 1px;
-      background: rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.14);
       margin: 8px 12px;
     }
 
@@ -751,7 +814,7 @@
       padding: 12px 16px;
       border-top: 1px solid rgba(255, 255, 255, 0.12);
       font-size: 0.82rem;
-      color: #9cb6d4;
+      color: var(--gold-bright);
       text-align: center;
     }
 
@@ -765,21 +828,21 @@
       gap: 8px;
       background: var(--sidebar-dark);
       color: var(--gold-bright);
-      border: 1.5px solid var(--blue-sky);
+      border: 1.5px solid var(--gold-warm);
       padding: 7px 14px 7px 8px;
       border-radius: 999px;
       font-weight: 800;
       font-size: 0.92rem;
       cursor: pointer;
-      box-shadow: 0 10px 24px rgba(9, 24, 46, 0.28);
+      box-shadow: 0 10px 24px rgba(7, 20, 38, 0.28);
     }
 
     .help-circle {
       width: 34px;
       height: 34px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #38bdf8, #2563eb);
-      color: #ffffff;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold-warm));
+      color: var(--sidebar-dark);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -789,7 +852,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(9, 24, 46, 0.65);
+      background: rgba(7, 20, 38, 0.65);
       z-index: 1300;
       display: flex;
       align-items: center;
@@ -802,6 +865,7 @@
       max-width: 480px;
       background: #ffffff;
       color: var(--ink-main);
+      border-top: 4px solid var(--gold-warm);
       border-radius: 20px;
       padding: 20px;
       box-shadow: 0 18px 42px rgba(0, 0, 0, 0.25);
@@ -823,8 +887,8 @@
       width: 34px;
       height: 34px;
       border-radius: 10px;
-      border: 1px solid #d5e6f3;
-      background: #f2f8fd;
+      border: 1px solid #d5e2ef;
+      background: #f4f7fb;
       color: var(--ink-main);
       font-weight: 800;
       cursor: pointer;
@@ -845,7 +909,7 @@
       <div class="drawer-avatar">أبطال<br/>الشهادة</div>
       <div>
         <div style="font-weight: 900; font-size: 1rem;">أبطال الشهادة السودانية</div>
-        <div style="font-size: 0.82rem; color: #7dd3fc;">زادك إلى التفوق</div>
+        <div style="font-size: 0.82rem; color: var(--gold-bright);">زادك إلى التفوق</div>
       </div>
     </div>
 
@@ -886,7 +950,6 @@
 
     <div id="platformBanner" class="banner hidden"></div>
 
-    <!-- شاشة الدخول -->
     <section id="welcomeScreen" class="welcome-card">
       <span class="welcome-top-tag">منصة أبطال الشهادة السودانية</span>
 
@@ -901,17 +964,24 @@
       </div>
     </section>
 
-    <!-- شاشة الدعاء مباشرة بعد الدخول -->
     <section id="duaScreen" class="dua-gate-card hidden">
       <span class="dua-gate-lead">بالتوفيق في رحلتك يا بطل — اقرأ الدعاء</span>
       <h2 id="duaTitle">دعاء التوفيق والتفوق</h2>
       <p class="dua-gate-text">
         اللهم يا مُيسّر كل عسير ويا مُعلّم إبراهيم علّمني، ويا مُفهّم سليمان فهّمني؛ اللهم ارزقني صفاء الذهن وقوة الحفظ وسرعة الفهم، وبارك لي في وقتي وجهدي، واجعل ما أقرأ وأذاكر نوراً في عقلي ونجاحاً في امتحانات الشهادة السودانية.
       </p>
+
+      <div class="daily-msg-box">
+        <div class="daily-msg-head">
+          <span>✨ رسالة اليوم التحفيزية</span>
+          <button id="cycleDailyMsgBtn" class="btn" style="min-height:30px;padding:4px 10px;font-size:0.8rem;" type="button">تبديل الرسالة</button>
+        </div>
+        <p id="dailyMotivationText" style="font-weight:700;color:var(--sidebar-dark);"></p>
+      </div>
+
       <button id="startAfterDuaBtn" class="btn btn-primary" type="button">ابدأ</button>
     </section>
 
-    <!-- الواجهة الرئيسية -->
     <section id="dashboardScreen" class="dashboard-shell hidden">
       <div class="greeting-bar">
         <div>
@@ -922,6 +992,20 @@
           <button id="openElectiveQuickBtn" class="btn hidden" type="button">تغيير المادة الاختيارية</button>
           <button id="openSubjectsQuickBtn" class="btn btn-primary" type="button">عرض مواد قسمي</button>
         </div>
+      </div>
+
+      <div class="countdown-banner">
+        <div>
+          <div style="font-weight:900;color:var(--gold-bright);">⏳ العد التنازلي للامتحانات</div>
+          <div id="examTargetLabel" style="font-size:0.85rem;color:#e6eef8;">موعد ثابت للامتحانات: 2027-06-15</div>
+        </div>
+        <div class="countdown-clock-row">
+          <div class="time-chip"><strong id="cdDays">0</strong><span>يوم</span></div>
+          <div class="time-chip"><strong id="cdHours">0</strong><span>ساعة</span></div>
+          <div class="time-chip"><strong id="cdMinutes">0</strong><span>دقيقة</span></div>
+          <div class="time-chip"><strong id="cdSeconds">0</strong><span>ثانية</span></div>
+        </div>
+        <button id="editExamDateBtn" class="btn btn-gold" style="min-height:34px;padding:6px 12px;font-size:0.84rem;" type="button">تعديل الموعد</button>
       </div>
 
       <div>
@@ -952,22 +1036,22 @@
           <span>خدمات المنصة</span>
         </div>
         <div class="services-row">
-          <button id="serviceExamsBtn" class="service-card service-exams" type="button">
+          <button id="serviceExamsBtn" class="service-card" type="button">
             <span class="service-badge">📋</span>
             <strong>الامتحانات الماضية</strong>
           </button>
 
-          <button id="serviceSolutionsBtn" class="service-card service-solutions" type="button">
+          <button id="serviceSolutionsBtn" class="service-card" type="button">
             <span class="service-badge">✅</span>
             <strong>حلول الامتحانات</strong>
           </button>
 
-          <button id="serviceBooksBtn" class="service-card service-books" type="button">
+          <button id="serviceBooksBtn" class="service-card" type="button">
             <span class="service-badge">📚</span>
             <strong>كتب قسمي</strong>
           </button>
 
-          <button id="servicePlanBtn" class="service-card service-plan" type="button">
+          <button id="servicePlanBtn" class="service-card" type="button">
             <span class="service-badge">📅</span>
             <strong>خطتي الدراسية</strong>
           </button>
@@ -1124,6 +1208,14 @@
     const SITE_URL = "https://mohammed0992160-bot.github.io/sudan-certificate-heroes/";
     const OWNER_EMAIL = "your-email@example.com";
     const ADMIN_PASSCODE = "2026";
+    const EXAM_TARGET_DATE = "2027-06-15T08:00:00";
+
+    const DAILY_MESSAGES = [
+      "خطوة صغيرة ثابتة كل يوم تصنع فرقاً كبيراً يوم الامتحان.",
+      "اللهم ارزقني الثبات عند السؤال والوضوح عند الحل.",
+      "تركيزك اليوم على فهم الأساسيات يوفّر عليك ساعات من القلق لاحقاً.",
+      "كل صفحة تراجعها بصدق تقرّبك خطوة من هدفك."
+    ];
 
     const LIBRARY_DATA = {
       "الفيزياء": {
@@ -1262,6 +1354,8 @@
     let isLoggedIn = false;
     let showDuaGate = false;
     let studentName = localStorage.getItem("sch_student") || "";
+    let examTarget = localStorage.getItem("sch_exam_target") || EXAM_TARGET_DATE;
+    let dailyOffset = new Date().getDate();
     let view = "dashboard";
     let track = localStorage.getItem("sch_track") || null;
     let elective = localStorage.getItem("sch_elective") || null;
@@ -1279,9 +1373,15 @@
     const welcomeScreen = document.getElementById("welcomeScreen");
     const duaScreen = document.getElementById("duaScreen");
     const duaTitle = document.getElementById("duaTitle");
+    const dailyMotivationText = document.getElementById("dailyMotivationText");
     const startAfterDuaBtn = document.getElementById("startAfterDuaBtn");
     const dashboardScreen = document.getElementById("dashboardScreen");
     const dashboardGreeting = document.getElementById("dashboardGreeting");
+    const examTargetLabel = document.getElementById("examTargetLabel");
+    const cdDays = document.getElementById("cdDays");
+    const cdHours = document.getElementById("cdHours");
+    const cdMinutes = document.getElementById("cdMinutes");
+    const cdSeconds = document.getElementById("cdSeconds");
     const enterPortalBtn = document.getElementById("enterPortalBtn");
     const studentNameInput = document.getElementById("studentNameInput");
     const studentBadge = document.getElementById("studentBadge");
@@ -1291,753 +1391,4 @@
     const quickPlanCount = document.getElementById("quickPlanCount");
     const electiveScreen = document.getElementById("electiveScreen");
     const electiveGrid = document.getElementById("electiveGrid");
-    const changeElectiveBtn = document.getElementById("changeElectiveBtn");
-    const subjectsScreen = document.getElementById("subjectsScreen");
-    const subjectsTitle = document.getElementById("subjectsTitle");
-    const subjectsGrid = document.getElementById("subjectsGrid");
-    const subjectDetailScreen = document.getElementById("subjectDetailScreen");
-    const subjectDetailTitle = document.getElementById("subjectDetailTitle");
-    const toggleSaveSubjectBtn = document.getElementById("toggleSaveSubjectBtn");
-    const filesList = document.getElementById("filesList");
-    const allBooksScreen = document.getElementById("allBooksScreen");
-    const allBooksTitle = document.getElementById("allBooksTitle");
-    const allBooksList = document.getElementById("allBooksList");
-    const planScreen = document.getElementById("planScreen");
-    const planForm = document.getElementById("planForm");
-    const planTypeSelect = document.getElementById("planTypeSelect");
-    const planSubjectSelect = document.getElementById("planSubjectSelect");
-    const planHoursInput = document.getElementById("planHoursInput");
-    const planPeriodInput = document.getElementById("planPeriodInput");
-    const planInput = document.getElementById("planInput");
-    const planList = document.getElementById("planList");
-    const totalTasksCount = document.getElementById("totalTasksCount");
-    const totalHoursCount = document.getElementById("totalHoursCount");
-    const completedTasksCount = document.getElementById("completedTasksCount");
-    const globalSearchScreen = document.getElementById("globalSearchScreen");
-    const globalSearchInput = document.getElementById("globalSearchInput");
-    const globalSearchResults = document.getElementById("globalSearchResults");
-    const savedScreen = document.getElementById("savedScreen");
-    const savedList = document.getElementById("savedList");
-    const searchInput = document.getElementById("searchInput");
-
-    const complaintModal = document.getElementById("complaintModal");
-    const complaintForm = document.getElementById("complaintForm");
-    const complaintSenderInput = document.getElementById("complaintSenderInput");
-    const complaintTextInput = document.getElementById("complaintTextInput");
-    const inboxModal = document.getElementById("inboxModal");
-    const inboxList = document.getElementById("inboxList");
-
-    if (studentName) {
-      studentNameInput.value = studentName;
-      complaintSenderInput.value = studentName;
-    }
-
-    function showBanner(msg) {
-      platformBanner.textContent = msg;
-      platformBanner.classList.remove("hidden");
-    }
-
-    function hideBanner() {
-      platformBanner.classList.add("hidden");
-    }
-
-    function openDrawer() {
-      if (!isLoggedIn || showDuaGate) return;
-      sideDrawer.classList.remove("hidden");
-      drawerBackdrop.classList.remove("hidden");
-    }
-
-    function closeDrawer() {
-      sideDrawer.classList.add("hidden");
-      drawerBackdrop.classList.add("hidden");
-    }
-
-    function openComplaintModal() {
-      complaintModal.classList.remove("hidden");
-    }
-
-    function closeComplaintModal() {
-      complaintModal.classList.add("hidden");
-    }
-
-    function renderInboxList() {
-      inboxList.innerHTML = "";
-      if (!complaintBox.length) {
-        inboxList.innerHTML = `<div class="muted">لا توجد شكاوى حتى الآن.</div>`;
-        return;
-      }
-      complaintBox.forEach((item, idx) => {
-        const row = document.createElement("div");
-        row.className = "file-item";
-        row.innerHTML = `
-          <div>
-            <strong>${item.sender} • ${item.track}</strong>
-            <div class="muted">${item.time} • ${item.deliveryStatus || "محفوظ"}</div>
-            <div style="margin-top: 4px;">${item.text}</div>
-          </div>
-          <div style="display: flex; gap: 6px;">
-            <button class="btn" style="padding: 6px 11px; font-size: 0.84rem;" type="button" data-copy="${idx}">نسخ</button>
-            <button class="btn" style="padding: 6px 11px; font-size: 0.84rem;" type="button" data-del="${idx}">حذف</button>
-          </div>
-        `;
-        row.querySelector("[data-copy]").onclick = async () => {
-          if (navigator.clipboard) {
-            await navigator.clipboard.writeText(`${item.sender}: ${item.text}`);
-          }
-          showBanner("تم نسخ نص الشكوى.");
-        };
-        row.querySelector("[data-del]").onclick = () => {
-          complaintBox.splice(idx, 1);
-          localStorage.setItem("sch_complaints", JSON.stringify(complaintBox));
-          renderInboxList();
-        };
-        inboxList.appendChild(row);
-      });
-    }
-
-    function openInboxModal() {
-      const code = prompt("أدخل رمز الإدارة لعرض الشكاوى:");
-      if (code !== ADMIN_PASSCODE) {
-        showBanner("رمز الإدارة غير صحيح.");
-        return;
-      }
-      hideBanner();
-      renderInboxList();
-      inboxModal.classList.remove("hidden");
-    }
-
-    function closeInboxModal() {
-      inboxModal.classList.add("hidden");
-    }
-
-    function getSectionSubjects() {
-      if (track === "science") {
-        const list = SCIENCE_CORE.map((name) => ({ name, tag: "علمي", isElective: false }));
-        if (elective && SCIENCE_ELECTIVES.includes(elective)) {
-          list.push({ name: elective, tag: "اختيارية", isElective: true });
-        }
-        return list;
-      }
-      if (track === "arts") {
-        return ARTS_SUBJECTS.map((name) => ({ name, tag: "أدبي", isElective: false }));
-      }
-      return [];
-    }
-
-    function ensureSectionReady(targetTab = "exams") {
-      if (!track) {
-        showBanner("اختر أولاً «القسم العلمي» أو «القسم الأدبي».");
-        return false;
-      }
-      if (track === "science" && !elective) {
-        activeTab = targetTab;
-        view = "elective";
-        render();
-        return false;
-      }
-      hideBanner();
-      return true;
-    }
-
-    function syncPlanSubjectOptions() {
-      const allowed = getSectionSubjects().map((s) => s.name);
-      const prev = planSubjectSelect.value;
-      planSubjectSelect.innerHTML = `<option value="عام">كل مواد قسمي</option>`;
-      allowed.forEach((subj) => {
-        const opt = document.createElement("option");
-        opt.value = subj;
-        opt.textContent = subj;
-        planSubjectSelect.appendChild(opt);
-      });
-      if (allowed.includes(prev) || prev === "عام") {
-        planSubjectSelect.value = prev;
-      }
-    }
-
-    function renderElectives() {
-      electiveGrid.innerHTML = "";
-      SCIENCE_ELECTIVES.forEach((subj) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = `elective-card ${elective === subj ? "active" : ""}`;
-        btn.innerHTML = `<strong>${subj}</strong><span class="muted">مادة اختيارية للقسم العلمي</span>`;
-        btn.onclick = () => {
-          elective = subj;
-          localStorage.setItem("sch_elective", subj);
-          view = "subjects";
-          render();
-        };
-        electiveGrid.appendChild(btn);
-      });
-    }
-
-    function renderSubjects() {
-      const q = searchInput.value.trim().toLowerCase();
-      if (track === "science") {
-        subjectsTitle.textContent = `مواد القسم العلمي (${elective || ""})`;
-        changeElectiveBtn.classList.remove("hidden");
-      } else {
-        subjectsTitle.textContent = "مواد القسم الأدبي";
-        changeElectiveBtn.classList.add("hidden");
-      }
-
-      const list = getSectionSubjects().filter((s) => s.name.toLowerCase().includes(q));
-      subjectsGrid.innerHTML = "";
-      list.forEach((item) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = `subject-btn ${item.isElective ? "elective-item" : ""}`.trim();
-        btn.innerHTML = `<span>${item.name}</span><span class="tag-pill">${item.tag}</span>`;
-        btn.onclick = () => {
-          activeSubject = item.name;
-          view = "detail";
-          render();
-        };
-        subjectsGrid.appendChild(btn);
-      });
-    }
-
-    function renderDetail() {
-      if (!activeSubject) return;
-      subjectDetailTitle.textContent = activeSubject;
-      const isSaved = savedSubjects.includes(activeSubject);
-      toggleSaveSubjectBtn.textContent = isSaved ? "محفوظة ✓" : "حفظ المادة";
-
-      document.querySelectorAll("#tabsBar .tab-btn").forEach((b) => {
-        b.classList.toggle("active", b.dataset.tab === activeTab);
-      });
-
-      const items = LIBRARY_DATA[activeSubject]?.[activeTab] || [];
-      filesList.innerHTML = "";
-      items.forEach((item) => {
-        const row = document.createElement("div");
-        row.className = "file-item";
-        if (item.file) {
-          row.innerHTML = `
-            <div>
-              <strong>${item.title}</strong>
-              <div class="status-ready">جاهز للفتح</div>
-            </div>
-            <a class="btn btn-primary" href="${encodeURI(item.file)}" target="_blank" rel="noopener noreferrer">فتح الملف</a>
-          `;
-        } else {
-          row.innerHTML = `
-            <div>
-              <strong>${item.title}</strong>
-              <div class="status-pending">سيتم إضافته قريباً</div>
-            </div>
-            <span class="pill-badge">قريباً</span>
-          `;
-        }
-        filesList.appendChild(row);
-      });
-    }
-
-    function renderAllBooks() {
-      const sectionNames = getSectionSubjects().map((s) => s.name);
-      allBooksTitle.textContent =
-        track === "science" ? `كتب القسم العلمي (${elective || ""})` : "كتب القسم الأدبي";
-      allBooksList.innerHTML = "";
-
-      sectionNames.forEach((subj) => {
-        (LIBRARY_DATA[subj]?.books || []).forEach((book) => {
-          const row = document.createElement("div");
-          row.className = "file-item";
-          if (book.file) {
-            row.innerHTML = `
-              <div>
-                <strong>${book.title}</strong>
-                <div class="muted">${subj} — متوفر</div>
-              </div>
-              <a class="btn btn-primary" href="${encodeURI(book.file)}" target="_blank" rel="noopener noreferrer">فتح الكتاب</a>
-            `;
-          } else {
-            row.innerHTML = `
-              <div>
-                <strong>${book.title}</strong>
-                <div class="muted">${subj} — سيتم إضافته قريباً</div>
-              </div>
-              <span class="pill-badge">قريباً</span>
-            `;
-          }
-          allBooksList.appendChild(row);
-        });
-      });
-    }
-
-    function renderPlan() {
-      syncPlanSubjectOptions();
-      document.querySelectorAll("#planFilterTabs .tab-btn").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.planFilter === activePlanFilter);
-      });
-
-      const filtered =
-        activePlanFilter === "all"
-          ? planItems.map((item, idx) => ({ item, idx }))
-          : planItems.map((item, idx) => ({ item, idx })).filter(({ item }) => item.type === activePlanFilter);
-
-      const hoursSum = filtered.reduce((acc, { item }) => acc + (Number(item.hours) || 0), 0);
-      const doneSum = filtered.filter(({ item }) => item.done).length;
-
-      totalTasksCount.textContent = String(filtered.length);
-      totalHoursCount.textContent = `${hoursSum} ساعة`;
-      completedTasksCount.textContent = `${doneSum} منجز`;
-
-      planList.innerHTML = "";
-      if (!filtered.length) {
-        planList.innerHTML = `<div class="muted">لا توجد بنود في هذه الخطة بعد.</div>`;
-        return;
-      }
-
-      filtered.forEach(({ item, idx }) => {
-        const row = document.createElement("div");
-        row.className = "file-item";
-        row.innerHTML = `
-          <div>
-            <strong class="${item.done ? "done-text" : ""}">${item.title}</strong>
-            <div class="plan-meta">
-              <span class="plan-pill gold">خطة ${PLAN_TYPE_LABELS[item.type] || "يومية"}</span>
-              <span class="plan-pill">${item.subject}</span>
-              <span class="plan-pill">${item.hours} ساعة</span>
-              ${item.period ? `<span class="plan-pill">${item.period}</span>` : ""}
-            </div>
-          </div>
-          <div style="display: flex; gap: 6px;">
-            <button class="btn ${item.done ? "btn-gold" : "btn-primary"}" style="padding: 7px 12px; font-size: 0.85rem;" type="button" data-done="${idx}">
-              ${item.done ? "منجز ✓" : "إنجاز"}
-            </button>
-            <button class="btn" style="padding: 7px 12px; font-size: 0.85rem;" type="button" data-del="${idx}">حذف</button>
-          </div>
-        `;
-        row.querySelector("[data-done]").onclick = () => {
-          planItems[idx].done = !planItems[idx].done;
-          localStorage.setItem("sch_plan", JSON.stringify(planItems));
-          renderPlan();
-        };
-        row.querySelector("[data-del]").onclick = () => {
-          planItems.splice(idx, 1);
-          localStorage.setItem("sch_plan", JSON.stringify(planItems));
-          renderPlan();
-        };
-        planList.appendChild(row);
-      });
-    }
-
-    function renderGlobalSearch() {
-      const q = globalSearchInput.value.trim().toLowerCase();
-      const list = getSectionSubjects()
-        .map((s) => s.name)
-        .filter((n) => n.toLowerCase().includes(q));
-      globalSearchResults.innerHTML = "";
-      if (!list.length) {
-        globalSearchResults.innerHTML = `<div class="muted">لا توجد نتائج مطابقة داخل قسمك.</div>`;
-        return;
-      }
-      list.forEach((subj) => {
-        const row = document.createElement("div");
-        row.className = "file-item";
-        row.innerHTML = `
-          <div><strong>${subj}</strong><div class="muted">امتحانات • حلول • كتب • مراجعات</div></div>
-          <button class="btn btn-primary" type="button">فتح المادة</button>
-        `;
-        row.querySelector("button").onclick = () => {
-          activeSubject = subj;
-          activeTab = "exams";
-          view = "detail";
-          render();
-        };
-        globalSearchResults.appendChild(row);
-      });
-    }
-
-    function renderSaved() {
-      const allowed = new Set(getSectionSubjects().map((s) => s.name));
-      const list = savedSubjects.filter((s) => allowed.has(s));
-      savedList.innerHTML = "";
-      if (!list.length) {
-        savedList.innerHTML = `<div class="muted">لا توجد مواد محفوظة في قسمك بعد.</div>`;
-        return;
-      }
-      list.forEach((subj) => {
-        const row = document.createElement("div");
-        row.className = "file-item";
-        row.innerHTML = `
-          <div><strong>${subj}</strong></div>
-          <button class="btn btn-primary" type="button">فتح المادة</button>
-        `;
-        row.querySelector("button").onclick = () => {
-          activeSubject = subj;
-          activeTab = "exams";
-          view = "detail";
-          render();
-        };
-        savedList.appendChild(row);
-      });
-    }
-
-    function render() {
-      [
-        mainTopbar,
-        welcomeScreen,
-        duaScreen,
-        dashboardScreen,
-        electiveScreen,
-        subjectsScreen,
-        subjectDetailScreen,
-        allBooksScreen,
-        planScreen,
-        globalSearchScreen,
-        savedScreen
-      ].forEach((el) => el.classList.add("hidden"));
-
-      if (!isLoggedIn) {
-        closeDrawer();
-        welcomeScreen.classList.remove("hidden");
-        return;
-      }
-
-      if (showDuaGate) {
-        duaTitle.textContent = studentName ? `بالتوفيق يا ${studentName}` : "بالتوفيق في رحلتك يا بطل";
-        duaScreen.classList.remove("hidden");
-        return;
-      }
-
-      mainTopbar.classList.remove("hidden");
-      studentBadge.textContent = studentName ? `البطل: ${studentName}` : "مرحباً بك";
-      trackBadge.textContent =
-        track === "science"
-          ? elective
-            ? `القسم: علمي (${elective})`
-            : "القسم: علمي"
-          : track === "arts"
-          ? "القسم: أدبي"
-          : "القسم: غير محدد";
-
-      dashboardGreeting.textContent = studentName ? `مرحباً بك يا ${studentName}` : "مرحباً بك يا بطل";
-      quickSavedCount.textContent = String(savedSubjects.length);
-      quickPlanCount.textContent = String(planItems.length);
-      openElectiveQuickBtn.classList.toggle("hidden", track !== "science");
-
-      document.querySelectorAll(".drawer-item[data-nav]").forEach((btn) => {
-        const nav = btn.dataset.nav;
-        const active =
-          (nav === "home" && ["dashboard", "elective", "subjects", "detail"].includes(view)) ||
-          nav === view;
-        btn.classList.toggle("active", active);
-      });
-
-      if (view === "elective") {
-        renderElectives();
-        electiveScreen.classList.remove("hidden");
-      } else if (view === "subjects") {
-        renderSubjects();
-        subjectsScreen.classList.remove("hidden");
-      } else if (view === "detail" && activeSubject) {
-        renderDetail();
-        subjectDetailScreen.classList.remove("hidden");
-      } else if (view === "library") {
-        renderAllBooks();
-        allBooksScreen.classList.remove("hidden");
-      } else if (view === "plan") {
-        renderPlan();
-        planScreen.classList.remove("hidden");
-      } else if (view === "search") {
-        renderGlobalSearch();
-        globalSearchScreen.classList.remove("hidden");
-      } else if (view === "saved") {
-        renderSaved();
-        savedScreen.classList.remove("hidden");
-      } else {
-        view = "dashboard";
-        dashboardScreen.classList.remove("hidden");
-      }
-    }
-
-    function enterApp() {
-      hideBanner();
-      const typed = studentNameInput.value.trim();
-      if (typed) {
-        studentName = typed;
-        localStorage.setItem("sch_student", studentName);
-      }
-      isLoggedIn = true;
-      showDuaGate = true;
-      render();
-    }
-
-    enterPortalBtn.onclick = enterApp;
-    studentNameInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") {
-        e.preventDefault();
-        enterApp();
-      }
-    });
-
-    startAfterDuaBtn.onclick = () => {
-      showDuaGate = false;
-      view = "dashboard";
-      render();
-    };
-
-    document.getElementById("logoutBtn").onclick = () => {
-      isLoggedIn = false;
-      showDuaGate = false;
-      activeSubject = null;
-      hideBanner();
-      closeDrawer();
-      render();
-    };
-
-    document.getElementById("openDrawerBtn").onclick = openDrawer;
-    drawerBackdrop.onclick = closeDrawer;
-
-    document.querySelectorAll(".drawer-item[data-nav]").forEach((btn) => {
-      btn.onclick = () => {
-        showDuaGate = false;
-        const target = btn.dataset.nav;
-        closeDrawer();
-        if (target === "home") {
-          hideBanner();
-          view = "dashboard";
-          render();
-        } else if (target === "plan" || target === "saved") {
-          hideBanner();
-          view = target;
-          render();
-        } else if (ensureSectionReady()) {
-          view = target;
-          render();
-        }
-      };
-    });
-
-    document.getElementById("chooseScienceBtn").onclick = () => {
-      hideBanner();
-      track = "science";
-      localStorage.setItem("sch_track", "science");
-      activeSubject = null;
-      view = elective ? "subjects" : "elective";
-      render();
-    };
-
-    document.getElementById("chooseArtsBtn").onclick = () => {
-      hideBanner();
-      track = "arts";
-      localStorage.setItem("sch_track", "arts");
-      activeSubject = null;
-      view = "subjects";
-      render();
-    };
-
-    document.getElementById("openSubjectsQuickBtn").onclick = () => {
-      if (ensureSectionReady()) {
-        view = "subjects";
-        render();
-      }
-    };
-
-    openElectiveQuickBtn.onclick = () => {
-      hideBanner();
-      view = "elective";
-      render();
-    };
-
-    document.getElementById("serviceExamsBtn").onclick = () => {
-      if (ensureSectionReady("exams")) {
-        activeTab = "exams";
-        view = "subjects";
-        render();
-      }
-    };
-
-    document.getElementById("serviceSolutionsBtn").onclick = () => {
-      if (ensureSectionReady("solutions")) {
-        activeTab = "solutions";
-        view = "subjects";
-        render();
-      }
-    };
-
-    document.getElementById("serviceBooksBtn").onclick = () => {
-      if (ensureSectionReady()) {
-        view = "library";
-        render();
-      }
-    };
-
-    document.getElementById("servicePlanBtn").onclick = () => {
-      hideBanner();
-      view = "plan";
-      render();
-    };
-
-    document.getElementById("changeTrackBtn").onclick = () => {
-      hideBanner();
-      view = "dashboard";
-      render();
-    };
-
-    document.getElementById("backDashFromElectiveBtn").onclick = () => {
-      view = "dashboard";
-      render();
-    };
-
-    document.getElementById("backDashFromSubjectsBtn").onclick = () => {
-      view = "dashboard";
-      render();
-    };
-
-    changeElectiveBtn.onclick = () => {
-      view = "elective";
-      render();
-    };
-
-    document.getElementById("backSubjectsBtn").onclick = () => {
-      activeSubject = null;
-      view = "subjects";
-      render();
-    };
-
-    document.getElementById("backFromBooksBtn").onclick = () => {
-      view = "dashboard";
-      render();
-    };
-
-    document.getElementById("backFromPlanBtn").onclick = () => {
-      view = "dashboard";
-      render();
-    };
-
-    document.getElementById("backFromSearchBtn").onclick = () => {
-      view = "dashboard";
-      render();
-    };
-
-    document.getElementById("backFromSavedBtn").onclick = () => {
-      view = "dashboard";
-      render();
-    };
-
-    toggleSaveSubjectBtn.onclick = () => {
-      if (!activeSubject) return;
-      if (savedSubjects.includes(activeSubject)) {
-        savedSubjects = savedSubjects.filter((s) => s !== activeSubject);
-      } else {
-        savedSubjects.push(activeSubject);
-      }
-      localStorage.setItem("sch_saved", JSON.stringify(savedSubjects));
-      renderDetail();
-    };
-
-    planForm.onsubmit = (e) => {
-      e.preventDefault();
-      const val = planInput.value.trim();
-      if (!val) return;
-      const hours = Number(planHoursInput.value);
-      planItems.unshift({
-        title: val,
-        type: planTypeSelect.value,
-        subject: planSubjectSelect.value,
-        hours: hours > 0 ? hours : 1,
-        period: planPeriodInput.value.trim(),
-        done: false
-      });
-      localStorage.setItem("sch_plan", JSON.stringify(planItems));
-      planInput.value = "";
-      planHoursInput.value = "";
-      planPeriodInput.value = "";
-      renderPlan();
-    };
-
-    document.querySelectorAll("#planFilterTabs .tab-btn").forEach((btn) => {
-      btn.onclick = () => {
-        activePlanFilter = btn.dataset.planFilter;
-        renderPlan();
-      };
-    });
-
-    document.querySelectorAll("#tabsBar .tab-btn").forEach((btn) => {
-      btn.onclick = () => {
-        activeTab = btn.dataset.tab;
-        renderDetail();
-      };
-    });
-
-    document.getElementById("shareAppBtn").onclick = async () => {
-      closeDrawer();
-      if (navigator.share) {
-        try {
-          await navigator.share({
-            title: "أبطال الشهادة السودانية",
-            text: "منصة أبطال الشهادة السودانية للامتحانات والحلول والكتب والمراجعات",
-            url: SITE_URL
-          });
-          return;
-        } catch (err) {}
-      }
-      if (navigator.clipboard) {
-        await navigator.clipboard.writeText(SITE_URL);
-      }
-      showBanner("تم نسخ رابط المنصة: " + SITE_URL);
-    };
-
-    document.getElementById("helpFloatBtn").onclick = openComplaintModal;
-    document.getElementById("openComplaintFromDrawerBtn").onclick = () => {
-      closeDrawer();
-      openComplaintModal();
-    };
-    document.getElementById("openInboxBtn").onclick = () => {
-      closeDrawer();
-      openInboxModal();
-    };
-    document.getElementById("closeComplaintModalBtn").onclick = closeComplaintModal;
-    document.getElementById("closeInboxModalBtn").onclick = closeInboxModal;
-
-    complaintModal.onclick = (e) => {
-      if (e.target === complaintModal) closeComplaintModal();
-    };
-    inboxModal.onclick = (e) => {
-      if (e.target === inboxModal) closeInboxModal();
-    };
-
-    complaintForm.onsubmit = async (e) => {
-      e.preventDefault();
-      const bodyText = complaintTextInput.value.trim();
-      if (!bodyText) return;
-      const sender = (complaintSenderInput.value || studentName || "بطل").trim();
-      const trackLabel =
-        track === "science" ? `علمي (${elective || "اختيارية"})` : track === "arts" ? "أدبي" : "غير محدد";
-      const nowLabel = new Date().toLocaleString("ar-SD", { hour12: true });
-      let deliveryStatus = "محفوظ محلياً";
-
-      if (OWNER_EMAIL && OWNER_EMAIL !== "your-email@example.com") {
-        try {
-          const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(OWNER_EMAIL)}`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json", "Accept": "application/json" },
-            body: JSON.stringify({
-              _subject: "شكوى / اقتراح - أبطال الشهادة السودانية",
-              المرسل: sender,
-              القسم: trackLabel,
-              الوقت: nowLabel,
-              الرسالة: bodyText
-            })
-          });
-          if (res.ok) deliveryStatus = "تم الإرسال إلى البريد";
-        } catch (err) {}
-      }
-
-      complaintBox.unshift({ sender, track: trackLabel, text: bodyText, time: nowLabel, deliveryStatus });
-      localStorage.setItem("sch_complaints", JSON.stringify(complaintBox));
-      complaintTextInput.value = "";
-      closeComplaintModal();
-      showBanner("تم حفظ شكواك بنجاح.");
-    };
-
-    searchInput.oninput = () => renderSubjects();
-    globalSearchInput.oninput = () => renderGlobalSearch();
-
-    render();
-  </script>
-</body>
-</html>
+    const changeElectiveBtn = document.
