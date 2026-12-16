@@ -6,9 +6,7 @@
   <title>أبطال الشهادة السودانية</title>
   <style>
     :root {
-      --bg-canvas: #dff1fc;
       --bg-surface: #ffffff;
-      --bg-soft: #eef7fd;
       --sidebar-dark: #0e2544;
       --sidebar-deep: #09182e;
       --ink-main: #0f2440;
@@ -17,11 +15,8 @@
       --blue-royal: #1967d2;
       --blue-sky: #38bdf8;
       --purple-arts: #7c3aed;
-      --purple-soft: #a78bfa;
       --gold-warm: #f59e0b;
       --gold-bright: #fbbf24;
-      --mint-plan: #10b981;
-      --peach-sol: #f97316;
     }
 
     * {
@@ -53,7 +48,6 @@
       padding: 16px;
     }
 
-    /* الشريط العلوي */
     .topbar {
       display: flex;
       flex-wrap: wrap;
@@ -165,7 +159,6 @@
       color: #1b1203;
     }
 
-    /* شاشة الدخول */
     .welcome-card {
       background: rgba(255, 255, 255, 0.95);
       border: 1px solid var(--line-soft);
@@ -245,7 +238,47 @@
       font-size: 1.02rem;
     }
 
-    /* لوحة المنصة الرئيسية بنفس روح الصورة */
+    /* شاشة الدعاء المباشرة بعد الدخول */
+    .dua-gate-card {
+      max-width: 600px;
+      margin: 28px auto;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1.5px solid #bfe0f8;
+      border-radius: 24px;
+      padding: 26px 20px;
+      text-align: center;
+      box-shadow: 0 16px 38px rgba(15, 36, 64, 0.12);
+    }
+
+    .dua-gate-lead {
+      display: inline-block;
+      background: #e6f3fd;
+      color: var(--blue-royal);
+      border: 1px solid #bae0fa;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 900;
+      margin-bottom: 12px;
+    }
+
+    .dua-gate-card h2 {
+      color: var(--sidebar-dark);
+      font-size: 1.25rem;
+      margin-bottom: 14px;
+    }
+
+    .dua-gate-text {
+      background: #f4fafe;
+      border-right: 4px solid var(--blue-royal);
+      border-radius: 14px;
+      padding: 16px;
+      color: var(--ink-main);
+      font-size: 1rem;
+      line-height: 1.9;
+      margin-bottom: 20px;
+    }
+
     .dashboard-shell {
       background: rgba(255, 255, 255, 0.93);
       border: 1px solid var(--line-soft);
@@ -278,39 +311,6 @@
       font-weight: 600;
     }
 
-    .hero-banner {
-      position: relative;
-      overflow: hidden;
-      border-radius: 20px;
-      padding: 22px;
-      background: linear-gradient(105deg, #1d4ed8 0%, #0ea5e9 58%, #38bdf8 100%);
-      color: #ffffff;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      box-shadow: 0 12px 26px rgba(14, 165, 233, 0.25);
-    }
-
-    .hero-banner::after {
-      content: "🏆";
-      font-size: 3.1rem;
-      line-height: 1;
-      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.2));
-    }
-
-    .hero-banner h3 {
-      font-size: clamp(1.2rem, 3vw, 1.55rem);
-      font-weight: 900;
-      margin-bottom: 4px;
-    }
-
-    .hero-banner p {
-      font-size: 0.95rem;
-      opacity: 0.96;
-    }
-
     .section-heading {
       font-size: 1.1rem;
       font-weight: 800;
@@ -323,7 +323,6 @@
       gap: 8px;
     }
 
-    /* بطاقات الأقسام: علمي وأدبي */
     .tracks-row {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -383,7 +382,6 @@
       flex-shrink: 0;
     }
 
-    /* خدمات المنصة */
     .services-row {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
@@ -429,35 +427,6 @@
       font-weight: 800;
     }
 
-    /* صف الدعاء والإحصائيات */
-    .bottom-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 14px;
-    }
-
-    .dua-box {
-      background: linear-gradient(135deg, #f3f8fd 0%, #e4f0fb 100%);
-      border: 1px solid #cfe2f4;
-      border-radius: 18px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .dua-box h4 {
-      font-size: 1.02rem;
-      font-weight: 900;
-      color: var(--sidebar-dark);
-    }
-
-    .dua-box p {
-      font-size: 0.9rem;
-      color: var(--ink-muted);
-    }
-
     .stats-box {
       background: #f5fafe;
       border: 1px solid #d4e6f5;
@@ -498,7 +467,6 @@
       color: var(--ink-muted);
     }
 
-    /* لوحة فرعية للمواد والكتب والخطة */
     .sub-panel {
       background: rgba(255, 255, 255, 0.95);
       border: 1px solid var(--line-soft);
@@ -693,7 +661,6 @@
 
     .hidden { display: none !important; }
 
-    /* القائمة الجانبية */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
@@ -788,7 +755,6 @@
       text-align: center;
     }
 
-    /* زر المساعدة والنوافذ */
     .help-float-btn {
       position: fixed;
       bottom: 16px;
@@ -868,9 +834,6 @@
       .stats-mini-grid {
         grid-template-columns: 1fr;
       }
-      .hero-banner::after {
-        display: none;
-      }
     }
   </style>
 </head>
@@ -923,13 +886,13 @@
 
     <div id="platformBanner" class="banner hidden"></div>
 
-    <!-- واجهة الدخول -->
+    <!-- شاشة الدخول -->
     <section id="welcomeScreen" class="welcome-card">
       <span class="welcome-top-tag">منصة أبطال الشهادة السودانية</span>
 
       <div class="welcome-body">
         <h1>أهلاً بك في منصة أبطال الشهادة السودانية</h1>
-        <p>ادخل إلى قسمك الدراسي لتجد موادك الخاصة فقط، مع الامتحانات والحلول والكتب وخطتك الدراسية.</p>
+        <p>ادخل إلى قسمك الدراسي لتجد موادك الخاصة فقط مع الامتحانات والحلول والكتب وخطتك.</p>
         <input id="studentNameInput" class="input-field" type="text" placeholder="اكتب اسمك هنا (اختياري)" />
       </div>
 
@@ -938,7 +901,17 @@
       </div>
     </section>
 
-    <!-- الواجهة الرئيسية المطابقة لروح الصورة -->
+    <!-- شاشة الدعاء مباشرة بعد الدخول -->
+    <section id="duaScreen" class="dua-gate-card hidden">
+      <span class="dua-gate-lead">بالتوفيق في رحلتك يا بطل — اقرأ الدعاء</span>
+      <h2 id="duaTitle">دعاء التوفيق والتفوق</h2>
+      <p class="dua-gate-text">
+        اللهم يا مُيسّر كل عسير ويا مُعلّم إبراهيم علّمني، ويا مُفهّم سليمان فهّمني؛ اللهم ارزقني صفاء الذهن وقوة الحفظ وسرعة الفهم، وبارك لي في وقتي وجهدي، واجعل ما أقرأ وأذاكر نوراً في عقلي ونجاحاً في امتحانات الشهادة السودانية.
+      </p>
+      <button id="startAfterDuaBtn" class="btn btn-primary" type="button">ابدأ</button>
+    </section>
+
+    <!-- الواجهة الرئيسية -->
     <section id="dashboardScreen" class="dashboard-shell hidden">
       <div class="greeting-bar">
         <div>
@@ -948,13 +921,6 @@
         <div style="display: flex; gap: 8px; flex-wrap: wrap;">
           <button id="openElectiveQuickBtn" class="btn hidden" type="button">تغيير المادة الاختيارية</button>
           <button id="openSubjectsQuickBtn" class="btn btn-primary" type="button">عرض مواد قسمي</button>
-        </div>
-      </div>
-
-      <div class="hero-banner">
-        <div>
-          <h3>بالتوفيق في رحلتك نحو التفوق</h3>
-          <p>أنت قادر على تحقيق أحلامك — كل ملفات قسمك منظمة في مكان واحد.</p>
         </div>
       </div>
 
@@ -1008,51 +974,33 @@
         </div>
       </div>
 
-      <div class="bottom-grid">
-        <div class="dua-box">
-          <div>
-            <h4>دعاء التفوق</h4>
-            <p>اللهم ارزقنا علماً نافعاً وفهماً صافياً ونجاحاً دائماً في الشهادة السودانية.</p>
+      <div class="stats-box">
+        <h4>إحصائيات سريعة</h4>
+        <div class="stats-mini-grid">
+          <div class="stat-mini-card">
+            <strong>100%</strong>
+            <span>للتفوق بإذن الله</span>
           </div>
-          <div>
-            <button id="toggleDuaDetailsBtn" class="btn btn-primary" style="padding: 7px 14px; font-size: 0.86rem;" type="button">اقرأ الدعاء</button>
+          <div class="stat-mini-card">
+            <strong id="quickSavedCount">0</strong>
+            <span>مادة محفوظة</span>
           </div>
-          <div id="fullDuaText" class="hidden" style="background: #ffffff; border-right: 3px solid var(--blue-royal); padding: 10px 12px; border-radius: 10px; font-size: 0.88rem; color: var(--ink-main);">
-            اللهم يا مُيسّر كل عسير ويا مُعلّم إبراهيم علّمني، ويا مُفهّم سليمان فهّمني؛ اللهم ارزقني صفاء الذهن وقوة الحفظ وسرعة الفهم، وبارك لي في وقتي وجهدي، واجعل ما أقرأ وأذاكر نوراً في عقلي ونجاحاً في امتحانات الشهادة السودانية.
-          </div>
-        </div>
-
-        <div class="stats-box">
-          <h4>إحصائيات سريعة</h4>
-          <div class="stats-mini-grid">
-            <div class="stat-mini-card">
-              <strong>100%</strong>
-              <span>للتفوق بإذن الله</span>
-            </div>
-            <div class="stat-mini-card">
-              <strong id="quickSavedCount">0</strong>
-              <span>مادة محفوظة</span>
-            </div>
-            <div class="stat-mini-card">
-              <strong id="quickPlanCount">0</strong>
-              <span>بند في خطتي</span>
-            </div>
+          <div class="stat-mini-card">
+            <strong id="quickPlanCount">0</strong>
+            <span>بند في خطتي</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- اختيار المادة الاختيارية للقسم العلمي -->
     <section id="electiveScreen" class="sub-panel hidden">
       <div class="section-heading">
         <h2>اختر مادتك الاختيارية للقسم العلمي</h2>
         <button id="backDashFromElectiveBtn" class="btn" type="button">العودة للرئيسية</button>
       </div>
-      <p class="muted" style="margin-bottom: 12px;">اختر المادة التي تدرسها لتظهر ضمن مواد القسم العلمي فقط:</p>
       <div id="electiveGrid" class="grid-3"></div>
     </section>
 
-    <!-- مواد القسم المختار فقط -->
     <section id="subjectsScreen" class="sub-panel hidden">
       <div class="section-heading">
         <h2 id="subjectsTitle">مواد القسم</h2>
@@ -1065,7 +1013,6 @@
       <div id="subjectsGrid" class="grid-2"></div>
     </section>
 
-    <!-- تفاصيل المادة -->
     <section id="subjectDetailScreen" class="sub-panel hidden">
       <div class="section-heading">
         <h2 id="subjectDetailTitle">المادة</h2>
@@ -1083,7 +1030,6 @@
       <div id="filesList" class="file-list"></div>
     </section>
 
-    <!-- كتب القسم المختار فقط -->
     <section id="allBooksScreen" class="sub-panel hidden">
       <div class="section-heading">
         <h2 id="allBooksTitle">كتب قسمي الدراسي</h2>
@@ -1092,13 +1038,11 @@
       <div id="allBooksList" class="file-list"></div>
     </section>
 
-    <!-- خطتي الدراسية -->
     <section id="planScreen" class="sub-panel hidden">
       <div class="section-heading">
         <h2>خطتي الدراسية</h2>
         <button id="backFromPlanBtn" class="btn" type="button">العودة للرئيسية</button>
       </div>
-      <p class="muted" style="margin-bottom: 12px;">حدد نوع الخطة، المادة، وعدد الساعات، وسيتم حفظها تلقائياً.</p>
 
       <div class="tabs" id="planFilterTabs">
         <button class="tab-btn active" data-plan-filter="all" type="button">الكل (<span id="totalTasksCount">0</span>)</button>
@@ -1120,16 +1064,15 @@
           <option value="عام">كل مواد قسمي</option>
         </select>
 
-        <input id="planHoursInput" class="input-field" type="number" min="0.5" max="24" step="0.5" placeholder="عدد الساعات (مثال: 2)" />
-        <input id="planPeriodInput" class="input-field" type="text" placeholder="الفترة (مثال: مساءً)" />
-        <input id="planInput" class="input-field" style="grid-column: 1 / -1;" type="text" placeholder="اكتب هدف الخطة أو الدرس..." required />
+        <input id="planHoursInput" class="input-field" type="number" min="0.5" max="24" step="0.5" placeholder="عدد الساعات" />
+        <input id="planPeriodInput" class="input-field" type="text" placeholder="الفترة" />
+        <input id="planInput" class="input-field" style="grid-column: 1 / -1;" type="text" placeholder="اكتب هدف الخطة..." required />
         <button class="btn btn-primary" style="grid-column: 1 / -1;" type="submit">إضافة إلى خطتي</button>
       </form>
 
       <div id="planList" class="file-list"></div>
     </section>
 
-    <!-- البحث داخل قسم الطالب -->
     <section id="globalSearchScreen" class="sub-panel hidden">
       <div class="section-heading">
         <h2>البحث في مواد قسمي</h2>
@@ -1139,7 +1082,6 @@
       <div id="globalSearchResults" class="file-list"></div>
     </section>
 
-    <!-- المحفوظات -->
     <section id="savedScreen" class="sub-panel hidden">
       <div class="section-heading">
         <h2>المحفوظات</h2>
@@ -1160,7 +1102,6 @@
         <h3 id="complaintModalTitle">إرسال شكوى أو اقتراح</h3>
         <button id="closeComplaintModalBtn" class="close-x" type="button" aria-label="إغلاق">✕</button>
       </div>
-      <p class="muted" style="margin-bottom: 12px;">اكتب ملاحظتك أو شكواك ليتم حفظها وإرسالها إلى بريد الإدارة.</p>
       <form id="complaintForm" style="display: flex; flex-direction: column; gap: 10px;">
         <input id="complaintSenderInput" class="input-field" type="text" placeholder="اسمك أو لقبك (اختياري)" />
         <textarea id="complaintTextInput" class="textarea-field" placeholder="اكتب الشكوى أو الاقتراح..." required></textarea>
@@ -1319,6 +1260,7 @@
     }
 
     let isLoggedIn = false;
+    let showDuaGate = false;
     let studentName = localStorage.getItem("sch_student") || "";
     let view = "dashboard";
     let track = localStorage.getItem("sch_track") || null;
@@ -1335,6 +1277,9 @@
     const mainTopbar = document.getElementById("mainTopbar");
     const platformBanner = document.getElementById("platformBanner");
     const welcomeScreen = document.getElementById("welcomeScreen");
+    const duaScreen = document.getElementById("duaScreen");
+    const duaTitle = document.getElementById("duaTitle");
+    const startAfterDuaBtn = document.getElementById("startAfterDuaBtn");
     const dashboardScreen = document.getElementById("dashboardScreen");
     const dashboardGreeting = document.getElementById("dashboardGreeting");
     const enterPortalBtn = document.getElementById("enterPortalBtn");
@@ -1397,7 +1342,7 @@
     }
 
     function openDrawer() {
-      if (!isLoggedIn) return;
+      if (!isLoggedIn || showDuaGate) return;
       sideDrawer.classList.remove("hidden");
       drawerBackdrop.classList.remove("hidden");
     }
@@ -1481,7 +1426,7 @@
 
     function ensureSectionReady(targetTab = "exams") {
       if (!track) {
-        showBanner("اختر أولاً «القسم العلمي» أو «القسم الأدبي» لتظهر لك موادك الخاصة.");
+        showBanner("اختر أولاً «القسم العلمي» أو «القسم الأدبي».");
         return false;
       }
       if (track === "science" && !elective) {
@@ -1640,7 +1585,7 @@
 
       planList.innerHTML = "";
       if (!filtered.length) {
-        planList.innerHTML = `<div class="muted">لا توجد بنود في هذه الخطة بعد. أضف هدفاً جديداً بالأعلى.</div>`;
+        planList.innerHTML = `<div class="muted">لا توجد بنود في هذه الخطة بعد.</div>`;
         return;
       }
 
@@ -1734,6 +1679,7 @@
       [
         mainTopbar,
         welcomeScreen,
+        duaScreen,
         dashboardScreen,
         electiveScreen,
         subjectsScreen,
@@ -1747,6 +1693,12 @@
       if (!isLoggedIn) {
         closeDrawer();
         welcomeScreen.classList.remove("hidden");
+        return;
+      }
+
+      if (showDuaGate) {
+        duaTitle.textContent = studentName ? `بالتوفيق يا ${studentName}` : "بالتوفيق في رحلتك يا بطل";
+        duaScreen.classList.remove("hidden");
         return;
       }
 
@@ -1809,7 +1761,7 @@
         localStorage.setItem("sch_student", studentName);
       }
       isLoggedIn = true;
-      view = "dashboard";
+      showDuaGate = true;
       render();
     }
 
@@ -1821,8 +1773,15 @@
       }
     });
 
+    startAfterDuaBtn.onclick = () => {
+      showDuaGate = false;
+      view = "dashboard";
+      render();
+    };
+
     document.getElementById("logoutBtn").onclick = () => {
       isLoggedIn = false;
+      showDuaGate = false;
       activeSubject = null;
       hideBanner();
       closeDrawer();
@@ -1834,6 +1793,7 @@
 
     document.querySelectorAll(".drawer-item[data-nav]").forEach((btn) => {
       btn.onclick = () => {
+        showDuaGate = false;
         const target = btn.dataset.nav;
         closeDrawer();
         if (target === "home") {
@@ -1909,10 +1869,6 @@
       hideBanner();
       view = "plan";
       render();
-    };
-
-    document.getElementById("toggleDuaDetailsBtn").onclick = () => {
-      document.getElementById("fullDuaText").classList.toggle("hidden");
     };
 
     document.getElementById("changeTrackBtn").onclick = () => {
