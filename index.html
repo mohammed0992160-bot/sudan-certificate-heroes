@@ -260,7 +260,6 @@
       border-color: var(--gold-bright);
     }
 
-    /* أول مادتين في القسم العلمي: ذهبية ثم زرقاء */
     .subject-btn.sci-gold {
       background: linear-gradient(135deg, rgba(250, 204, 21, 0.22), rgba(161, 98, 7, 0.22));
       border-color: var(--gold-bright);
@@ -597,7 +596,6 @@
   </aside>
 
   <div class="container">
-    <!-- شريط علوي يظهر فقط بعد عمل دخول -->
     <div id="mainTopbar" class="topbar hidden">
       <div class="brand-group">
         <button id="openDrawerBtn" class="menu-toggle" type="button" aria-label="فتح القائمة">☰</button>
@@ -610,17 +608,15 @@
       </div>
     </div>
 
-    <!-- شاشة البداية: لا يدخل الطالب إلا بعمل دخول -->
     <section id="welcomeScreen" class="welcome-card">
       <h1>مرحباً بك في منصة أبطال الشهادة السودانية</h1>
-      <p>أهلاً بك! سجل دخولك للوصول إلى امتحانات الشهادة السودانية، وحلول الامتحانات، والكتب المدرسية، وخطتك الدراسية.</p>
+      <p>أهلاً بك! سجل دخولك للوصول إلى امتحانات الشهادة السودانية، وحلول الامتحانات، والكتب المدرسية، والمراجعات، وخطتك الدراسية.</p>
       <form id="loginForm" style="display: flex; flex-direction: column; gap: 10px; max-width: 420px;">
         <input id="studentNameInput" class="text-input" type="text" placeholder="اكتب اسمك أو كود الدخول (اختياري)" />
         <button id="enterPortalBtn" class="btn btn-gold" type="submit">دخول</button>
       </form>
     </section>
 
-    <!-- اختيار المسار -->
     <section id="trackScreen" class="panel hidden">
       <h2>اختر مسارك الدراسي</h2>
       <p class="muted" style="margin-bottom: 14px;">بمجرد اختيار المسار ستظهر لك جميع المواد مباشرة.</p>
@@ -636,21 +632,18 @@
       </div>
     </section>
 
-    <!-- المادة الاختيارية للعلمي -->
     <section id="electiveBox" class="panel hidden">
       <h2>المادة الاختيارية للقسم العلمي</h2>
       <p class="muted" style="margin-bottom: 10px;">اختر مادتك الاختيارية لتظهر ضمن موادك فوراً:</p>
       <div id="electiveGrid" class="grid-3"></div>
     </section>
 
-    <!-- عرض كل مواد المسار -->
     <section id="subjectsScreen" class="panel hidden">
       <h2 id="subjectsTitle">مواد المسار</h2>
       <input id="searchInput" class="search-box" type="search" placeholder="ابحث عن مادة..." />
       <div id="subjectsGrid" class="grid-2"></div>
     </section>
 
-    <!-- تفاصيل المادة -->
     <section id="subjectDetailScreen" class="panel hidden">
       <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;">
         <h2 id="subjectDetailTitle" style="margin-bottom: 0;">المادة</h2>
@@ -663,11 +656,11 @@
         <button class="tab-btn active" data-tab="exams" type="button">الامتحانات</button>
         <button class="tab-btn" data-tab="solutions" type="button">حلول الامتحانات</button>
         <button class="tab-btn" data-tab="books" type="button">الكتب</button>
+        <button class="tab-btn" data-tab="reviews" type="button">المراجعات</button>
       </div>
       <div id="filesList" class="file-list"></div>
     </section>
 
-    <!-- المكتبة -->
     <section id="allBooksScreen" class="panel hidden">
       <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;">
         <h2 style="margin-bottom: 0;">المكتبة — جميع الكتب المدرسية</h2>
@@ -676,7 +669,6 @@
       <div id="allBooksList" class="file-list"></div>
     </section>
 
-    <!-- خطتي المرنة (يومية / أسبوعية / شهرية + ساعات الدراسة) -->
     <section id="planScreen" class="panel hidden">
       <h2>خطتي الدراسية</h2>
       <p class="muted" style="margin-bottom: 12px;">صمم خطتك بالطريقة التي تناسبك: حدد نوع الخطة (يومية، أسبوعية، شهرية)، المادة، وعدد ساعات الدراسة المطلوبة، وسيتم حفظ خطتك في جهازك.</p>
@@ -735,21 +727,18 @@
       <div id="planList" class="file-list"></div>
     </section>
 
-    <!-- البحث -->
     <section id="globalSearchScreen" class="panel hidden">
       <h2>البحث في المواد والكتب</h2>
       <input id="globalSearchInput" class="search-box" type="search" placeholder="اكتب اسم المادة أو الكتاب..." />
       <div id="globalSearchResults" class="file-list"></div>
     </section>
 
-    <!-- المحفوظات -->
     <section id="savedScreen" class="panel hidden">
       <h2>المحفوظات</h2>
       <div id="savedList" class="file-list"></div>
     </section>
   </div>
 
-  <!-- زر المساعدة الدائري بالأسفل -->
   <a
     id="waHelpLink"
     class="wa-float-wrap"
@@ -765,66 +754,79 @@
     const WA_PHONE = "249114805057";
     const SITE_URL = "https://mohammed0992160-bot.github.io/sudan-certificate-heroes/";
 
+    // أضف روابط ملفاتك (مثلاً: "files/chem-book.pdf" أو رابط مباشر) داخل حقل file لكل عنصر
     const LIBRARY_DATA = {
       "الفيزياء": {
         exams: [{ title: "امتحان الفيزياء - نموذج", file: "" }],
         solutions: [{ title: "حلول امتحان الفيزياء", file: "" }],
-        books: [{ title: "كتاب الفيزياء", file: "" }]
+        books: [{ title: "كتاب الفيزياء", file: "" }],
+        reviews: [{ title: "مراجعة شاملة - الفيزياء", file: "" }]
       },
       "الكيمياء": {
         exams: [{ title: "امتحان الكيمياء - نموذج", file: "" }],
         solutions: [{ title: "حلول امتحان الكيمياء", file: "" }],
-        books: [{ title: "كتاب الكيمياء", file: "" }]
+        books: [{ title: "كتاب الكيمياء", file: "" }],
+        reviews: [{ title: "مراجعة شاملة - الكيمياء", file: "" }]
       },
       "الرياضيات": {
         exams: [{ title: "امتحان الرياضيات - نموذج", file: "" }],
         solutions: [{ title: "حلول امتحان الرياضيات", file: "" }],
-        books: [{ title: "كتاب الرياضيات", file: "" }]
+        books: [{ title: "كتاب الرياضيات", file: "" }],
+        reviews: [{ title: "مراجعة شاملة - الرياضيات", file: "" }]
       },
       "اللغة الإنجليزية": {
         exams: [{ title: "امتحان اللغة الإنجليزية - نموذج", file: "" }],
         solutions: [{ title: "حلول امتحان اللغة الإنجليزية", file: "" }],
-        books: [{ title: "كتاب اللغة الإنجليزية", file: "" }]
+        books: [{ title: "كتاب اللغة الإنجليزية", file: "" }],
+        reviews: [{ title: "مراجعة شاملة - اللغة الإنجليزية", file: "" }]
       },
       "اللغة العربية": {
         exams: [{ title: "امتحان اللغة العربية - نموذج", file: "" }],
         solutions: [{ title: "حلول امتحان اللغة العربية", file: "" }],
-        books: [{ title: "كتاب اللغة العربية", file: "" }]
+        books: [{ title: "كتاب اللغة العربية", file: "" }],
+        reviews: [{ title: "مراجعة شاملة - اللغة العربية", file: "" }]
       },
       "التربية الإسلامية": {
         exams: [{ title: "امتحان التربية الإسلامية - نموذج", file: "" }],
         solutions: [{ title: "حلول امتحان التربية الإسلامية", file: "" }],
-        books: [{ title: "كتاب التربية الإسلامية", file: "" }]
+        books: [{ title: "كتاب التربية الإسلامية", file: "" }],
+        reviews: [{ title: "مراجعة شاملة - التربية الإسلامية", file: "" }]
       },
       "الحاسوب": {
         exams: [{ title: "امتحان الحاسوب - نموذج", file: "" }],
         solutions: [{ title: "حلول امتحان الحاسوب", file: "" }],
-        books: [{ title: "كتاب الحاسوب", file: "" }]
+        books: [{ title: "كتاب الحاسوب", file: "" }],
+        reviews: [{ title: "مراجعة شاملة - الحاسوب", file: "" }]
       },
       "العلوم الهندسية": {
         exams: [{ title: "امتحان العلوم الهندسية - نموذج", file: "" }],
         solutions: [{ title: "حلول امتحان العلوم الهندسية", file: "" }],
-        books: [{ title: "كتاب العلوم الهندسية", file: "" }]
+        books: [{ title: "كتاب العلوم الهندسية", file: "" }],
+        reviews: [{ title: "مراجعة شاملة - العلوم الهندسية", file: "" }]
       },
       "الأحياء": {
         exams: [{ title: "امتحان الأحياء - نموذج", file: "" }],
         solutions: [{ title: "حلول امتحان الأحياء", file: "" }],
-        books: [{ title: "كتاب الأحياء", file: "" }]
+        books: [{ title: "كتاب الأحياء", file: "" }],
+        reviews: [{ title: "مراجعة شاملة - الأحياء", file: "" }]
       },
       "التاريخ": {
         exams: [{ title: "امتحان التاريخ - نموذج", file: "" }],
         solutions: [{ title: "حلول امتحان التاريخ", file: "" }],
-        books: [{ title: "كتاب التاريخ", file: "" }]
+        books: [{ title: "كتاب التاريخ", file: "" }],
+        reviews: [{ title: "مراجعة شاملة - التاريخ", file: "" }]
       },
       "الجغرافيا": {
         exams: [{ title: "امتحان الجغرافيا - نموذج", file: "" }],
         solutions: [{ title: "حلول امتحان الجغرافيا", file: "" }],
-        books: [{ title: "كتاب الجغرافيا", file: "" }]
+        books: [{ title: "كتاب الجغرافيا", file: "" }],
+        reviews: [{ title: "مراجعة شاملة - الجغرافيا", file: "" }]
       },
       "الدراسات الإسلامية": {
         exams: [{ title: "امتحان الدراسات الإسلامية - نموذج", file: "" }],
         solutions: [{ title: "حلول امتحان الدراسات الإسلامية", file: "" }],
-        books: [{ title: "كتاب الدراسات الإسلامية", file: "" }]
+        books: [{ title: "كتاب الدراسات الإسلامية", file: "" }],
+        reviews: [{ title: "مراجعة شاملة - الدراسات الإسلامية", file: "" }]
       }
     };
 
@@ -946,7 +948,7 @@
       const extra = track === "science" ? ` (الاختيارية: ${elective})` : "";
       const subjPart = activeSubject ? ` - المادة: ${activeSubject}` : "";
       const who = studentName ? ` - الطالب: ${studentName}` : "";
-      const msg = `مرحباً، أحتاج مساعدة في منصة أبطال الشهادة السودانية${who}. المسار: ${trackLabel}${extra}${subjPart}`;
+      const msg = `مرحباً، أواجه مشكلة في منصة أبطال الشهادة السودانية${who}. المسار: ${trackLabel}${extra}${subjPart}`;
       waHelpLink.href = `https://wa.me/${WA_PHONE}?text=${encodeURIComponent(msg)}`;
 
       const reportMsg = `مرحباً، أريد الإبلاغ عن مشكلة أو إرسال اقتراح بخصوص منصة أبطال الشهادة السودانية.`;
@@ -1029,20 +1031,17 @@
           row.innerHTML = `
             <div>
               <strong>${item.title}</strong>
-              <div class="status-ready">متوفر</div>
+              <div class="status-ready">جاهز للفتح</div>
             </div>
-            <a class="btn btn-gold" style="padding: 9px 16px; font-size: 0.9rem;" href="${item.file}" target="_blank" rel="noopener noreferrer">فتح الملف</a>
+            <a class="btn btn-gold" style="padding: 9px 16px; font-size: 0.9rem;" href="${encodeURI(item.file)}" target="_blank" rel="noopener noreferrer">فتح الملف</a>
           `;
         } else {
-          const reqMsg = encodeURIComponent(
-            `مرحباً، أطلب إضافة (${item.title}) لمادة (${activeSubject}) في منصة أبطال الشهادة السودانية.`
-          );
           row.innerHTML = `
             <div>
               <strong>${item.title}</strong>
-              <div class="status-pending">غير مضاف بعد</div>
+              <div class="status-pending">سيتم إضافته قريباً</div>
             </div>
-            <a class="btn btn-blue" href="https://wa.me/${WA_PHONE}?text=${reqMsg}" target="_blank" rel="noopener noreferrer">طلب عبر واتساب</a>
+            <span class="badge">قريباً</span>
           `;
         }
         filesList.appendChild(row);
@@ -1059,20 +1058,17 @@
             row.innerHTML = `
               <div>
                 <strong>${book.title}</strong>
-                <div class="muted">${subj}</div>
+                <div class="muted">${subj} — متوفر</div>
               </div>
-              <a class="btn btn-gold" style="padding: 9px 16px; font-size: 0.9rem;" href="${book.file}" target="_blank" rel="noopener noreferrer">فتح الكتاب</a>
+              <a class="btn btn-gold" style="padding: 9px 16px; font-size: 0.9rem;" href="${encodeURI(book.file)}" target="_blank" rel="noopener noreferrer">فتح الكتاب</a>
             `;
           } else {
-            const reqMsg = encodeURIComponent(
-              `مرحباً، أطلب كتاب مادة (${subj}) في منصة أبطال الشهادة السودانية.`
-            );
             row.innerHTML = `
               <div>
                 <strong>${book.title}</strong>
-                <div class="muted">${subj} — غير مضاف بعد</div>
+                <div class="muted">${subj} — سيتم إضافته قريباً</div>
               </div>
-              <a class="btn btn-blue" href="https://wa.me/${WA_PHONE}?text=${reqMsg}" target="_blank" rel="noopener noreferrer">طلب الكتاب</a>
+              <span class="badge">قريباً</span>
             `;
           }
           allBooksList.appendChild(row);
@@ -1157,7 +1153,7 @@
         row.innerHTML = `
           <div>
             <strong>${subj}</strong>
-            <div class="muted">امتحانات • حلول • كتب</div>
+            <div class="muted">امتحانات • حلول • كتب • مراجعات</div>
           </div>
           <button class="btn btn-blue" type="button">فتح المادة</button>
         `;
@@ -1227,7 +1223,6 @@
         savedScreen
       ].forEach((el) => el.classList.add("hidden"));
 
-      // لا يظهر أي محتوى داخلي قبل الضغط على دخول
       if (!isLoggedIn) {
         closeDrawer();
         welcomeScreen.classList.remove("hidden");
@@ -1317,7 +1312,7 @@
         try {
           await navigator.share({
             title: "أبطال الشهادة السودانية",
-            text: "منصة أبطال الشهادة السودانية للامتحانات والحلول والكتب المدرسية",
+            text: "منصة أبطال الشهادة السودانية للامتحانات والحلول والكتب المدرسية والمراجعات",
             url: SITE_URL
           });
           return;
