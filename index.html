@@ -145,7 +145,7 @@
       color: var(--snow-white);
     }
 
-    /* واجهة الدخول: الرسالة والحقل في الوسط وزر الدخول في الأسفل */
+    /* واجهة الدخول: الرسالة في الوسط وزر الدخول في الأسفل */
     .welcome-screen {
       min-height: calc(100vh - 140px);
       display: flex;
@@ -501,6 +501,16 @@
       font-size: 0.85rem;
     }
 
+    .feedback-banner {
+      background: var(--cyan-tint);
+      border: 1px solid var(--cyan-glow);
+      color: var(--snow-white);
+      border-radius: 12px;
+      padding: 11px 14px;
+      margin-bottom: 12px;
+      font-size: 0.92rem;
+    }
+
     .hidden {
       display: none !important;
     }
@@ -654,7 +664,7 @@
       flex-shrink: 0;
     }
 
-    /* نافذة كتابة الشكوى وإرسالها عبر المنصة */
+    /* نافذة كتابة الشكوى وإرسالها داخل المنصة بدون فتح واتساب */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -732,6 +742,7 @@
       <button class="drawer-item" data-nav="saved" type="button">🔖 المحفوظات</button>
       <button class="drawer-item" id="shareAppBtn" type="button">🔗 شارك التطبيق</button>
       <button class="drawer-item" id="openComplaintFromDrawerBtn" type="button">✉️ إرسال شكوى أو اقتراح</button>
+      <button class="drawer-item" id="openInboxBtn" type="button">📥 صندوق الشكاوى الواردة</button>
       <button class="drawer-item" id="logoutBtn" type="button">🚪 تسجيل خروج</button>
     </div>
 
@@ -752,6 +763,8 @@
         <button id="changeTrackBtn" class="btn" type="button">تغيير المسار</button>
       </div>
     </div>
+
+    <div id="platformBanner" class="feedback-banner hidden"></div>
 
     <!-- واجهة الدخول: الرسالة في الوسط وزر الدخول في الأسفل -->
     <section id="welcomeScreen" class="welcome-screen">
@@ -908,14 +921,14 @@
     <span>مساعدة</span>
   </button>
 
-  <!-- نافذة كتابة الشكوى وإرسالها عبر المنصة -->
+  <!-- نافذة كتابة الشكوى وإرسالها داخل المنصة بدون فتح واتساب -->
   <div id="complaintModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="complaintModalTitle">
     <div class="modal-card">
       <div class="modal-header">
         <h3 id="complaintModalTitle">إرسال شكوى أو اقتراح</h3>
         <button id="closeComplaintModalBtn" class="close-x" type="button" aria-label="إغلاق">✕</button>
       </div>
-      <p class="muted" style="margin-bottom: 12px;">اكتب شكواك أو ملاحظتك هنا وسنقوم بإرسالها للمنصة للمتابعة دون عرض رقم مباشر على الصفحة.</p>
+      <p class="muted" style="margin-bottom: 12px;">اكتب شكواك أو ملاحظتك هنا وسنقوم بإرسالها داخل المنصة دون فتح واتساب أو عرض أي رقم.</p>
       <form id="complaintForm" style="display: flex; flex-direction: column; gap: 10px;">
         <input id="complaintSenderInput" class="text-input" type="text" placeholder="اسمك أو لقبك (اختياري)" />
         <textarea id="complaintTextInput" class="textarea-input" placeholder="اكتب الشكوى أو الاقتراح بوضوح..." required></textarea>
@@ -924,17 +937,21 @@
     </div>
   </div>
 
-  <script>
-    const SUPPORT_CHANNEL_CODE = "MjQ5MTE0ODA1MDU3"; // مشفر لتجنب عرض الرقم كنص مباشر
-    const SITE_URL = "https://mohammed0992160-bot.github.io/sudan-certificate-heroes/";
+  <!-- نافذة صندوق الشكاوى الواردة للمنصة -->
+  <div id="inboxModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="inboxModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="inboxModalTitle">صندوق الشكاوى الواردة</h3>
+        <button id="closeInboxModalBtn" class="close-x" type="button" aria-label="إغلاق">✕</button>
+      </div>
+      <p class="muted" style="margin-bottom: 12px;">الرسائل المرسلة من المنصة محفوظة هنا ويمكنك نسخ أي شكوى أو حذفها.</p>
+      <div id="inboxList" class="file-list"></div>
+    </div>
+  </div>
 
-    function getSupportRecipient() {
-      try {
-        return atob(SUPPORT_CHANNEL_CODE);
-      } catch (err) {
-        return "";
-      }
-    }
+  <script>
+    const SITE_URL = "https://mohammed0992160-bot.github.io/sudan-certificate-heroes/";
+    const ADMIN_PASSCODE = "2026";
 
     // امتحانات الكيمياء (2003-2013) وحلول الكيمياء (2006-2022) مضبوطة داخل LIBRARY_DATA
     const LIBRARY_DATA = {
@@ -1093,6 +1110,7 @@
     let elective = localStorage.getItem("sch_elective") || "الأحياء";
     let savedSubjects = JSON.parse(localStorage.getItem("sch_saved") || "[]");
     let planItems = normalizePlanItems(JSON.parse(localStorage.getItem("sch_plan") || "[]"));
+    let complaintBox = JSON.parse(localStorage.getItem("sch_complaints") || "[]");
     let activePlanFilter = "all";
     let activeSubject = null;
     let activeTab = "exams";
@@ -1100,6 +1118,7 @@
     const drawerBackdrop = document.getElementById("drawerBackdrop");
     const sideDrawer = document.getElementById("sideDrawer");
     const mainTopbar = document.getElementById("mainTopbar");
+    const platformBanner = document.getElementById("platformBanner");
     const welcomeScreen = document.getElementById("welcomeScreen");
     const duaScreen = document.getElementById("duaScreen");
     const duaGreeting = document.getElementById("duaGreeting");
@@ -1142,14 +1161,29 @@
     const complaintForm = document.getElementById("complaintForm");
     const complaintSenderInput = document.getElementById("complaintSenderInput");
     const complaintTextInput = document.getElementById("complaintTextInput");
+    const inboxModal = document.getElementById("inboxModal");
+    const inboxList = document.getElementById("inboxList");
 
     if (studentName) {
       studentNameInput.value = studentName;
       complaintSenderInput.value = studentName;
     }
 
+    function showBanner(msg) {
+      platformBanner.textContent = msg;
+      platformBanner.classList.remove("hidden");
+    }
+
+    function hideBanner() {
+      platformBanner.classList.add("hidden");
+    }
+
     function savePlanToStorage() {
       localStorage.setItem("sch_plan", JSON.stringify(planItems));
+    }
+
+    function saveComplaintsToStorage() {
+      localStorage.setItem("sch_complaints", JSON.stringify(complaintBox));
     }
 
     function openDrawer() {
@@ -1172,6 +1206,61 @@
 
     function closeComplaintModal() {
       complaintModal.classList.add("hidden");
+    }
+
+    function renderInboxList() {
+      inboxList.innerHTML = "";
+      if (!complaintBox.length) {
+        inboxList.innerHTML = `<div class="muted">لا توجد شكاوى مرسلة حتى الآن.</div>`;
+        return;
+      }
+
+      complaintBox.forEach((item, idx) => {
+        const row = document.createElement("div");
+        row.className = "file-item";
+        row.innerHTML = `
+          <div>
+            <strong>${item.sender} • ${item.track}</strong>
+            <div class="muted">${item.time}</div>
+            <div style="margin-top: 6px;">${item.text}</div>
+          </div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button class="btn btn-blue" style="padding: 8px 12px; font-size: 0.85rem;" type="button" data-copy="${idx}">نسخ</button>
+            <button class="btn" style="padding: 8px 12px; font-size: 0.85rem;" type="button" data-remove="${idx}">حذف</button>
+          </div>
+        `;
+
+        row.querySelector("[data-copy]").onclick = async () => {
+          const summary = `المرسل: ${item.sender}\nالمسار: ${item.track}\nالوقت: ${item.time}\nالشكوى: ${item.text}`;
+          if (navigator.clipboard) {
+            await navigator.clipboard.writeText(summary);
+          }
+          showBanner("تم نسخ نص الشكوى من صندوق المنصة.");
+        };
+
+        row.querySelector("[data-remove]").onclick = () => {
+          complaintBox.splice(idx, 1);
+          saveComplaintsToStorage();
+          renderInboxList();
+        };
+
+        inboxList.appendChild(row);
+      });
+    }
+
+    function openInboxModal() {
+      const code = prompt("أدخل رمز الإدارة لعرض الشكاوى الواردة:");
+      if (code !== ADMIN_PASSCODE) {
+        showBanner("رمز الإدارة غير صحيح.");
+        return;
+      }
+      hideBanner();
+      renderInboxList();
+      inboxModal.classList.remove("hidden");
+    }
+
+    function closeInboxModal() {
+      inboxModal.classList.add("hidden");
     }
 
     function getSubjects() {
@@ -1505,6 +1594,7 @@
 
     loginForm.onsubmit = (e) => {
       e.preventDefault();
+      hideBanner();
       studentName = studentNameInput.value.trim();
       if (studentName) {
         localStorage.setItem("sch_student", studentName);
@@ -1524,6 +1614,7 @@
       isLoggedIn = false;
       showDuaGate = false;
       activeSubject = null;
+      hideBanner();
       closeDrawer();
       render();
     };
@@ -1555,10 +1646,8 @@
       }
       if (navigator.clipboard) {
         await navigator.clipboard.writeText(SITE_URL);
-        alert("تم نسخ رابط المنصة: " + SITE_URL);
-      } else {
-        alert("رابط المنصة: " + SITE_URL);
       }
+      showBanner("تم نسخ رابط المنصة: " + SITE_URL);
     };
 
     document.getElementById("helpFloatBtn").onclick = openComplaintModal;
@@ -1566,9 +1655,18 @@
       closeDrawer();
       openComplaintModal();
     };
+    document.getElementById("openInboxBtn").onclick = () => {
+      closeDrawer();
+      openInboxModal();
+    };
     document.getElementById("closeComplaintModalBtn").onclick = closeComplaintModal;
+    document.getElementById("closeInboxModalBtn").onclick = closeInboxModal;
+
     complaintModal.onclick = (e) => {
       if (e.target === complaintModal) closeComplaintModal();
+    };
+    inboxModal.onclick = (e) => {
+      if (e.target === inboxModal) closeInboxModal();
     };
 
     complaintForm.onsubmit = (e) => {
@@ -1577,16 +1675,18 @@
       if (!bodyText) return;
       const sender = (complaintSenderInput.value || studentName || "طالب").trim();
       const trackLabel = track === "science" ? "علمي" : track === "arts" ? "أدبي" : "غير محدد";
-      const subjLabel = activeSubject ? ` | المادة: ${activeSubject}` : "";
-      const payload = `شكوى / اقتراح من المنصة\nالمرسل: ${sender}\nالمسار: ${trackLabel}${subjLabel}\nالنص: ${bodyText}`;
-      const target = getSupportRecipient();
+      const nowLabel = new Date().toLocaleString("ar-SD", { hour12: true });
+
+      complaintBox.unshift({
+        sender,
+        track: trackLabel,
+        text: bodyText,
+        time: nowLabel
+      });
+      saveComplaintsToStorage();
       complaintTextInput.value = "";
       closeComplaintModal();
-      if (target) {
-        window.open(`https://wa.me/${target}?text=${encodeURIComponent(payload)}`, "_blank", "noopener,noreferrer");
-      } else {
-        alert("تم تسجيل شكواك بنجاح.");
-      }
+      showBanner("تم إرسال شكواك بنجاح داخل المنصة دون فتح واتساب.");
     };
 
     document.getElementById("chooseScienceBtn").onclick = () => {
