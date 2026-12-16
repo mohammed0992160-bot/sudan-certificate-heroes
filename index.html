@@ -333,32 +333,27 @@
       font-weight: 600;
     }
 
-    .countdown-banner {
+    .countdown-popup-box {
       background: linear-gradient(125deg, var(--sidebar-dark) 0%, var(--navy-mid) 100%);
       color: #ffffff;
-      border-radius: 20px;
-      padding: 16px 18px;
-      border: 1px solid rgba(245, 185, 40, 0.45);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      border-radius: 18px;
+      padding: 16px;
+      border: 1px solid rgba(245, 185, 40, 0.5);
     }
 
     .countdown-clock-row {
-      display: flex;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
       gap: 8px;
-      flex-wrap: wrap;
+      margin-top: 12px;
     }
 
     .time-chip {
       background: rgba(255, 255, 255, 0.1);
       border: 1px solid rgba(245, 185, 40, 0.5);
       border-radius: 12px;
-      padding: 6px 12px;
+      padding: 8px 6px;
       text-align: center;
-      min-width: 72px;
     }
 
     .time-chip strong {
@@ -369,7 +364,7 @@
     }
 
     .time-chip span {
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       color: #e2ecf7;
     }
 
@@ -898,6 +893,9 @@
       .stats-mini-grid {
         grid-template-columns: 1fr;
       }
+      .countdown-clock-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
     }
   </style>
 </head>
@@ -989,23 +987,10 @@
           <span>معاً نحو التفوق في الشهادة السودانية</span>
         </div>
         <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button id="openCountdownModalBtn" class="btn btn-gold" type="button">⏳ العد التنازلي</button>
           <button id="openElectiveQuickBtn" class="btn hidden" type="button">تغيير المادة الاختيارية</button>
           <button id="openSubjectsQuickBtn" class="btn btn-primary" type="button">عرض مواد قسمي</button>
         </div>
-      </div>
-
-      <div class="countdown-banner">
-        <div>
-          <div style="font-weight:900;color:var(--gold-bright);">⏳ العد التنازلي للامتحانات</div>
-          <div id="examTargetLabel" style="font-size:0.85rem;color:#e6eef8;">موعد ثابت للامتحانات: 2027-06-15</div>
-        </div>
-        <div class="countdown-clock-row">
-          <div class="time-chip"><strong id="cdDays">0</strong><span>يوم</span></div>
-          <div class="time-chip"><strong id="cdHours">0</strong><span>ساعة</span></div>
-          <div class="time-chip"><strong id="cdMinutes">0</strong><span>دقيقة</span></div>
-          <div class="time-chip"><strong id="cdSeconds">0</strong><span>ثانية</span></div>
-        </div>
-        <button id="editExamDateBtn" class="btn btn-gold" style="min-height:34px;padding:6px 12px;font-size:0.84rem;" type="button">تعديل الموعد</button>
       </div>
 
       <div>
@@ -1180,6 +1165,24 @@
     <span>مساعدة</span>
   </button>
 
+  <div id="countdownModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="countdownModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="countdownModalTitle">⏳ العد التنازلي للامتحانات</h3>
+        <button id="closeCountdownModalBtn" class="close-x" type="button" aria-label="إغلاق">✕</button>
+      </div>
+      <div class="countdown-popup-box">
+        <div id="examTargetLabel" style="font-weight: 800; color: var(--gold-bright);">موعد الامتحانات المحدد: 2027-04-24</div>
+        <div class="countdown-clock-row">
+          <div class="time-chip"><strong id="cdDays">0</strong><span>يوم</span></div>
+          <div class="time-chip"><strong id="cdHours">0</strong><span>ساعة</span></div>
+          <div class="time-chip"><strong id="cdMinutes">0</strong><span>دقيقة</span></div>
+          <div class="time-chip"><strong id="cdSeconds">0</strong><span>ثانية</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div id="complaintModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="complaintModalTitle">
     <div class="modal-card">
       <div class="modal-header">
@@ -1208,7 +1211,7 @@
     const SITE_URL = "https://mohammed0992160-bot.github.io/sudan-certificate-heroes/";
     const OWNER_EMAIL = "your-email@example.com";
     const ADMIN_PASSCODE = "2026";
-    const EXAM_TARGET_DATE = "2027-06-15T08:00:00";
+    const EXAM_TARGET_DATE = "2027-04-24T08:00:00";
 
     const DAILY_MESSAGES = [
       "خطوة صغيرة ثابتة كل يوم تصنع فرقاً كبيراً يوم الامتحان.",
@@ -1354,7 +1357,7 @@
     let isLoggedIn = false;
     let showDuaGate = false;
     let studentName = localStorage.getItem("sch_student") || "";
-    let examTarget = localStorage.getItem("sch_exam_target") || EXAM_TARGET_DATE;
+    const examTarget = EXAM_TARGET_DATE;
     let dailyOffset = new Date().getDate();
     let view = "dashboard";
     let track = localStorage.getItem("sch_track") || null;
@@ -1377,6 +1380,7 @@
     const startAfterDuaBtn = document.getElementById("startAfterDuaBtn");
     const dashboardScreen = document.getElementById("dashboardScreen");
     const dashboardGreeting = document.getElementById("dashboardGreeting");
+    const countdownModal = document.getElementById("countdownModal");
     const examTargetLabel = document.getElementById("examTargetLabel");
     const cdDays = document.getElementById("cdDays");
     const cdHours = document.getElementById("cdHours");
@@ -1454,6 +1458,15 @@
 
     setInterval(updateCountdown, 1000);
     updateCountdown();
+
+    function openCountdownModal() {
+      updateCountdown();
+      countdownModal.classList.remove("hidden");
+    }
+
+    function closeCountdownModal() {
+      countdownModal.classList.add("hidden");
+    }
 
     function showBanner(msg) {
       platformBanner.textContent = msg;
@@ -1903,18 +1916,10 @@
       renderDailyMessage();
     };
 
-    document.getElementById("editExamDateBtn").onclick = () => {
-      const updated = prompt("أدخل تاريخ الامتحان الجديد (مثال: 2027-06-15):", examTarget.slice(0, 10));
-      if (!updated) return;
-      const candidate = updated.includes("T") ? updated : `${updated}T08:00:00`;
-      if (Number.isNaN(new Date(candidate).getTime())) {
-        showBanner("صيغة التاريخ غير صحيحة. استخدم YYYY-MM-DD.");
-        return;
-      }
-      examTarget = candidate;
-      localStorage.setItem("sch_exam_target", examTarget);
-      updateCountdown();
-      showBanner("تم تحديث موعد الامتحان.");
+    document.getElementById("openCountdownModalBtn").onclick = openCountdownModal;
+    document.getElementById("closeCountdownModalBtn").onclick = closeCountdownModal;
+    countdownModal.onclick = (e) => {
+      if (e.target === countdownModal) closeCountdownModal();
     };
 
     startAfterDuaBtn.onclick = () => {
