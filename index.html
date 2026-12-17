@@ -17,6 +17,12 @@
       --gold-warm: #d99b16;
       --gold-bright: #f5b928;
       --gold-soft: #fef6e4;
+      --ok-bg: #e7f6ec;
+      --ok-border: #1e8e4e;
+      --ok-ink: #135c32;
+      --err-bg: #fdecea;
+      --err-border: #c62828;
+      --err-ink: #8e1818;
     }
 
     * {
@@ -717,6 +723,211 @@
       opacity: 0.65;
     }
 
+    /* أنماط اختبر نفسك وسجل إنجازاتي */
+    .quiz-top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #f8fafd;
+      border: 1px solid var(--line-soft);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+
+    .quiz-meta-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .quiz-timer-pill {
+      background: var(--sidebar-dark);
+      color: var(--gold-bright);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.88rem;
+    }
+
+    .quiz-score-pill {
+      background: var(--gold-soft);
+      color: var(--sidebar-dark);
+      border: 1px solid #ebd08b;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.86rem;
+    }
+
+    .quiz-progress-track {
+      width: 100%;
+      height: 8px;
+      background: #e3ecf6;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .quiz-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--navy-mid), var(--gold-warm));
+      transition: width 0.25s ease;
+    }
+
+    .question-box {
+      background: #f8fafd;
+      border: 1.5px solid var(--line-soft);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    .question-text {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--sidebar-dark);
+      margin-top: 8px;
+      line-height: 1.65;
+    }
+
+    .options-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .option-btn {
+      width: 100%;
+      background: #ffffff;
+      border: 1.5px solid #c9d7e6;
+      border-radius: 14px;
+      padding: 12px 14px;
+      text-align: right;
+      cursor: pointer;
+      color: var(--ink-main);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .option-btn:hover {
+      border-color: var(--navy-main);
+      background: #f4f8fc;
+    }
+
+    .option-btn.selected {
+      border-color: var(--navy-main);
+      background: #eef4fb;
+      box-shadow: 0 0 0 2px rgba(15, 44, 89, 0.12);
+    }
+
+    .option-btn.correct {
+      border-color: var(--ok-border);
+      background: var(--ok-bg);
+      color: var(--ok-ink);
+    }
+
+    .option-btn.wrong {
+      border-color: var(--err-border);
+      background: var(--err-bg);
+      color: var(--err-ink);
+    }
+
+    .option-bullet {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #e6eef7;
+      color: var(--sidebar-dark);
+      font-size: 0.84rem;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .explanation-box {
+      background: var(--gold-soft);
+      border: 1px solid #e7c678;
+      border-right: 4px solid var(--gold-warm);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      color: var(--sidebar-dark);
+      font-size: 0.92rem;
+    }
+
+    .quiz-nav-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .result-summary-card {
+      background: linear-gradient(135deg, var(--sidebar-dark) 0%, var(--navy-mid) 100%);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 16px;
+      border: 1px solid rgba(245, 185, 40, 0.45);
+    }
+
+    .result-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+      text-align: center;
+    }
+
+    .result-kpi {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(245, 185, 40, 0.35);
+      border-radius: 14px;
+      padding: 10px 8px;
+    }
+
+    .result-kpi strong {
+      display: block;
+      font-size: 1.15rem;
+      color: var(--gold-bright);
+    }
+
+    .result-kpi span {
+      font-size: 0.8rem;
+      color: #e6eef8;
+    }
+
+    .subject-progress-row {
+      background: #f8fafd;
+      border: 1px solid var(--line-soft);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 8px;
+      background: #e2ebf5;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .progress-bar-val {
+      height: 100%;
+      background: linear-gradient(90deg, var(--sidebar-dark), var(--gold-warm));
+    }
+
     .banner {
       background: var(--gold-soft);
       border: 1px solid #e7c678;
@@ -901,7 +1112,7 @@
     }
 
     @media (max-width: 640px) {
-      .stats-mini-grid {
+      .stats-mini-grid, .result-kpis {
         grid-template-columns: 1fr;
       }
       .countdown-clock-row {
@@ -938,6 +1149,8 @@
       <button class="drawer-item active" data-nav="home" type="button">🏠 قسمي الدراسي</button>
       <button class="drawer-item" data-nav="library" type="button">📚 كتب قسمي</button>
       <button class="drawer-item" data-nav="plan" type="button">📅 خطتي الدراسية</button>
+      <button class="drawer-item" data-nav="quiz" type="button">📝 اختبر نفسك</button>
+      <button class="drawer-item" data-nav="achievements" type="button">📈 سجل إنجازاتي</button>
 
       <div class="drawer-divider"></div>
 
@@ -1063,6 +1276,16 @@
             <span class="service-badge">📅</span>
             <strong>خطتي الدراسية</strong>
           </button>
+
+          <button id="serviceQuizBtn" class="service-card" type="button">
+            <span class="service-badge">📝</span>
+            <strong>اختبر نفسك</strong>
+          </button>
+
+          <button id="serviceAchievementsBtn" class="service-card" type="button">
+            <span class="service-badge">📈</span>
+            <strong>سجل إنجازاتي</strong>
+          </button>
         </div>
       </div>
 
@@ -1070,8 +1293,8 @@
         <h4>إحصائيات سريعة</h4>
         <div class="stats-mini-grid">
           <div class="stat-mini-card">
-            <strong>100%</strong>
-            <span>للتفوق بإذن الله</span>
+            <strong id="quickAvgScore">100%</strong>
+            <span>متوسط الإنجاز</span>
           </div>
           <div class="stat-mini-card">
             <strong id="quickSavedCount">0</strong>
@@ -1109,8 +1332,9 @@
       <div class="section-heading">
         <h2 id="subjectDetailTitle">المادة</h2>
         <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button id="startSubjectQuizBtn" class="btn btn-gold" type="button">📝 اختبر نفسك في المادة</button>
           <button id="toggleSaveSubjectBtn" class="btn" type="button">حفظ المادة</button>
-          <button id="backSubjectsBtn" class="btn btn-gold" type="button">العودة لمواد قسمي</button>
+          <button id="backSubjectsBtn" class="btn" type="button">العودة لمواد قسمي</button>
         </div>
       </div>
       <div class="tabs" id="tabsBar">
@@ -1120,6 +1344,110 @@
         <button class="tab-btn" data-tab="reviews" type="button">المراجعات</button>
       </div>
       <div id="filesList" class="file-list"></div>
+    </section>
+
+    <section id="quizScreen" class="sub-panel hidden">
+      <div class="section-heading">
+        <h2 id="quizScreenTitle">اختبر نفسك</h2>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button id="goAchievementsFromQuizBtn" class="btn btn-gold" type="button">📈 سجل إنجازاتي</button>
+          <button id="backDashFromQuizBtn" class="btn" type="button">العودة للرئيسية</button>
+        </div>
+      </div>
+
+      <div id="quizSetupBox" class="file-item" style="margin-bottom: 14px;">
+        <div style="flex: 1; min-width: 220px;">
+          <label for="quizSubjectSelect" class="muted" style="display:block; margin-bottom:6px; font-weight:700;">اختر المادة للاختبار التفاعلي:</label>
+          <select id="quizSubjectSelect" class="select-field"></select>
+        </div>
+        <button id="startSelectedQuizBtn" class="btn btn-primary" type="button">بدء الاختبار الآن</button>
+      </div>
+
+      <div id="quizRunnerBox" class="hidden">
+        <div class="quiz-top-bar">
+          <div class="quiz-meta-group">
+            <span id="quizSubjectLabel" class="pill-badge">المادة</span>
+            <span id="quizQuestionCounter" class="pill-badge">السؤال 1/1</span>
+            <span id="quizQuestionPoints" class="pill-badge">1 درجة</span>
+          </div>
+          <div class="quiz-meta-group">
+            <span id="quizLiveScore" class="quiz-score-pill">الدرجة: 0</span>
+            <span id="quizTimerDisplay" class="quiz-timer-pill">⏱ 00:00</span>
+          </div>
+        </div>
+
+        <div class="quiz-progress-track">
+          <div id="quizProgressFill" class="quiz-progress-fill" style="width: 0%;"></div>
+        </div>
+
+        <div class="question-box">
+          <div class="muted" style="font-weight:800;">رأس السؤال</div>
+          <div id="quizQuestionText" class="question-text"></div>
+        </div>
+
+        <div id="quizOptionsBox" class="options-stack"></div>
+
+        <div id="quizExplanationBox" class="explanation-box hidden"></div>
+
+        <div class="quiz-nav-row">
+          <button id="prevQuestionBtn" class="btn" type="button">‹ السؤال السابق</button>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button id="nextQuestionBtn" class="btn btn-primary" type="button">السؤال التالي ›</button>
+            <button id="finishQuizBtn" class="btn btn-gold" type="button">إنهاء الاختبار وحفظ النتيجة</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="quizResultBox" class="hidden"></div>
+    </section>
+
+    <section id="achievementsScreen" class="sub-panel hidden">
+      <div class="section-heading">
+        <h2>سجل إنجازاتي</h2>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button id="goQuizFromAchievementsBtn" class="btn btn-primary" type="button">📝 اختبار جديد</button>
+          <button id="backDashFromAchievementsBtn" class="btn" type="button">العودة للرئيسية</button>
+        </div>
+      </div>
+
+      <div class="result-summary-card">
+        <div style="font-weight:900; font-size:1.08rem; color:var(--gold-bright);">ملخص الأداء والتقدم الدراسي</div>
+        <div class="result-kpis">
+          <div class="result-kpi">
+            <strong id="achTestsCount">0</strong>
+            <span>اختبارات مكتملة</span>
+          </div>
+          <div class="result-kpi">
+            <strong id="achAvgPercent">0%</strong>
+            <span>متوسط الدرجات</span>
+          </div>
+          <div class="result-kpi">
+            <strong id="achBestPercent">0%</strong>
+            <span>أعلى درجة محققة</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-heading">
+        <span>تطور المستوى وتوزيع الوقت حسب مواد قسمك</span>
+      </div>
+      <div id="subjectPerformanceList" class="file-list" style="margin-bottom: 18px;"></div>
+
+      <div class="section-heading">
+        <span>تسجيل نتيجة اختبار يدوياً (اختياري)</span>
+      </div>
+      <form id="manualScoreForm" class="plan-form-grid">
+        <select id="manualScoreSubject" class="select-field" aria-label="مادة الاختبار"></select>
+        <input id="manualScoreEarned" class="input-field" type="number" min="0" step="0.5" placeholder="الدرجة المحصلة" required />
+        <input id="manualScoreTotal" class="input-field" type="number" min="1" step="0.5" placeholder="الدرجة الكلية" required />
+        <input id="manualScoreTitle" class="input-field" type="text" placeholder="عنوان الاختبار (مثال: اختبار الوحدة الأولى)" />
+        <button class="btn btn-primary" style="grid-column: 1 / -1;" type="submit">إضافة النتيجة إلى سجلي</button>
+      </form>
+
+      <div class="section-heading">
+        <span>سجل الاختبارات والنتائج السابقة</span>
+      </div>
+      <div id="achievementsHistoryList" class="file-list"></div>
     </section>
 
     <section id="allBooksScreen" class="sub-panel hidden">
@@ -1348,6 +1676,159 @@
       }
     };
 
+    const QUIZ_BANK = {
+      "الكيمياء": [
+        {
+          q: "ما هو العدد الذري لعنصر الكربون (C) في الحالة المستقرة؟",
+          points: 1,
+          options: ["4", "6", "8", "12"],
+          answer: 1,
+          explain: "ذرة الكربون تحتوي على 6 بروتونات و6 إلكترونات في حالتها المستقرة، لذا عددها الذري يساوي 6."
+        },
+        {
+          q: "ما نوع الرابطة الغالبة في جزيء الماء (H₂O)؟",
+          points: 1,
+          options: ["رابطة أيونية", "رابطة تساهمية قطبية", "رابطة فلزية", "رابطة تساهمية نقية"],
+          answer: 1,
+          explain: "تنشأ الرابطة بين ذرة الأكسجين الأعلى سالبية كهربائية وذرتي الهيدروجين بمشاركة إلكترونية غير متكافئة."
+        },
+        {
+          q: "أي من المركبات التالية يُعد من الهيدروكربونات المشبعة؟",
+          points: 1,
+          options: ["الإيثين (C₂H₄)", "الإيثاين (C₂H₂)", "الميثان (CH₄)", "البنزين (C₆H₆)"],
+          answer: 2,
+          explain: "الميثان من الألكانات ذات الروابط التساهمية الأحادية فقط، وهي هيدروكربونات مشبعة."
+        }
+      ],
+      "الفيزياء": [
+        {
+          q: "ما وحدة قياس القوة في النظام الدولي للوحدات (SI)؟",
+          points: 1,
+          options: ["الجول", "النيوتن", "الواط", "الباسكال"],
+          answer: 1,
+          explain: "النيوتن (N) هو وحدة قياس القوة في النظام الدولي ويكافئ كجم·م/ث²."
+        },
+        {
+          q: "إذا كانت محصلة القوى المؤثرة على جسم تساوي صفراً فإن الجسم الساكن:",
+          points: 1,
+          options: ["يتحرك بتسارع ثابت", "يبقى ساكناً ما لم تؤثر عليه قوة خارجية", "تزداد سرعته بانتظام", "يغير اتجاهه تلقائياً"],
+          answer: 1,
+          explain: "بحسب قانون نيوتن الأول، يظل الجسم الساكن ساكناً ما لم تؤثر فيه محصلة قوى خارجية."
+        }
+      ],
+      "الرياضيات": [
+        {
+          q: "إذا كانت د(س) = 2س + 3، فما قيمة د(4)؟",
+          points: 1,
+          options: ["8", "11", "14", "9"],
+          answer: 1,
+          explain: "بالتعويض عن س = 4: د(4) = 2(4) + 3 = 8 + 3 = 11."
+        },
+        {
+          q: "مجموع زوايا المثلث الداخلة في الهندسة الإقليدية يساوي:",
+          points: 1,
+          options: ["90°", "180°", "270°", "360°"],
+          answer: 1,
+          explain: "مجموع قياسات الزوايا الداخلية لأي مثلث في المستوى يساوي دائماً 180 درجة."
+        }
+      ],
+      "الأحياء": [
+        {
+          q: "أين تحدث عملية البناء الضوئي داخل الخلية النباتية؟",
+          points: 1,
+          options: ["الميتوكوندريا", "البلاستيدات الخضراء", "الريبوسومات", "الفجوة العصارية"],
+          answer: 1,
+          explain: "تتم تفاعلات البناء الضوئي في البلاستيدات الخضراء لاحتوائها على صبغة الكلوروفيل."
+        },
+        {
+          q: "أي مما يلي يُعد من الأوعية الناقلة للماء والأملاح في النبات؟",
+          points: 1,
+          options: ["اللحاء", "الخشب", "البشرة", "القشرة"],
+          answer: 1,
+          explain: "أوعية الخشب مسؤولة عن نقل الماء والأملاح الذائبة من الجذور إلى الأوراق."
+        }
+      ],
+      "اللغة العربية": [
+        {
+          q: "الإعراب الصحيح لكلمة (الطالبُ) في جملة: (اجتهد الطالبُ في دروسه) هو:",
+          points: 1,
+          options: ["مفعول به منصوب", "فاعل مرفوع وعلامة رفعه الضمة الظاهرة", "مبتدأ مرفوع", "اسم مجرور"],
+          answer: 1,
+          explain: "(الطالبُ) هو من قام بفعل الاجتهاد، لذلك يُعرب فاعلاً مرفوعاً."
+        },
+        {
+          q: "نوع التشبيه في قولنا: (العلمُ نورٌ) هو:",
+          points: 1,
+          options: ["تشبيه بليغ", "تشبيه تمثيلي", "تشبيه ضمني", "تشبيه مجمل"],
+          answer: 0,
+          explain: "حُذفت أداة التشبيه ووجه الشبه واقتصر على المشبه (العلم) والمشبه به (نور)، وهو تشبيه بليغ."
+        }
+      ],
+      "اللغة الإنجليزية": [
+        {
+          q: "Choose the correct form: She _____ to school every day.",
+          points: 1,
+          options: ["go", "goes", "going", "gone"],
+          answer: 1,
+          explain: "With third-person singular (She) in the present simple tense, we add -es to 'go' -> goes."
+        }
+      ],
+      "التاريخ": [
+        {
+          q: "تُعد المصادر الأولية في دراسة التاريخ من أبرز أدوات البحث لأنها:",
+          points: 1,
+          options: ["كُتبت بعد قرون من الحدث فقط", "عاصرت الحدث أو صدرت مباشرة في زمنه", "تعتمد على التخمين الأدبي", "تخلو من الوثائق والمراسلات"],
+          answer: 1,
+          explain: "المصادر الأولية هي المواد والوثائق والآثار المعاصرة للحدث التاريخي مباشرة."
+        }
+      ],
+      "الجغرافيا": [
+        {
+          q: "تُقاس خطوط الطول بالنسبة لخط الطول الرئيسي الذي يُسمى:",
+          points: 1,
+          options: ["خط الاستواء", "خط غرينتش", "مدار السرطان", "مدار الجدي"],
+          answer: 1,
+          explain: "خط غرينتش درجته صفر ويُعتمد كمرجع رئيسي لقياس خطوط الطول شرقاً وغرباً."
+        }
+      ],
+      "الدراسات الإسلامية": [
+        {
+          q: "من مقاصد الشريعة الإسلامية حفظ الضروريات الخمس ومنها:",
+          points: 1,
+          options: ["حفظ العقل", "إهمال الوقت", "تعطيل العلم", "قطع الرحم"],
+          answer: 0,
+          explain: "الضروريات الخمس هي حفظ الدين، والنفس، والعقل، والنسل، والمال."
+        }
+      ],
+      "التربية الإسلامية": [
+        {
+          q: "الركن الرابع من أركان الإسلام هو:",
+          points: 1,
+          options: ["الزكاة", "صوم رمضان", "حج البيت", "الشهادتان"],
+          answer: 1,
+          explain: "أركان الإسلام الخمسة بالترتيب: الشهادتان، إقام الصلاة، إيتاء الزكاة، صوم رمضان، وحج البيت لمن استطاع إليه سبيلاً."
+        }
+      ],
+      "الحاسوب": [
+        {
+          q: "أي مما يلي يُعد من وحدات الإدخال في الحاسوب؟",
+          points: 1,
+          options: ["الشاشة", "لوحة المفاتيح", "الطابعة", "السماعات"],
+          answer: 1,
+          explain: "لوحة المفاتيح تُستخدم لإدخال البيانات والأوامر إلى الحاسوب."
+        }
+      ],
+      "العلوم الهندسية": [
+        {
+          q: "يرمز حرف (V) في الدوائر الكهربائية غالباً إلى:",
+          points: 1,
+          options: ["فرق الجهد الكهربائي (الفولت)", "المقاومة المغناطيسية", "القدرة الحرارية", "السعة الزمنية"],
+          answer: 0,
+          explain: "الرمز V يُستخدم للدلالة على الفولت كوحدة لقياس فرق الجهد الكهربائي."
+        }
+      ]
+    };
+
     const SCIENCE_CORE = ["الفيزياء", "الكيمياء", "الرياضيات", "اللغة الإنجليزية", "اللغة العربية", "التربية الإسلامية"];
     const SCIENCE_ELECTIVES = ["الحاسوب", "الأحياء", "العلوم الهندسية"];
     const ARTS_SUBJECTS = [
@@ -1377,6 +1858,28 @@
       );
     }
 
+    function normalizeAchievements(raw) {
+      if (!Array.isArray(raw)) return [];
+      return raw.map((rec) => {
+        const earned = Number(rec.earned) || 0;
+        const total = Number(rec.total) > 0 ? Number(rec.total) : 1;
+        const percent = Number.isFinite(Number(rec.percent))
+          ? Number(rec.percent)
+          : Math.round((earned / total) * 100);
+        return {
+          id: rec.id || `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+          subject: rec.subject || "عام",
+          title: rec.title || "اختبار تدريبي",
+          earned,
+          total,
+          percent,
+          durationSec: Number(rec.durationSec) || 0,
+          source: rec.source || "اختبار تفاعلي",
+          date: rec.date || new Date().toLocaleDateString("ar-SD")
+        };
+      });
+    }
+
     let isLoggedIn = false;
     let showDuaGate = false;
     let studentName = localStorage.getItem("sch_student") || "";
@@ -1387,10 +1890,23 @@
     let elective = localStorage.getItem("sch_elective") || null;
     let savedSubjects = JSON.parse(localStorage.getItem("sch_saved") || "[]");
     let planItems = normalizePlanItems(JSON.parse(localStorage.getItem("sch_plan") || "[]"));
+    let achievementsList = normalizeAchievements(JSON.parse(localStorage.getItem("sch_achievements") || "[]"));
     let complaintBox = JSON.parse(localStorage.getItem("sch_complaints") || "[]");
     let activePlanFilter = "all";
     let activeSubject = null;
     let activeTab = "exams";
+
+    // حالة الاختبار التفاعلي (اختبر نفسك)
+    let quizState = {
+      subject: "الكيمياء",
+      questions: [],
+      currentIdx: 0,
+      selectedByQuestion: {},
+      started: false,
+      finished: false,
+      elapsedSec: 0,
+      timerId: null
+    };
 
     const drawerBackdrop = document.getElementById("drawerBackdrop");
     const sideDrawer = document.getElementById("sideDrawer");
@@ -1414,6 +1930,7 @@
     const studentBadge = document.getElementById("studentBadge");
     const trackBadge = document.getElementById("trackBadge");
     const openElectiveQuickBtn = document.getElementById("openElectiveQuickBtn");
+    const quickAvgScore = document.getElementById("quickAvgScore");
     const quickSavedCount = document.getElementById("quickSavedCount");
     const quickPlanCount = document.getElementById("quickPlanCount");
     const electiveScreen = document.getElementById("electiveScreen");
@@ -1426,6 +1943,39 @@
     const subjectDetailTitle = document.getElementById("subjectDetailTitle");
     const toggleSaveSubjectBtn = document.getElementById("toggleSaveSubjectBtn");
     const filesList = document.getElementById("filesList");
+
+    const quizScreen = document.getElementById("quizScreen");
+    const quizScreenTitle = document.getElementById("quizScreenTitle");
+    const quizSetupBox = document.getElementById("quizSetupBox");
+    const quizSubjectSelect = document.getElementById("quizSubjectSelect");
+    const startSelectedQuizBtn = document.getElementById("startSelectedQuizBtn");
+    const quizRunnerBox = document.getElementById("quizRunnerBox");
+    const quizSubjectLabel = document.getElementById("quizSubjectLabel");
+    const quizQuestionCounter = document.getElementById("quizQuestionCounter");
+    const quizQuestionPoints = document.getElementById("quizQuestionPoints");
+    const quizLiveScore = document.getElementById("quizLiveScore");
+    const quizTimerDisplay = document.getElementById("quizTimerDisplay");
+    const quizProgressFill = document.getElementById("quizProgressFill");
+    const quizQuestionText = document.getElementById("quizQuestionText");
+    const quizOptionsBox = document.getElementById("quizOptionsBox");
+    const quizExplanationBox = document.getElementById("quizExplanationBox");
+    const prevQuestionBtn = document.getElementById("prevQuestionBtn");
+    const nextQuestionBtn = document.getElementById("nextQuestionBtn");
+    const finishQuizBtn = document.getElementById("finishQuizBtn");
+    const quizResultBox = document.getElementById("quizResultBox");
+
+    const achievementsScreen = document.getElementById("achievementsScreen");
+    const achTestsCount = document.getElementById("achTestsCount");
+    const achAvgPercent = document.getElementById("achAvgPercent");
+    const achBestPercent = document.getElementById("achBestPercent");
+    const subjectPerformanceList = document.getElementById("subjectPerformanceList");
+    const manualScoreForm = document.getElementById("manualScoreForm");
+    const manualScoreSubject = document.getElementById("manualScoreSubject");
+    const manualScoreEarned = document.getElementById("manualScoreEarned");
+    const manualScoreTotal = document.getElementById("manualScoreTotal");
+    const manualScoreTitle = document.getElementById("manualScoreTitle");
+    const achievementsHistoryList = document.getElementById("achievementsHistoryList");
+
     const allBooksScreen = document.getElementById("allBooksScreen");
     const allBooksTitle = document.getElementById("allBooksTitle");
     const allBooksList = document.getElementById("allBooksList");
@@ -1583,6 +2133,14 @@
       return [];
     }
 
+    function getAvailableQuizSubjects() {
+      const sectionNames = getSectionSubjects().map((s) => s.name);
+      if (sectionNames.length) {
+        return sectionNames;
+      }
+      return Object.keys(QUIZ_BANK);
+    }
+
     function ensureSectionReady(targetTab = "exams") {
       if (!track) {
         showBanner("اختر أولاً «القسم العلمي» أو «القسم الأدبي».");
@@ -1611,6 +2169,346 @@
       if (allowed.includes(prev) || prev === "عام") {
         planSubjectSelect.value = prev;
       }
+    }
+
+    function formatDuration(sec) {
+      const s = Math.max(0, Number(sec) || 0);
+      const mins = Math.floor(s / 60);
+      const rem = s % 60;
+      return `${String(mins).padStart(2, "0")}:${String(rem).padStart(2, "0")}`;
+    }
+
+    function stopQuizTimer() {
+      if (quizState.timerId) {
+        clearInterval(quizState.timerId);
+        quizState.timerId = null;
+      }
+    }
+
+    function startQuizTimer() {
+      stopQuizTimer();
+      quizTimerDisplay.textContent = `⏱ ${formatDuration(quizState.elapsedSec)}`;
+      quizState.timerId = setInterval(() => {
+        quizState.elapsedSec += 1;
+        quizTimerDisplay.textContent = `⏱ ${formatDuration(quizState.elapsedSec)}`;
+      }, 1000);
+    }
+
+    function getQuizScoreSummary() {
+      let earned = 0;
+      let total = 0;
+      let correctCount = 0;
+      quizState.questions.forEach((qItem, idx) => {
+        const qPoints = Number(qItem.points) || 1;
+        total += qPoints;
+        if (quizState.selectedByQuestion[idx] === qItem.answer) {
+          earned += qPoints;
+          correctCount += 1;
+        }
+      });
+      const percent = total > 0 ? Math.round((earned / total) * 100) : 0;
+      return { earned, total, correctCount, percent };
+    }
+
+    function syncQuizSubjectSelect(preferredSubject = null) {
+      const subjects = getAvailableQuizSubjects();
+      quizSubjectSelect.innerHTML = "";
+      subjects.forEach((subj) => {
+        const opt = document.createElement("option");
+        opt.value = subj;
+        const qCount = (QUIZ_BANK[subj] || []).length;
+        opt.textContent = qCount > 0 ? `${subj} (${qCount} أسئلة)` : `${subj} (أسئلة عامة)`;
+        quizSubjectSelect.appendChild(opt);
+      });
+
+      if (preferredSubject && subjects.includes(preferredSubject)) {
+        quizSubjectSelect.value = preferredSubject;
+      } else if (activeSubject && subjects.includes(activeSubject)) {
+        quizSubjectSelect.value = activeSubject;
+      } else if (subjects.length) {
+        quizSubjectSelect.value = subjects[0];
+      }
+    }
+
+    function startQuizForSubject(subj) {
+      const chosen = QUIZ_BANK[subj] && QUIZ_BANK[subj].length
+        ? subj
+        : Object.keys(QUIZ_BANK)[0];
+      const baseList = QUIZ_BANK[chosen] || [];
+      stopQuizTimer();
+      quizState = {
+        subject: chosen,
+        questions: baseList.map((item) => ({ ...item, options: [...item.options] })),
+        currentIdx: 0,
+        selectedByQuestion: {},
+        started: true,
+        finished: false,
+        elapsedSec: 0,
+        timerId: null
+      };
+      quizSetupBox.classList.add("hidden");
+      quizResultBox.classList.add("hidden");
+      quizRunnerBox.classList.remove("hidden");
+      startQuizTimer();
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      const { questions, currentIdx, selectedByQuestion, subject } = quizState;
+      if (!questions.length) {
+        quizRunnerBox.classList.add("hidden");
+        quizResultBox.classList.remove("hidden");
+        quizResultBox.innerHTML = `<div class="muted">لا توجد أسئلة متاحة لهذه المادة حالياً.</div>`;
+        return;
+      }
+
+      const item = questions[currentIdx];
+      const chosenOption = selectedByQuestion[currentIdx];
+      const hasAnswered = chosenOption !== undefined;
+      const summary = getQuizScoreSummary();
+
+      quizScreenTitle.textContent = `اختبر نفسك — ${subject}`;
+      quizSubjectLabel.textContent = `المادة: ${subject}`;
+      quizQuestionCounter.textContent = `السؤال ${currentIdx + 1}/${questions.length}`;
+      quizQuestionPoints.textContent = `${item.points || 1} درجة`;
+      quizLiveScore.textContent = `الدرجة: ${summary.earned}/${summary.total}`;
+      quizProgressFill.style.width = `${Math.round(((currentIdx + 1) / questions.length) * 100)}%`;
+      quizQuestionText.textContent = item.q;
+
+      quizOptionsBox.innerHTML = "";
+      item.options.forEach((optText, optIdx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+
+        if (hasAnswered) {
+          if (optIdx === item.answer) {
+            btn.classList.add("correct");
+          } else if (optIdx === chosenOption && chosenOption !== item.answer) {
+            btn.classList.add("wrong");
+          }
+        } else if (optIdx === chosenOption) {
+          btn.classList.add("selected");
+        }
+
+        const bullet = document.createElement("span");
+        bullet.className = "option-bullet";
+        bullet.textContent = String(optIdx + 1);
+
+        const label = document.createElement("span");
+        label.textContent = optText;
+
+        btn.appendChild(bullet);
+        btn.appendChild(label);
+
+        btn.onclick = () => {
+          quizState.selectedByQuestion[currentIdx] = optIdx;
+          renderQuizQuestion();
+        };
+
+        quizOptionsBox.appendChild(btn);
+      });
+
+      if (hasAnswered) {
+        const isCorrect = chosenOption === item.answer;
+        quizExplanationBox.classList.remove("hidden");
+        quizExplanationBox.innerHTML = `
+          <div style="font-weight:900; margin-bottom:4px;">
+            ${isCorrect ? "✅ إجابة صحيحة!" : "❌ إجابة غير صحيحة — الإجابة الصحيحة هي: " + item.options[item.answer]}
+          </div>
+          <div>${item.explain || "تم تسجيل محاولتك."}</div>
+        `;
+      } else {
+        quizExplanationBox.classList.add("hidden");
+        quizExplanationBox.innerHTML = "";
+      }
+
+      prevQuestionBtn.disabled = currentIdx === 0;
+      nextQuestionBtn.disabled = currentIdx >= questions.length - 1;
+    }
+
+    function finishQuizAndSave() {
+      if (!quizState.started || !quizState.questions.length) return;
+      stopQuizTimer();
+      quizState.finished = true;
+
+      const summary = getQuizScoreSummary();
+      const record = {
+        id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+        subject: quizState.subject,
+        title: `اختبار تفاعلي (${quizState.questions.length} أسئلة)`,
+        earned: summary.earned,
+        total: summary.total,
+        percent: summary.percent,
+        durationSec: quizState.elapsedSec,
+        source: "اختبر نفسك",
+        date: new Date().toLocaleDateString("ar-SD")
+      };
+
+      achievementsList.unshift(record);
+      localStorage.setItem("sch_achievements", JSON.stringify(achievementsList));
+
+      quizRunnerBox.classList.add("hidden");
+      quizSetupBox.classList.remove("hidden");
+      quizResultBox.classList.remove("hidden");
+
+      const reviewHtml = quizState.questions
+        .map((qItem, idx) => {
+          const picked = quizState.selectedByQuestion[idx];
+          const ok = picked === qItem.answer;
+          return `
+            <div class="file-item">
+              <div style="width:100%;">
+                <strong>${idx + 1}. ${qItem.q}</strong>
+                <div class="${ok ? "status-ready" : "status-pending"}" style="margin-top:4px;">
+                  ${ok ? "صحيح ✓" : "الإجابة الصحيحة: " + qItem.options[qItem.answer]}
+                </div>
+                <div class="muted" style="margin-top:4px;">${qItem.explain || ""}</div>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      quizResultBox.innerHTML = `
+        <div class="result-summary-card">
+          <div style="font-weight:900; font-size:1.15rem; color:var(--gold-bright);">
+            نتيجة اختبار مادة ${quizState.subject}
+          </div>
+          <div style="margin-top:4px; font-size:0.92rem; color:#eef4fb;">
+            تم حفظ النتيجة تلقائياً في «سجل إنجازاتي».
+          </div>
+          <div class="result-kpis">
+            <div class="result-kpi">
+              <strong>${summary.earned} / ${summary.total}</strong>
+              <span>الدرجة المحصلة</span>
+            </div>
+            <div class="result-kpi">
+              <strong>${summary.percent}%</strong>
+              <span>النسبة المئوية</span>
+            </div>
+            <div class="result-kpi">
+              <strong>${formatDuration(quizState.elapsedSec)}</strong>
+              <span>الوقت المستغرق</span>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
+          <button id="retryQuizBtn" class="btn btn-primary" type="button">إعادة الاختبار</button>
+          <button id="openAchAfterQuizBtn" class="btn btn-gold" type="button">عرض سجل إنجازاتي</button>
+        </div>
+        <div class="section-heading"><span>مراجعة الأسئلة والشرح</span></div>
+        <div class="file-list">${reviewHtml}</div>
+      `;
+
+      document.getElementById("retryQuizBtn").onclick = () => startQuizForSubject(quizState.subject);
+      document.getElementById("openAchAfterQuizBtn").onclick = () => {
+        view = "achievements";
+        render();
+      };
+    }
+
+    function renderQuizScreen() {
+      syncQuizSubjectSelect(quizState.started ? quizState.subject : activeSubject);
+      if (!quizState.started) {
+        quizSetupBox.classList.remove("hidden");
+        quizRunnerBox.classList.add("hidden");
+        quizResultBox.classList.add("hidden");
+        quizScreenTitle.textContent = "اختبر نفسك";
+      } else if (quizState.finished) {
+        quizSetupBox.classList.remove("hidden");
+        quizRunnerBox.classList.add("hidden");
+        quizResultBox.classList.remove("hidden");
+      } else {
+        quizSetupBox.classList.add("hidden");
+        quizRunnerBox.classList.remove("hidden");
+        quizResultBox.classList.add("hidden");
+        renderQuizQuestion();
+      }
+    }
+
+    function renderAchievements() {
+      const subjects = getAvailableQuizSubjects();
+      const prevSubj = manualScoreSubject.value;
+      manualScoreSubject.innerHTML = "";
+      subjects.forEach((s) => {
+        const opt = document.createElement("option");
+        opt.value = s;
+        opt.textContent = s;
+        manualScoreSubject.appendChild(opt);
+      });
+      if (subjects.includes(prevSubj)) {
+        manualScoreSubject.value = prevSubj;
+      }
+
+      const count = achievementsList.length;
+      const avg = count
+        ? Math.round(achievementsList.reduce((acc, r) => acc + (Number(r.percent) || 0), 0) / count)
+        : 0;
+      const best = count
+        ? Math.max(...achievementsList.map((r) => Number(r.percent) || 0))
+        : 0;
+
+      achTestsCount.textContent = String(count);
+      achAvgPercent.textContent = count ? `${avg}%` : "0%";
+      achBestPercent.textContent = count ? `${best}%` : "0%";
+
+      subjectPerformanceList.innerHTML = "";
+      subjects.forEach((subj) => {
+        const subRecords = achievementsList.filter((r) => r.subject === subj);
+        const subAvg = subRecords.length
+          ? Math.round(subRecords.reduce((a, b) => a + (Number(b.percent) || 0), 0) / subRecords.length)
+          : 0;
+        const plannedHours = planItems
+          .filter((p) => p.subject === subj)
+          .reduce((a, b) => a + (Number(b.hours) || 0), 0);
+
+        const card = document.createElement("div");
+        card.className = "subject-progress-row";
+        card.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <strong>${subj}</strong>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <span class="plan-pill gold">${subRecords.length ? `متوسط الدرجات: ${subAvg}%` : "لا توجد اختبارات بعد"}</span>
+              <span class="plan-pill">وقت الخطة: ${plannedHours} ساعة</span>
+            </div>
+          </div>
+          <div class="progress-bar-bg">
+            <div class="progress-bar-val" style="width:${subAvg}%;"></div>
+          </div>
+        `;
+        subjectPerformanceList.appendChild(card);
+      });
+
+      achievementsHistoryList.innerHTML = "";
+      if (!achievementsList.length) {
+        achievementsHistoryList.innerHTML = `<div class="muted">لم تقم بأي اختبار بعد. ابدأ من «اختبر نفسك» أو أضف نتيجة يدوياً لتظهر هنا.</div>`;
+        return;
+      }
+
+      achievementsList.forEach((rec, idx) => {
+        const row = document.createElement("div");
+        row.className = "file-item";
+        row.innerHTML = `
+          <div>
+            <strong>${rec.title} — ${rec.subject}</strong>
+            <div class="plan-meta">
+              <span class="plan-pill gold">الدرجة: ${rec.earned}/${rec.total} (${rec.percent}%)</span>
+              <span class="plan-pill">${rec.source}</span>
+              <span class="plan-pill">${rec.date}</span>
+              ${rec.durationSec ? `<span class="plan-pill">المدة: ${formatDuration(rec.durationSec)}</span>` : ""}
+            </div>
+          </div>
+          <button class="btn" style="padding: 6px 11px; font-size: 0.84rem;" type="button" data-del-ach="${idx}">حذف</button>
+        `;
+        row.querySelector("[data-del-ach]").onclick = () => {
+          achievementsList.splice(idx, 1);
+          localStorage.setItem("sch_achievements", JSON.stringify(achievementsList));
+          renderAchievements();
+          render();
+        };
+        achievementsHistoryList.appendChild(row);
+      });
     }
 
     function renderElectives() {
@@ -1843,6 +2741,8 @@
         electiveScreen,
         subjectsScreen,
         subjectDetailScreen,
+        quizScreen,
+        achievementsScreen,
         allBooksScreen,
         planScreen,
         globalSearchScreen,
@@ -1850,6 +2750,7 @@
       ].forEach((el) => el.classList.add("hidden"));
 
       if (!isLoggedIn) {
+        stopQuizTimer();
         closeDrawer();
         welcomeScreen.classList.remove("hidden");
         return;
@@ -1874,6 +2775,14 @@
           : "القسم: غير محدد";
 
       dashboardGreeting.textContent = studentName ? `مرحباً بك يا ${studentName}` : "مرحباً بك يا بطل";
+      if (achievementsList.length) {
+        const avgAch = Math.round(
+          achievementsList.reduce((sum, r) => sum + (Number(r.percent) || 0), 0) / achievementsList.length
+        );
+        quickAvgScore.textContent = `${avgAch}%`;
+      } else {
+        quickAvgScore.textContent = "100%";
+      }
       quickSavedCount.textContent = String(savedSubjects.length);
       quickPlanCount.textContent = String(planItems.length);
       openElectiveQuickBtn.classList.toggle("hidden", track !== "science");
@@ -1896,6 +2805,12 @@
       } else if (view === "detail" && activeSubject) {
         renderDetail();
         subjectDetailScreen.classList.remove("hidden");
+      } else if (view === "quiz") {
+        renderQuizScreen();
+        quizScreen.classList.remove("hidden");
+      } else if (view === "achievements") {
+        renderAchievements();
+        achievementsScreen.classList.remove("hidden");
       } else if (view === "library") {
         renderAllBooks();
         allBooksScreen.classList.remove("hidden");
@@ -1955,6 +2870,7 @@
       isLoggedIn = false;
       showDuaGate = false;
       activeSubject = null;
+      stopQuizTimer();
       hideBanner();
       closeDrawer();
       render();
@@ -1968,11 +2884,7 @@
         showDuaGate = false;
         const target = btn.dataset.nav;
         closeDrawer();
-        if (target === "home") {
-          hideBanner();
-          view = "dashboard";
-          render();
-        } else if (target === "plan" || target === "saved") {
+        if (["home", "plan", "saved", "quiz", "achievements"].includes(target)) {
           hideBanner();
           view = target;
           render();
@@ -2040,6 +2952,99 @@
     document.getElementById("servicePlanBtn").onclick = () => {
       hideBanner();
       view = "plan";
+      render();
+    };
+
+    document.getElementById("serviceQuizBtn").onclick = () => {
+      hideBanner();
+      view = "quiz";
+      render();
+    };
+
+    document.getElementById("serviceAchievementsBtn").onclick = () => {
+      hideBanner();
+      view = "achievements";
+      render();
+    };
+
+    document.getElementById("startSubjectQuizBtn").onclick = () => {
+      if (!activeSubject) return;
+      hideBanner();
+      view = "quiz";
+      render();
+      startQuizForSubject(activeSubject);
+    };
+
+    startSelectedQuizBtn.onclick = () => {
+      startQuizForSubject(quizSubjectSelect.value);
+    };
+
+    prevQuestionBtn.onclick = () => {
+      if (quizState.currentIdx > 0) {
+        quizState.currentIdx -= 1;
+        renderQuizQuestion();
+      }
+    };
+
+    nextQuestionBtn.onclick = () => {
+      if (quizState.currentIdx < quizState.questions.length - 1) {
+        quizState.currentIdx += 1;
+        renderQuizQuestion();
+      }
+    };
+
+    finishQuizBtn.onclick = finishQuizAndSave;
+
+    document.getElementById("goAchievementsFromQuizBtn").onclick = () => {
+      view = "achievements";
+      render();
+    };
+
+    document.getElementById("backDashFromQuizBtn").onclick = () => {
+      view = "dashboard";
+      render();
+    };
+
+    document.getElementById("goQuizFromAchievementsBtn").onclick = () => {
+      view = "quiz";
+      render();
+    };
+
+    document.getElementById("backDashFromAchievementsBtn").onclick = () => {
+      view = "dashboard";
+      render();
+    };
+
+    manualScoreForm.onsubmit = (e) => {
+      e.preventDefault();
+      const subj = manualScoreSubject.value;
+      const earned = Number(manualScoreEarned.value);
+      const total = Number(manualScoreTotal.value);
+      const title = manualScoreTitle.value.trim() || "اختبار مسجل يدوياً";
+
+      if (!Number.isFinite(earned) || !Number.isFinite(total) || total <= 0 || earned < 0) {
+        showBanner("يرجى إدخال درجات صحيحة (الدرجة الكلية أكبر من صفر).");
+        return;
+      }
+
+      hideBanner();
+      const percent = Math.min(100, Math.round((earned / total) * 100));
+      achievementsList.unshift({
+        id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+        subject: subj,
+        title,
+        earned,
+        total,
+        percent,
+        durationSec: 0,
+        source: "إدخال يدوي",
+        date: new Date().toLocaleDateString("ar-SD")
+      });
+      localStorage.setItem("sch_achievements", JSON.stringify(achievementsList));
+      manualScoreEarned.value = "";
+      manualScoreTotal.value = "";
+      manualScoreTitle.value = "";
+      renderAchievements();
       render();
     };
 
