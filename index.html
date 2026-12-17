@@ -447,7 +447,6 @@
       flex-shrink: 0;
     }
 
-    /* 2 في الصف وتحتهما 2 في الصف */
     .services-row {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -723,7 +722,6 @@
       opacity: 0.65;
     }
 
-    /* أنماط اختبر نفسك وسجل إنجازاتي */
     .quiz-top-bar {
       display: flex;
       flex-wrap: wrap;
@@ -928,7 +926,6 @@
       background: linear-gradient(90deg, var(--sidebar-dark), var(--gold-warm));
     }
 
-    /* أنماط المرحلة 2: المراجعة الذكية، تحدي الأبطال اليومي، أوسمة التفوق */
     .flashcard-box {
       background: #f8fafd;
       border: 1.5px solid var(--line-soft);
@@ -1228,6 +1225,8 @@
       <button class="drawer-item" data-nav="smart_review" type="button">🧠 المراجعة الذكية</button>
       <button class="drawer-item" data-nav="daily_challenge" type="button">⚡ تحدي الأبطال اليومي</button>
       <button class="drawer-item" data-nav="badges" type="button">🏅 أوسمة التفوق</button>
+      <button class="drawer-item" data-nav="lesson_assistant" type="button">🤖 مساعد الدرس</button>
+      <button class="drawer-item" id="openAdminFromDrawerBtn" type="button">🛠️ لوحة إدارة المنصة</button>
 
       <div class="drawer-divider"></div>
 
@@ -1377,6 +1376,16 @@
           <button id="serviceBadgesBtn" class="service-card" type="button">
             <span class="service-badge">🏅</span>
             <strong>أوسمة التفوق</strong>
+          </button>
+
+          <button id="serviceAssistantBtn" class="service-card" type="button">
+            <span class="service-badge">🤖</span>
+            <strong>مساعد الدرس</strong>
+          </button>
+
+          <button id="serviceAdminBtn" class="service-card" type="button">
+            <span class="service-badge">🛠️</span>
+            <strong>لوحة إدارة المنصة</strong>
           </button>
         </div>
       </div>
@@ -1542,7 +1551,6 @@
       <div id="achievementsHistoryList" class="file-list"></div>
     </section>
 
-    <!-- المرحلة 2: المراجعة الذكية -->
     <section id="smartReviewScreen" class="sub-panel hidden">
       <div class="section-heading">
         <h2>🧠 المراجعة الذكية</h2>
@@ -1581,7 +1589,6 @@
       <div id="flashcardContainer"></div>
     </section>
 
-    <!-- المرحلة 2: تحدي الأبطال اليومي -->
     <section id="dailyChallengeScreen" class="sub-panel hidden">
       <div class="section-heading">
         <h2>⚡ تحدي الأبطال اليومي</h2>
@@ -1611,7 +1618,6 @@
       <div id="challengeResultBox" class="explanation-box hidden"></div>
     </section>
 
-    <!-- المرحلة 2: أوسمة التفوق -->
     <section id="badgesScreen" class="sub-panel hidden">
       <div class="section-heading">
         <h2>🏅 أوسمة التفوق</h2>
@@ -1637,6 +1643,107 @@
       </div>
 
       <div id="badgesGrid" class="badges-grid"></div>
+    </section>
+
+    <!-- المرحلة 3: مساعد الدرس -->
+    <section id="lessonAssistantScreen" class="sub-panel hidden">
+      <div class="section-heading">
+        <h2>🤖 مساعد الدرس</h2>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button id="goAdminFromAssistantBtn" class="btn btn-gold" type="button">🛠️ لوحة إدارة المنصة</button>
+          <button id="backDashFromAssistantBtn" class="btn" type="button">العودة للرئيسية</button>
+        </div>
+      </div>
+
+      <p class="muted" style="margin-bottom: 12px;">
+        اختر المادة واكتب اسم الدرس أو سؤالك لتوليد خطة مذاكرة خطوة بخطوة، خلاصة مراجعة، وسؤال تدريبي سريع.
+      </p>
+
+      <div class="plan-form-grid">
+        <select id="assistantSubjectSelect" class="select-field" aria-label="اختر المادة"></select>
+        <input id="assistantTopicInput" class="input-field" type="text" placeholder="عنوان الدرس أو النقطة الصعبة..." />
+        <button id="generateLessonHelpBtn" class="btn btn-primary" style="grid-column: 1 / -1;" type="button">توليد شرح ومراجعة للدرس</button>
+      </div>
+
+      <div id="assistantOutputBox" class="file-list"></div>
+    </section>
+
+    <!-- المرحلة 3: لوحة إدارة المنصة -->
+    <section id="adminPanelScreen" class="sub-panel hidden">
+      <div class="section-heading">
+        <h2>🛠️ لوحة إدارة المنصة</h2>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button id="lockAdminPanelBtn" class="btn" type="button">قفل اللوحة</button>
+          <button id="backDashFromAdminBtn" class="btn" type="button">العودة للرئيسية</button>
+        </div>
+      </div>
+
+      <div class="tabs" id="platformAdminTabs">
+        <button class="tab-btn active" data-admin-tab="quiz" type="button">📝 إضافة امتحان / سؤال</button>
+        <button class="tab-btn" data-admin-tab="library" type="button">📚 إضافة كتاب أو حل</button>
+        <button class="tab-btn" data-admin-tab="examDate" type="button">⏳ موعد الامتحانات</button>
+        <button class="tab-btn" data-admin-tab="banner" type="button">📢 إعلان للطلاب</button>
+        <button class="tab-btn" data-admin-tab="stats" type="button">📊 الإحصائيات</button>
+      </div>
+
+      <form id="platformAddQuizForm" class="plan-form-grid" data-admin-sec="quiz">
+        <select id="platQuizSubject" class="select-field"></select>
+        <input id="platQuizPoints" class="input-field" type="number" min="1" max="20" value="1" placeholder="الدرجة" />
+        <input id="platQuizQ" class="input-field" style="grid-column: 1 / -1;" type="text" placeholder="اكتب نص السؤال..." required />
+        <input id="platOpt0" class="input-field" type="text" placeholder="الخيار 1" required />
+        <input id="platOpt1" class="input-field" type="text" placeholder="الخيار 2" required />
+        <input id="platOpt2" class="input-field" type="text" placeholder="الخيار 3" required />
+        <input id="platOpt3" class="input-field" type="text" placeholder="الخيار 4" required />
+        <select id="platCorrectOpt" class="select-field" style="grid-column: 1 / -1;">
+          <option value="0">الإجابة الصحيحة: الخيار 1</option>
+          <option value="1">الإجابة الصحيحة: الخيار 2</option>
+          <option value="2">الإجابة الصحيحة: الخيار 3</option>
+          <option value="3">الإجابة الصحيحة: الخيار 4</option>
+        </select>
+        <textarea id="platQuizExplain" class="textarea-field" style="grid-column: 1 / -1;" placeholder="شرح الإجابة (اختياري)"></textarea>
+        <button class="btn btn-primary" style="grid-column: 1 / -1;" type="submit">حفظ السؤال في الاختبارات</button>
+      </form>
+
+      <form id="platformAddLibForm" class="plan-form-grid hidden" data-admin-sec="library">
+        <select id="platLibSubject" class="select-field"></select>
+        <select id="platLibCat" class="select-field">
+          <option value="books">الكتب</option>
+          <option value="solutions">حلول الامتحانات</option>
+          <option value="exams">الامتحانات</option>
+          <option value="reviews">المراجعات</option>
+        </select>
+        <input id="platLibTitle" class="input-field" style="grid-column: 1 / -1;" type="text" placeholder="عنوان الكتاب أو الحل أو الامتحان" required />
+        <input id="platLibFile" class="input-field" style="grid-column: 1 / -1;" type="text" placeholder="اسم ملف PDF أو رابط الملف (اختياري)" />
+        <button class="btn btn-primary" style="grid-column: 1 / -1;" type="submit">إضافة إلى مكتبة المادة</button>
+      </form>
+
+      <form id="platformExamDateForm" class="plan-form-grid hidden" data-admin-sec="examDate">
+        <input id="platExamDatetime" class="input-field" style="grid-column: 1 / -1;" type="datetime-local" required />
+        <button class="btn btn-gold" style="grid-column: 1 / -1;" type="submit">تحديث موعد الامتحانات</button>
+      </form>
+
+      <form id="platformBannerForm" class="plan-form-grid hidden" data-admin-sec="banner">
+        <textarea id="platBannerText" class="textarea-field" style="grid-column: 1 / -1;" placeholder="اكتب الإعلان الذي سيظهر في أعلى المنصة..."></textarea>
+        <button class="btn btn-primary" style="grid-column: 1 / -1;" type="submit">نشر الإعلان</button>
+        <button id="platClearBannerBtn" class="btn" style="grid-column: 1 / -1;" type="button">إخفاء الإعلان</button>
+      </form>
+
+      <div class="hidden" data-admin-sec="stats">
+        <div class="result-kpis">
+          <div class="result-kpi">
+            <strong id="platStatSaved">0</strong>
+            <span>مواد محفوظة</span>
+          </div>
+          <div class="result-kpi">
+            <strong id="platStatPlan">0</strong>
+            <span>بنود الخطة</span>
+          </div>
+          <div class="result-kpi">
+            <strong id="platStatQuiz">0</strong>
+            <span>نتائج الاختبارات</span>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section id="allBooksScreen" class="sub-panel hidden">
@@ -2117,18 +2224,18 @@
     let achievementsList = normalizeAchievements(JSON.parse(localStorage.getItem("sch_achievements") || "[]"));
     let complaintBox = JSON.parse(localStorage.getItem("sch_complaints") || "[]");
 
-    // حالة المرحلة 2
     let reviewRatings = JSON.parse(localStorage.getItem("sch_review_ratings") || "{}");
     let reviewRevealed = {};
     let activeReviewSubject = "all";
     let challengeLog = JSON.parse(localStorage.getItem("sch_challenge_log") || "{}");
     let challengeSelectedIdx = challengeLog[getTodayKey()] ? challengeLog[getTodayKey()].picked : null;
 
+    let adminUnlocked = false;
+
     let activePlanFilter = "all";
     let activeSubject = null;
     let activeTab = "exams";
 
-    // حالة الاختبار التفاعلي (اختبر نفسك)
     let quizState = {
       subject: "الكيمياء",
       questions: [],
@@ -2208,7 +2315,6 @@
     const manualScoreTitle = document.getElementById("manualScoreTitle");
     const achievementsHistoryList = document.getElementById("achievementsHistoryList");
 
-    // عناصر المرحلة 2
     const smartReviewScreen = document.getElementById("smartReviewScreen");
     const reviewMasteryPercent = document.getElementById("reviewMasteryPercent");
     const reviewReviewedCount = document.getElementById("reviewReviewedCount");
@@ -2229,6 +2335,17 @@
     const unlockedBadgesCount = document.getElementById("unlockedBadgesCount");
     const heroPointsBadge = document.getElementById("heroPointsBadge");
     const badgesGrid = document.getElementById("badgesGrid");
+
+    const lessonAssistantScreen = document.getElementById("lessonAssistantScreen");
+    const assistantSubjectSelect = document.getElementById("assistantSubjectSelect");
+    const assistantTopicInput = document.getElementById("assistantTopicInput");
+    const assistantOutputBox = document.getElementById("assistantOutputBox");
+
+    const adminPanelScreen = document.getElementById("adminPanelScreen");
+    const platQuizSubject = document.getElementById("platQuizSubject");
+    const platLibSubject = document.getElementById("platLibSubject");
+    const platExamDatetime = document.getElementById("platExamDatetime");
+    const platBannerText = document.getElementById("platBannerText");
 
     const allBooksScreen = document.getElementById("allBooksScreen");
     const allBooksTitle = document.getElementById("allBooksTitle");
@@ -2269,7 +2386,9 @@
     }
 
     function updateCountdown() {
-      const targetMs = new Date(examTarget).getTime();
+      const customExam = localStorage.getItem("sch_admin_exam_date");
+      const targetStr = customExam || examTarget;
+      const targetMs = new Date(targetStr).getTime();
       const diff = Number.isNaN(targetMs) ? 0 : Math.max(0, targetMs - Date.now());
       const days = Math.floor(diff / (1000 * 60 * 60 * 24));
       const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
@@ -2280,7 +2399,7 @@
       cdHours.textContent = String(hours);
       cdMinutes.textContent = String(minutes);
       cdSeconds.textContent = String(seconds);
-      examTargetLabel.textContent = `موعد الامتحانات المحدد: ${examTarget.slice(0, 10)}`;
+      examTargetLabel.textContent = `موعد الامتحانات المحدد: ${targetStr.slice(0, 10)}`;
     }
 
     setInterval(updateCountdown, 1000);
@@ -2302,6 +2421,36 @@
 
     function hideBanner() {
       platformBanner.classList.add("hidden");
+    }
+
+    function applySavedPlatformSettings() {
+      const savedBanner = localStorage.getItem("sch_admin_banner");
+      if (savedBanner) {
+        showBanner(savedBanner);
+      }
+
+      const customQuiz = JSON.parse(localStorage.getItem("sch_custom_quiz") || "{}");
+      Object.entries(customQuiz).forEach(([subj, items]) => {
+        if (!QUIZ_BANK[subj]) QUIZ_BANK[subj] = [];
+        (items || []).forEach((qObj) => {
+          const exists = QUIZ_BANK[subj].some((x) => x.q === qObj.q);
+          if (!exists) QUIZ_BANK[subj].push(qObj);
+        });
+      });
+
+      const customLib = JSON.parse(localStorage.getItem("sch_custom_library") || "{}");
+      Object.entries(customLib).forEach(([subj, cats]) => {
+        if (!LIBRARY_DATA[subj]) {
+          LIBRARY_DATA[subj] = { exams: [], solutions: [], books: [], reviews: [] };
+        }
+        Object.entries(cats || {}).forEach(([cat, items]) => {
+          if (!LIBRARY_DATA[subj][cat]) LIBRARY_DATA[subj][cat] = [];
+          (items || []).forEach((fObj) => {
+            const exists = LIBRARY_DATA[subj][cat].some((x) => x.title === fObj.title);
+            if (!exists) LIBRARY_DATA[subj][cat].push(fObj);
+          });
+        });
+      });
     }
 
     function openDrawer() {
@@ -2765,7 +2914,6 @@
       });
     }
 
-    // دوال المرحلة 2: المراجعة الذكية، تحدي الأبطال اليومي، أوسمة التفوق
     function getFilteredReviewCards() {
       const sectionNames = new Set(getSectionSubjects().map((s) => s.name));
       return SMART_REVIEW_CARDS.filter((card) => {
@@ -2961,6 +3109,55 @@
         `;
         badgesGrid.appendChild(card);
       });
+    }
+
+    function renderLessonAssistant() {
+      const list = getAvailableQuizSubjects();
+      const prev = assistantSubjectSelect.value;
+      assistantSubjectSelect.innerHTML = "";
+      list.forEach((s) => {
+        const opt = document.createElement("option");
+        opt.value = s;
+        opt.textContent = s;
+        assistantSubjectSelect.appendChild(opt);
+      });
+      if (list.includes(prev)) assistantSubjectSelect.value = prev;
+    }
+
+    function openAdminPanelWithAuth() {
+      if (!adminUnlocked) {
+        const code = prompt("أدخل رمز الإدارة لفتح لوحة إدارة المنصة:");
+        if (code !== ADMIN_PASSCODE) {
+          showBanner("رمز الإدارة غير صحيح.");
+          return;
+        }
+        adminUnlocked = true;
+      }
+      hideBanner();
+      const allSubjs = Object.keys(LIBRARY_DATA);
+      platQuizSubject.innerHTML = "";
+      platLibSubject.innerHTML = "";
+      allSubjs.forEach((s) => {
+        const o1 = document.createElement("option");
+        o1.value = s;
+        o1.textContent = s;
+        platQuizSubject.appendChild(o1);
+
+        const o2 = document.createElement("option");
+        o2.value = s;
+        o2.textContent = s;
+        platLibSubject.appendChild(o2);
+      });
+
+      const savedDate = localStorage.getItem("sch_admin_exam_date") || examTarget;
+      platExamDatetime.value = savedDate.slice(0, 16);
+      platBannerText.value = localStorage.getItem("sch_admin_banner") || "";
+      document.getElementById("platStatSaved").textContent = String(savedSubjects.length);
+      document.getElementById("platStatPlan").textContent = String(planItems.length);
+      document.getElementById("platStatQuiz").textContent = String(achievementsList.length);
+
+      view = "admin_panel";
+      render();
     }
 
     function renderElectives() {
@@ -3198,6 +3395,8 @@
         smartReviewScreen,
         dailyChallengeScreen,
         badgesScreen,
+        lessonAssistantScreen,
+        adminPanelScreen,
         allBooksScreen,
         planScreen,
         globalSearchScreen,
@@ -3275,6 +3474,11 @@
       } else if (view === "badges") {
         renderBadges();
         badgesScreen.classList.remove("hidden");
+      } else if (view === "lesson_assistant") {
+        renderLessonAssistant();
+        lessonAssistantScreen.classList.remove("hidden");
+      } else if (view === "admin_panel" && adminUnlocked) {
+        adminPanelScreen.classList.remove("hidden");
       } else if (view === "library") {
         renderAllBooks();
         allBooksScreen.classList.remove("hidden");
@@ -3294,7 +3498,10 @@
     }
 
     function enterApp() {
-      hideBanner();
+      const savedBanner = localStorage.getItem("sch_admin_banner");
+      if (savedBanner) showBanner(savedBanner);
+      else hideBanner();
+
       const typed = studentNameInput.value.trim();
       if (typed) {
         studentName = typed;
@@ -3334,6 +3541,7 @@
       isLoggedIn = false;
       showDuaGate = false;
       activeSubject = null;
+      adminUnlocked = false;
       stopQuizTimer();
       hideBanner();
       closeDrawer();
@@ -3348,8 +3556,10 @@
         showDuaGate = false;
         const target = btn.dataset.nav;
         closeDrawer();
-        if (["home", "plan", "saved", "quiz", "achievements", "smart_review", "daily_challenge", "badges"].includes(target)) {
-          hideBanner();
+        if (["home", "plan", "saved", "quiz", "achievements", "smart_review", "daily_challenge", "badges", "lesson_assistant"].includes(target)) {
+          const savedBanner = localStorage.getItem("sch_admin_banner");
+          if (savedBanner) showBanner(savedBanner);
+          else hideBanner();
           view = target;
           render();
         } else if (ensureSectionReady()) {
@@ -3446,6 +3656,164 @@
     document.getElementById("serviceBadgesBtn").onclick = () => {
       hideBanner();
       view = "badges";
+      render();
+    };
+
+    document.getElementById("serviceAssistantBtn").onclick = () => {
+      hideBanner();
+      view = "lesson_assistant";
+      render();
+    };
+
+    document.getElementById("serviceAdminBtn").onclick = () => {
+      openAdminPanelWithAuth();
+    };
+
+    document.getElementById("openAdminFromDrawerBtn").onclick = () => {
+      closeDrawer();
+      openAdminPanelWithAuth();
+    };
+
+    document.getElementById("goAdminFromAssistantBtn").onclick = () => {
+      openAdminPanelWithAuth();
+    };
+
+    document.getElementById("backDashFromAssistantBtn").onclick = () => {
+      view = "dashboard";
+      render();
+    };
+
+    document.getElementById("generateLessonHelpBtn").onclick = () => {
+      const subj = assistantSubjectSelect.value || "الكيمياء";
+      const topic = assistantTopicInput.value.trim() || "مراجعة الدرس الأساسي";
+      const relatedCard = SMART_REVIEW_CARDS.find((c) => c.subject === subj);
+      const relatedQ = (QUIZ_BANK[subj] || [])[0];
+
+      assistantOutputBox.innerHTML = `
+        <div class="file-item">
+          <div>
+            <strong>1. خطة فهم «${topic}» في مادة ${subj}</strong>
+            <div class="muted" style="margin-top:4px;">
+              • اقرأ التعريفات والقوانين الأساسية أولاً وحدّد المصطلحات المفتاحية.<br/>
+              • اربط الفكرة بمثال عملي أو قاعدة واضحة لتثبيت الفهم.<br/>
+              • حلّ سؤالين تدريبيين دون النظر للحل ثم راجع أخطاءك فوراً.
+            </div>
+          </div>
+        </div>
+        ${
+          relatedCard
+            ? `<div class="file-item">
+                <div>
+                  <strong>2. نقطة مراجعة مرتبطة بالمادة (${relatedCard.topic})</strong>
+                  <div class="muted" style="margin-top:4px;"><strong>سؤال:</strong> ${relatedCard.front}</div>
+                  <div class="status-ready" style="margin-top:4px;"><strong>الخلاصة:</strong> ${relatedCard.back}</div>
+                </div>
+              </div>`
+            : ""
+        }
+        ${
+          relatedQ
+            ? `<div class="file-item">
+                <div>
+                  <strong>3. سؤال سريع للتدريب الذاتي</strong>
+                  <div class="muted" style="margin-top:4px;">${relatedQ.q}</div>
+                  <div class="plan-pill gold" style="margin-top:6px;">الإجابة الصحيحة: ${relatedQ.options[relatedQ.answer]}</div>
+                </div>
+              </div>`
+            : ""
+        }
+      `;
+    };
+
+    document.querySelectorAll("#platformAdminTabs .tab-btn").forEach((btn) => {
+      btn.onclick = () => {
+        document.querySelectorAll("#platformAdminTabs .tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const tab = btn.dataset.adminTab;
+        document.querySelectorAll("[data-admin-sec]").forEach((sec) => {
+          sec.classList.toggle("hidden", sec.dataset.adminSec !== tab);
+        });
+      };
+    });
+
+    document.getElementById("platformAddQuizForm").onsubmit = (e) => {
+      e.preventDefault();
+      const subj = platQuizSubject.value;
+      const qText = document.getElementById("platQuizQ").value.trim();
+      const opts = [
+        document.getElementById("platOpt0").value.trim(),
+        document.getElementById("platOpt1").value.trim(),
+        document.getElementById("platOpt2").value.trim(),
+        document.getElementById("platOpt3").value.trim()
+      ];
+      const answer = Number(document.getElementById("platCorrectOpt").value);
+      const points = Math.max(1, Number(document.getElementById("platQuizPoints").value) || 1);
+      const explain = document.getElementById("platQuizExplain").value.trim() || "تمت إضافته من لوحة إدارة المنصة.";
+      if (!qText || opts.some((x) => !x)) return;
+
+      const customQuiz = JSON.parse(localStorage.getItem("sch_custom_quiz") || "{}");
+      if (!customQuiz[subj]) customQuiz[subj] = [];
+      customQuiz[subj].push({ q: qText, options: opts, answer, points, explain });
+      localStorage.setItem("sch_custom_quiz", JSON.stringify(customQuiz));
+      applySavedPlatformSettings();
+      e.target.reset();
+      document.getElementById("platQuizPoints").value = "1";
+      showBanner(`تمت إضافة السؤال إلى مادة «${subj}».`);
+    };
+
+    document.getElementById("platformAddLibForm").onsubmit = (e) => {
+      e.preventDefault();
+      const subj = platLibSubject.value;
+      const cat = document.getElementById("platLibCat").value;
+      const title = document.getElementById("platLibTitle").value.trim();
+      const file = document.getElementById("platLibFile").value.trim();
+      if (!title) return;
+
+      const customLib = JSON.parse(localStorage.getItem("sch_custom_library") || "{}");
+      if (!customLib[subj]) customLib[subj] = {};
+      if (!customLib[subj][cat]) customLib[subj][cat] = [];
+      customLib[subj][cat].push({ title, file });
+      localStorage.setItem("sch_custom_library", JSON.stringify(customLib));
+      applySavedPlatformSettings();
+      e.target.reset();
+      showBanner(`تمت إضافة «${title}» إلى مادة «${subj}».`);
+    };
+
+    document.getElementById("platformExamDateForm").onsubmit = (e) => {
+      e.preventDefault();
+      const val = platExamDatetime.value;
+      if (!val) return;
+      localStorage.setItem("sch_admin_exam_date", `${val}:00`);
+      updateCountdown();
+      showBanner("تم تحديث موعد الامتحانات بنجاح.");
+    };
+
+    document.getElementById("platformBannerForm").onsubmit = (e) => {
+      e.preventDefault();
+      const txt = platBannerText.value.trim();
+      if (txt) {
+        localStorage.setItem("sch_admin_banner", txt);
+        showBanner(txt);
+      } else {
+        localStorage.removeItem("sch_admin_banner");
+        hideBanner();
+      }
+    };
+
+    document.getElementById("platClearBannerBtn").onclick = () => {
+      platBannerText.value = "";
+      localStorage.removeItem("sch_admin_banner");
+      hideBanner();
+    };
+
+    document.getElementById("lockAdminPanelBtn").onclick = () => {
+      adminUnlocked = false;
+      view = "dashboard";
+      render();
+    };
+
+    document.getElementById("backDashFromAdminBtn").onclick = () => {
+      view = "dashboard";
       render();
     };
 
@@ -3733,6 +4101,7 @@
     searchInput.oninput = () => renderSubjects();
     globalSearchInput.oninput = () => renderGlobalSearch();
 
+    applySavedPlatformSettings();
     render();
   </script>
 </body>
