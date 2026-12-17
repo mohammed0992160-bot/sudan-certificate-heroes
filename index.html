@@ -677,6 +677,25 @@
       gap: 10px;
     }
 
+    .news-card {
+      background: #f8fafd;
+      border: 1px solid #dce6f1;
+      border-right: 4px solid var(--gold-warm);
+      border-radius: 16px;
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .news-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
     .status-ready {
       color: #0f4c81;
       font-size: 0.84rem;
@@ -1010,6 +1029,16 @@
       font-weight: 700;
     }
 
+    .error-note {
+      background: var(--err-bg);
+      border: 1px solid var(--err-border);
+      color: var(--err-ink);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
     .hidden { display: none !important; }
 
     .drawer-backdrop {
@@ -1218,15 +1247,15 @@
 
     <div class="drawer-nav">
       <button class="drawer-item active" data-nav="home" type="button">🏠 قسمي الدراسي</button>
+      <button class="drawer-item" data-nav="news" type="button">📰 الأخبار</button>
       <button class="drawer-item" data-nav="library" type="button">📚 كتب قسمي</button>
       <button class="drawer-item" data-nav="plan" type="button">📅 خطتي الدراسية</button>
       <button class="drawer-item" data-nav="quiz" type="button">📝 اختبر نفسك</button>
       <button class="drawer-item" data-nav="achievements" type="button">📈 سجل إنجازاتي</button>
       <button class="drawer-item" data-nav="smart_review" type="button">🧠 المراجعة الذكية</button>
-      <button class="drawer-item" data-nav="daily_challenge" type="button">⚡ تحدي الأبطال اليومي</button>
+      <button class="drawer-item" data-nav="daily_challenge" type="button">⚡ التحدي اليومي</button>
       <button class="drawer-item" data-nav="badges" type="button">🏅 أوسمة التفوق</button>
       <button class="drawer-item" data-nav="lesson_assistant" type="button">🤖 مساعد الدرس</button>
-      <button class="drawer-item" id="openAdminFromDrawerBtn" type="button">🛠️ لوحة إدارة المنصة</button>
 
       <div class="drawer-divider"></div>
 
@@ -1333,6 +1362,11 @@
           <span>خدمات المنصة</span>
         </div>
         <div class="services-row">
+          <button id="serviceNewsBtn" class="service-card" type="button">
+            <span class="service-badge">📰</span>
+            <strong>الأخبار</strong>
+          </button>
+
           <button id="serviceExamsBtn" class="service-card" type="button">
             <span class="service-badge">📋</span>
             <strong>الامتحانات الماضية</strong>
@@ -1370,7 +1404,7 @@
 
           <button id="serviceDailyChallengeBtn" class="service-card" type="button">
             <span class="service-badge">⚡</span>
-            <strong>تحدي الأبطال اليومي</strong>
+            <strong>التحدي اليومي</strong>
           </button>
 
           <button id="serviceBadgesBtn" class="service-card" type="button">
@@ -1381,11 +1415,6 @@
           <button id="serviceAssistantBtn" class="service-card" type="button">
             <span class="service-badge">🤖</span>
             <strong>مساعد الدرس</strong>
-          </button>
-
-          <button id="serviceAdminBtn" class="service-card" type="button">
-            <span class="service-badge">🛠️</span>
-            <strong>لوحة إدارة المنصة</strong>
           </button>
         </div>
       </div>
@@ -1407,6 +1436,18 @@
           </div>
         </div>
       </div>
+    </section>
+
+    <!-- قسم الأخبار لكل طالب -->
+    <section id="newsScreen" class="sub-panel hidden">
+      <div class="section-heading">
+        <h2>📰 الأخبار</h2>
+        <button id="backDashFromNewsBtn" class="btn" type="button">العودة للرئيسية</button>
+      </div>
+      <p class="muted" style="margin-bottom: 12px;">
+        آخر الإعلانات والتنبيهات والمستجدات المنشورة للطلاب.
+      </p>
+      <div id="newsList" class="file-list"></div>
     </section>
 
     <section id="electiveScreen" class="sub-panel hidden">
@@ -1591,7 +1632,7 @@
 
     <section id="dailyChallengeScreen" class="sub-panel hidden">
       <div class="section-heading">
-        <h2>⚡ تحدي الأبطال اليومي</h2>
+        <h2>⚡ التحدي اليومي</h2>
         <div style="display: flex; gap: 8px; flex-wrap: wrap;">
           <button id="goBadgesFromChallengeBtn" class="btn btn-gold" type="button">🏅 أوسمة التفوق</button>
           <button id="backDashFromChallengeBtn" class="btn" type="button">العودة للرئيسية</button>
@@ -1645,12 +1686,10 @@
       <div id="badgesGrid" class="badges-grid"></div>
     </section>
 
-    <!-- المرحلة 3: مساعد الدرس -->
     <section id="lessonAssistantScreen" class="sub-panel hidden">
       <div class="section-heading">
         <h2>🤖 مساعد الدرس</h2>
         <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-          <button id="goAdminFromAssistantBtn" class="btn btn-gold" type="button">🛠️ لوحة إدارة المنصة</button>
           <button id="backDashFromAssistantBtn" class="btn" type="button">العودة للرئيسية</button>
         </div>
       </div>
@@ -1668,7 +1707,7 @@
       <div id="assistantOutputBox" class="file-list"></div>
     </section>
 
-    <!-- المرحلة 3: لوحة إدارة المنصة -->
+    <!-- لوحة إدارة المنصة (تظهر لك فقط بعد إدخال الرمز الصحيح) -->
     <section id="adminPanelScreen" class="sub-panel hidden">
       <div class="section-heading">
         <h2>🛠️ لوحة إدارة المنصة</h2>
@@ -1679,14 +1718,27 @@
       </div>
 
       <div class="tabs" id="platformAdminTabs">
-        <button class="tab-btn active" data-admin-tab="quiz" type="button">📝 إضافة امتحان / سؤال</button>
+        <button class="tab-btn active" data-admin-tab="banner" type="button">📰 نشر خبر للطلاب</button>
+        <button class="tab-btn" data-admin-tab="quiz" type="button">📝 إضافة سؤال</button>
         <button class="tab-btn" data-admin-tab="library" type="button">📚 إضافة كتاب أو حل</button>
         <button class="tab-btn" data-admin-tab="examDate" type="button">⏳ موعد الامتحانات</button>
-        <button class="tab-btn" data-admin-tab="banner" type="button">📢 إعلان للطلاب</button>
         <button class="tab-btn" data-admin-tab="stats" type="button">📊 الإحصائيات</button>
       </div>
 
-      <form id="platformAddQuizForm" class="plan-form-grid" data-admin-sec="quiz">
+      <div data-admin-sec="banner">
+        <form id="platformBannerForm" class="plan-form-grid">
+          <input id="platNewsTitle" class="input-field" style="grid-column: 1 / -1;" type="text" placeholder="عنوان الخبر (مثال: تنبيه بخصوص جدول المراجعات)" />
+          <textarea id="platBannerText" class="textarea-field" style="grid-column: 1 / -1;" placeholder="اكتب نص الخبر أو الإعلان ليظهر في قسم «الأخبار» لكل طالب..."></textarea>
+          <button class="btn btn-primary" style="grid-column: 1 / -1;" type="submit">نشر في قسم الأخبار</button>
+          <button id="platClearBannerBtn" class="btn" style="grid-column: 1 / -1;" type="button">إخفاء الشريط العلوي</button>
+        </form>
+        <div class="section-heading" style="margin-top: 12px;">
+          <span>الأخبار المنشورة حالياً</span>
+        </div>
+        <div id="adminNewsManageList" class="file-list"></div>
+      </div>
+
+      <form id="platformAddQuizForm" class="plan-form-grid hidden" data-admin-sec="quiz">
         <select id="platQuizSubject" class="select-field"></select>
         <input id="platQuizPoints" class="input-field" type="number" min="1" max="20" value="1" placeholder="الدرجة" />
         <input id="platQuizQ" class="input-field" style="grid-column: 1 / -1;" type="text" placeholder="اكتب نص السؤال..." required />
@@ -1720,12 +1772,6 @@
       <form id="platformExamDateForm" class="plan-form-grid hidden" data-admin-sec="examDate">
         <input id="platExamDatetime" class="input-field" style="grid-column: 1 / -1;" type="datetime-local" required />
         <button class="btn btn-gold" style="grid-column: 1 / -1;" type="submit">تحديث موعد الامتحانات</button>
-      </form>
-
-      <form id="platformBannerForm" class="plan-form-grid hidden" data-admin-sec="banner">
-        <textarea id="platBannerText" class="textarea-field" style="grid-column: 1 / -1;" placeholder="اكتب الإعلان الذي سيظهر في أعلى المنصة..."></textarea>
-        <button class="btn btn-primary" style="grid-column: 1 / -1;" type="submit">نشر الإعلان</button>
-        <button id="platClearBannerBtn" class="btn" style="grid-column: 1 / -1;" type="button">إخفاء الإعلان</button>
       </form>
 
       <div class="hidden" data-admin-sec="stats">
@@ -1811,6 +1857,22 @@
     <span class="help-circle">؟</span>
     <span>مساعدة</span>
   </button>
+
+  <!-- نافذة دخول الإدارة (تُفتح فقط عندما تكتب اسمك الإداري أو تطلب الدخول) -->
+  <div id="adminAuthModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="adminAuthTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="adminAuthTitle">🔐 دخول الإدارة</h3>
+        <button id="closeAdminAuthBtn" class="close-x" type="button" aria-label="إغلاق">✕</button>
+      </div>
+      <form id="adminAuthForm" style="display: flex; flex-direction: column; gap: 10px;">
+        <p class="muted">أدخل رمز الإدارة لفتح لوحة التحكم ونشر الأخبار:</p>
+        <input id="adminPasscodeInput" class="input-field" type="password" placeholder="رمز الإدارة" required />
+        <div id="adminAuthError" class="error-note hidden">رمز الإدارة غير صحيح.</div>
+        <button class="btn btn-primary" type="submit">دخول لوحة الإدارة</button>
+      </form>
+    </div>
+  </div>
 
   <div id="countdownModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="countdownModalTitle">
     <div class="modal-card">
@@ -2152,7 +2214,7 @@
       { id: "planner_hero", icon: "📅", title: "منظم الخطة الدراسية", desc: "أضف بنداً واحداً على الأقل إلى خطتك الدراسية.", check: (ctx) => ctx.planCount >= 1 },
       { id: "task_finisher", icon: "✅", title: "منجز المهام", desc: "أنجز بنداً واحداً على الأقل داخل خطتك الدراسية.", check: (ctx) => ctx.donePlanCount >= 1 },
       { id: "smart_reviewer", icon: "🧠", title: "صديق المراجعة الذكية", desc: "قيّم 3 بطاقات مراجعة على الأقل في «المراجعة الذكية».", check: (ctx) => ctx.reviewedCardsCount >= 3 },
-      { id: "daily_challenger", icon: "⚡", title: "بطل التحدي اليومي", desc: "أجب عن سؤال «تحدي الأبطال اليومي» لليوم.", check: (ctx) => ctx.challengeSolvedToday }
+      { id: "daily_challenger", icon: "⚡", title: "بطل التحدي اليومي", desc: "أجب عن سؤال «التحدي اليومي» لليوم.", check: (ctx) => ctx.challengeSolvedToday }
     ];
 
     const SCIENCE_CORE = ["الفيزياء", "الكيمياء", "الرياضيات", "اللغة الإنجليزية", "اللغة العربية", "التربية الإسلامية"];
@@ -2223,6 +2285,7 @@
     let planItems = normalizePlanItems(JSON.parse(localStorage.getItem("sch_plan") || "[]"));
     let achievementsList = normalizeAchievements(JSON.parse(localStorage.getItem("sch_achievements") || "[]"));
     let complaintBox = JSON.parse(localStorage.getItem("sch_complaints") || "[]");
+    let newsItems = JSON.parse(localStorage.getItem("sch_news") || "[]");
 
     let reviewRatings = JSON.parse(localStorage.getItem("sch_review_ratings") || "{}");
     let reviewRevealed = {};
@@ -2231,6 +2294,7 @@
     let challengeSelectedIdx = challengeLog[getTodayKey()] ? challengeLog[getTodayKey()].picked : null;
 
     let adminUnlocked = false;
+    let pendingAdminAction = "panel";
 
     let activePlanFilter = "all";
     let activeSubject = null;
@@ -2272,6 +2336,8 @@
     const quickAvgScore = document.getElementById("quickAvgScore");
     const quickSavedCount = document.getElementById("quickSavedCount");
     const quickPlanCount = document.getElementById("quickPlanCount");
+    const newsScreen = document.getElementById("newsScreen");
+    const newsList = document.getElementById("newsList");
     const electiveScreen = document.getElementById("electiveScreen");
     const electiveGrid = document.getElementById("electiveGrid");
     const changeElectiveBtn = document.getElementById("changeElectiveBtn");
@@ -2345,7 +2411,14 @@
     const platQuizSubject = document.getElementById("platQuizSubject");
     const platLibSubject = document.getElementById("platLibSubject");
     const platExamDatetime = document.getElementById("platExamDatetime");
+    const platNewsTitle = document.getElementById("platNewsTitle");
     const platBannerText = document.getElementById("platBannerText");
+    const adminNewsManageList = document.getElementById("adminNewsManageList");
+
+    const adminAuthModal = document.getElementById("adminAuthModal");
+    const adminAuthForm = document.getElementById("adminAuthForm");
+    const adminPasscodeInput = document.getElementById("adminPasscodeInput");
+    const adminAuthError = document.getElementById("adminAuthError");
 
     const allBooksScreen = document.getElementById("allBooksScreen");
     const allBooksTitle = document.getElementById("allBooksTitle");
@@ -2453,6 +2526,53 @@
       });
     }
 
+    function renderNewsScreen() {
+      newsList.innerHTML = "";
+      if (!newsItems.length) {
+        newsList.innerHTML = `<div class="muted">لا توجد أخبار منشورة حالياً.</div>`;
+        return;
+      }
+
+      newsItems.forEach((n, idx) => {
+        const card = document.createElement("div");
+        card.className = "news-card";
+        card.innerHTML = `
+          <div class="news-card-head">
+            <strong>${n.title || "إعلان المنصة"}</strong>
+            <span class="plan-pill gold">${idx === 0 ? "جديد • " : ""}${n.date || ""}</span>
+          </div>
+          <div style="color: var(--ink-main); line-height: 1.7;">${n.body}</div>
+        `;
+        newsList.appendChild(card);
+      });
+    }
+
+    function renderAdminNewsManage() {
+      adminNewsManageList.innerHTML = "";
+      if (!newsItems.length) {
+        adminNewsManageList.innerHTML = `<div class="muted">لم يتم نشر أخبار بعد.</div>`;
+        return;
+      }
+      newsItems.forEach((n, idx) => {
+        const row = document.createElement("div");
+        row.className = "file-item";
+        row.innerHTML = `
+          <div>
+            <strong>${n.title || "إعلان المنصة"}</strong>
+            <div class="muted">${n.date || ""}</div>
+            <div style="margin-top: 4px;">${n.body}</div>
+          </div>
+          <button class="btn" style="padding: 6px 11px; font-size: 0.84rem;" type="button" data-del-news="${idx}">حذف</button>
+        `;
+        row.querySelector("[data-del-news]").onclick = () => {
+          newsItems.splice(idx, 1);
+          localStorage.setItem("sch_news", JSON.stringify(newsItems));
+          renderAdminNewsManage();
+        };
+        adminNewsManageList.appendChild(row);
+      });
+    }
+
     function openDrawer() {
       if (!isLoggedIn || showDuaGate) return;
       sideDrawer.classList.remove("hidden");
@@ -2507,10 +2627,22 @@
       });
     }
 
+    function openAdminAuthModal(actionType = "panel") {
+      pendingAdminAction = actionType;
+      adminPasscodeInput.value = "";
+      adminAuthError.classList.add("hidden");
+      adminAuthModal.classList.remove("hidden");
+      adminPasscodeInput.focus();
+    }
+
+    function closeAdminAuthModal() {
+      adminAuthModal.classList.add("hidden");
+      adminAuthError.classList.add("hidden");
+    }
+
     function openInboxModal() {
-      const code = prompt("أدخل رمز الإدارة لعرض الشكاوى:");
-      if (code !== ADMIN_PASSCODE) {
-        showBanner("رمز الإدارة غير صحيح.");
+      if (!adminUnlocked) {
+        openAdminAuthModal("inbox");
         return;
       }
       hideBanner();
@@ -3124,15 +3256,7 @@
       if (list.includes(prev)) assistantSubjectSelect.value = prev;
     }
 
-    function openAdminPanelWithAuth() {
-      if (!adminUnlocked) {
-        const code = prompt("أدخل رمز الإدارة لفتح لوحة إدارة المنصة:");
-        if (code !== ADMIN_PASSCODE) {
-          showBanner("رمز الإدارة غير صحيح.");
-          return;
-        }
-        adminUnlocked = true;
-      }
+    function showAdminPanelView() {
       hideBanner();
       const allSubjs = Object.keys(LIBRARY_DATA);
       platQuizSubject.innerHTML = "";
@@ -3155,9 +3279,18 @@
       document.getElementById("platStatSaved").textContent = String(savedSubjects.length);
       document.getElementById("platStatPlan").textContent = String(planItems.length);
       document.getElementById("platStatQuiz").textContent = String(achievementsList.length);
+      renderAdminNewsManage();
 
       view = "admin_panel";
       render();
+    }
+
+    function openAdminPanelWithAuth() {
+      if (!adminUnlocked) {
+        openAdminAuthModal("panel");
+        return;
+      }
+      showAdminPanelView();
     }
 
     function renderElectives() {
@@ -3387,6 +3520,7 @@
         welcomeScreen,
         duaScreen,
         dashboardScreen,
+        newsScreen,
         electiveScreen,
         subjectsScreen,
         subjectDetailScreen,
@@ -3450,7 +3584,10 @@
         btn.classList.toggle("active", active);
       });
 
-      if (view === "elective") {
+      if (view === "news") {
+        renderNewsScreen();
+        newsScreen.classList.remove("hidden");
+      } else if (view === "elective") {
         renderElectives();
         electiveScreen.classList.remove("hidden");
       } else if (view === "subjects") {
@@ -3556,7 +3693,7 @@
         showDuaGate = false;
         const target = btn.dataset.nav;
         closeDrawer();
-        if (["home", "plan", "saved", "quiz", "achievements", "smart_review", "daily_challenge", "badges", "lesson_assistant"].includes(target)) {
+        if (["home", "news", "plan", "saved", "quiz", "achievements", "smart_review", "daily_challenge", "badges", "lesson_assistant"].includes(target)) {
           const savedBanner = localStorage.getItem("sch_admin_banner");
           if (savedBanner) showBanner(savedBanner);
           else hideBanner();
@@ -3597,6 +3734,12 @@
     openElectiveQuickBtn.onclick = () => {
       hideBanner();
       view = "elective";
+      render();
+    };
+
+    document.getElementById("serviceNewsBtn").onclick = () => {
+      hideBanner();
+      view = "news";
       render();
     };
 
@@ -3665,22 +3808,36 @@
       render();
     };
 
-    document.getElementById("serviceAdminBtn").onclick = () => {
-      openAdminPanelWithAuth();
-    };
-
-    document.getElementById("openAdminFromDrawerBtn").onclick = () => {
-      closeDrawer();
-      openAdminPanelWithAuth();
-    };
-
-    document.getElementById("goAdminFromAssistantBtn").onclick = () => {
-      openAdminPanelWithAuth();
-    };
-
     document.getElementById("backDashFromAssistantBtn").onclick = () => {
       view = "dashboard";
       render();
+    };
+
+    document.getElementById("backDashFromNewsBtn").onclick = () => {
+      view = "dashboard";
+      render();
+    };
+
+    document.getElementById("closeAdminAuthBtn").onclick = closeAdminAuthModal;
+    adminAuthModal.onclick = (e) => {
+      if (e.target === adminAuthModal) closeAdminAuthModal();
+    };
+
+    adminAuthForm.onsubmit = (e) => {
+      e.preventDefault();
+      if (adminPasscodeInput.value.trim() !== ADMIN_PASSCODE) {
+        adminAuthError.classList.remove("hidden");
+        return;
+      }
+      adminUnlocked = true;
+      closeAdminAuthModal();
+      if (pendingAdminAction === "inbox") {
+        hideBanner();
+        renderInboxList();
+        inboxModal.classList.remove("hidden");
+      } else {
+        showAdminPanelView();
+      }
     };
 
     document.getElementById("generateLessonHelpBtn").onclick = () => {
@@ -3790,18 +3947,29 @@
 
     document.getElementById("platformBannerForm").onsubmit = (e) => {
       e.preventDefault();
+      const title = platNewsTitle.value.trim() || "خبر جديد";
       const txt = platBannerText.value.trim();
-      if (txt) {
-        localStorage.setItem("sch_admin_banner", txt);
-        showBanner(txt);
-      } else {
+      if (!txt) {
         localStorage.removeItem("sch_admin_banner");
         hideBanner();
+        return;
       }
+
+      newsItems.unshift({
+        id: `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        title,
+        body: txt,
+        date: new Date().toLocaleString("ar-SD", { hour12: true })
+      });
+      localStorage.setItem("sch_news", JSON.stringify(newsItems));
+      localStorage.setItem("sch_admin_banner", `${title}: ${txt}`);
+      platNewsTitle.value = "";
+      platBannerText.value = "";
+      renderAdminNewsManage();
+      showBanner(`تم نشر «${title}» في قسم الأخبار لكل طالب.`);
     };
 
     document.getElementById("platClearBannerBtn").onclick = () => {
-      platBannerText.value = "";
       localStorage.removeItem("sch_admin_banner");
       hideBanner();
     };
