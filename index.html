@@ -928,6 +928,80 @@
       background: linear-gradient(90deg, var(--sidebar-dark), var(--gold-warm));
     }
 
+    /* أنماط المرحلة 2: المراجعة الذكية، تحدي الأبطال اليومي، أوسمة التفوق */
+    .flashcard-box {
+      background: #f8fafd;
+      border: 1.5px solid var(--line-soft);
+      border-top: 4px solid var(--navy-mid);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    .flashcard-answer {
+      background: #ffffff;
+      border: 1px dashed var(--gold-warm);
+      border-radius: 14px;
+      padding: 14px;
+      margin-top: 12px;
+      color: var(--sidebar-dark);
+      font-weight: 700;
+    }
+
+    .confidence-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .conf-btn {
+      min-height: 38px;
+      border-radius: 11px;
+      border: 1px solid #c9d7e6;
+      background: #ffffff;
+      color: var(--sidebar-dark);
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .conf-btn.active {
+      background: var(--gold-warm);
+      border-color: #9e6b03;
+      color: var(--sidebar-dark);
+    }
+
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .badge-card {
+      background: #f8fafd;
+      border: 1.5px solid var(--line-soft);
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .badge-card.unlocked {
+      background: var(--gold-soft);
+      border-color: var(--gold-warm);
+      box-shadow: 0 8px 20px rgba(217, 155, 22, 0.14);
+    }
+
+    .badge-card.locked {
+      opacity: 0.7;
+    }
+
+    .badge-icon {
+      font-size: 1.6rem;
+    }
+
     .banner {
       background: var(--gold-soft);
       border: 1px solid #e7c678;
@@ -1151,6 +1225,9 @@
       <button class="drawer-item" data-nav="plan" type="button">📅 خطتي الدراسية</button>
       <button class="drawer-item" data-nav="quiz" type="button">📝 اختبر نفسك</button>
       <button class="drawer-item" data-nav="achievements" type="button">📈 سجل إنجازاتي</button>
+      <button class="drawer-item" data-nav="smart_review" type="button">🧠 المراجعة الذكية</button>
+      <button class="drawer-item" data-nav="daily_challenge" type="button">⚡ تحدي الأبطال اليومي</button>
+      <button class="drawer-item" data-nav="badges" type="button">🏅 أوسمة التفوق</button>
 
       <div class="drawer-divider"></div>
 
@@ -1285,6 +1362,21 @@
           <button id="serviceAchievementsBtn" class="service-card" type="button">
             <span class="service-badge">📈</span>
             <strong>سجل إنجازاتي</strong>
+          </button>
+
+          <button id="serviceSmartReviewBtn" class="service-card" type="button">
+            <span class="service-badge">🧠</span>
+            <strong>المراجعة الذكية</strong>
+          </button>
+
+          <button id="serviceDailyChallengeBtn" class="service-card" type="button">
+            <span class="service-badge">⚡</span>
+            <strong>تحدي الأبطال اليومي</strong>
+          </button>
+
+          <button id="serviceBadgesBtn" class="service-card" type="button">
+            <span class="service-badge">🏅</span>
+            <strong>أوسمة التفوق</strong>
           </button>
         </div>
       </div>
@@ -1448,6 +1540,103 @@
         <span>سجل الاختبارات والنتائج السابقة</span>
       </div>
       <div id="achievementsHistoryList" class="file-list"></div>
+    </section>
+
+    <!-- المرحلة 2: المراجعة الذكية -->
+    <section id="smartReviewScreen" class="sub-panel hidden">
+      <div class="section-heading">
+        <h2>🧠 المراجعة الذكية</h2>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button id="goBadgesFromReviewBtn" class="btn btn-gold" type="button">🏅 أوسمة التفوق</button>
+          <button id="backDashFromReviewBtn" class="btn" type="button">العودة للرئيسية</button>
+        </div>
+      </div>
+
+      <div class="result-summary-card">
+        <div style="font-weight:900; font-size:1.08rem; color:var(--gold-bright);">مؤشر الإتقان والبطاقات التعليمية</div>
+        <div class="result-kpis">
+          <div class="result-kpi">
+            <strong id="reviewMasteryPercent">0%</strong>
+            <span>نسبة إتقان المراجعة</span>
+          </div>
+          <div class="result-kpi">
+            <strong id="reviewReviewedCount">0 / 0</strong>
+            <span>بطاقات مُقيّمة</span>
+          </div>
+          <div class="result-kpi">
+            <strong id="reviewEstMinutes">0 د</strong>
+            <span>الوقت المتبقي التقديري</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="file-item" style="margin-bottom: 14px;">
+        <div style="flex: 1; min-width: 220px;">
+          <label for="reviewSubjectSelect" class="muted" style="display:block; margin-bottom:6px; font-weight:700;">تصفية حسب المادة:</label>
+          <select id="reviewSubjectSelect" class="select-field"></select>
+        </div>
+        <button id="resetReviewRatingsBtn" class="btn" type="button">إعادة ضبط التقييم</button>
+      </div>
+
+      <div id="flashcardContainer"></div>
+    </section>
+
+    <!-- المرحلة 2: تحدي الأبطال اليومي -->
+    <section id="dailyChallengeScreen" class="sub-panel hidden">
+      <div class="section-heading">
+        <h2>⚡ تحدي الأبطال اليومي</h2>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button id="goBadgesFromChallengeBtn" class="btn btn-gold" type="button">🏅 أوسمة التفوق</button>
+          <button id="backDashFromChallengeBtn" class="btn" type="button">العودة للرئيسية</button>
+        </div>
+      </div>
+
+      <div class="quiz-top-bar">
+        <div class="quiz-meta-group">
+          <span id="challengeDateBadge" class="pill-badge">تحدي اليوم</span>
+          <span id="challengeSubjectBadge" class="pill-badge">المادة</span>
+        </div>
+        <div class="quiz-meta-group">
+          <span id="challengeCompletedCountBadge" class="quiz-score-pill">أيام التحدي المنجزة: 0</span>
+        </div>
+      </div>
+
+      <div class="question-box">
+        <div class="muted" style="font-weight:800;">سؤال التحدي اليومي</div>
+        <div id="challengeQuestionText" class="question-text"></div>
+      </div>
+
+      <div id="challengeOptionsBox" class="options-stack"></div>
+
+      <div id="challengeResultBox" class="explanation-box hidden"></div>
+    </section>
+
+    <!-- المرحلة 2: أوسمة التفوق -->
+    <section id="badgesScreen" class="sub-panel hidden">
+      <div class="section-heading">
+        <h2>🏅 أوسمة التفوق</h2>
+        <button id="backDashFromBadgesBtn" class="btn" type="button">العودة للرئيسية</button>
+      </div>
+
+      <div class="result-summary-card">
+        <div style="font-weight:900; font-size:1.08rem; color:var(--gold-bright);">مستواك وشاراتك في منصة أبطال الشهادة</div>
+        <div class="result-kpis">
+          <div class="result-kpi">
+            <strong id="heroLevelBadge">المستوى 1</strong>
+            <span>مستوى البطل</span>
+          </div>
+          <div class="result-kpi">
+            <strong id="unlockedBadgesCount">0 / 0</strong>
+            <span>الأوسمة المفتوحة</span>
+          </div>
+          <div class="result-kpi">
+            <strong id="heroPointsBadge">0 نقطة</strong>
+            <span>إجمالي نقاط التقدم</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="badgesGrid" class="badges-grid"></div>
     </section>
 
     <section id="allBooksScreen" class="sub-panel hidden">
@@ -1829,6 +2018,36 @@
       ]
     };
 
+    const SMART_REVIEW_CARDS = [
+      { id: "rev_chem_1", subject: "الكيمياء", topic: "الروابط الكيميائية", front: "ما الفرق الأساسي بين الرابطة الأيونية والرابطة التساهمية؟", back: "الرابطة الأيونية تنشأ بتجاذب كهربائي بين أيون موجب وآخر سالب نتيجة انتقال الإلكترونات، بينما التساهمية تنشأ بمشاركة زوج أو أكثر من الإلكترونات." },
+      { id: "rev_chem_2", subject: "الكيمياء", topic: "الكيمياء العضوية", front: "عرّف الألكانات واذكر صيغتها العامة.", back: "هيدروكربونات مشبعة روابطها أحادية فقط، وصيغتها العامة CnH2n+2." },
+      { id: "rev_phys_1", subject: "الفيزياء", topic: "الميكانيكا", front: "ما نص قانون نيوتن الثاني في الحركة؟", back: "القوة المحصلة المؤثرة على جسم تساوي معدل تغير كمية تحركه، وتساوي كتلة الجسم في تسارعه (F = m × a)." },
+      { id: "rev_math_1", subject: "الرياضيات", topic: "الدوال والجبر", front: "متى تكون الدالة متزايدة على فترة معينة؟", back: "تكون متزايدة إذا كان لكل س1 < س2 فإن د(س1) ≤ د(س2) (أو < للتزايد الصريح)." },
+      { id: "rev_bio_1", subject: "الأحياء", topic: "الخلية والطاقة", front: "ما المعادلة اللفظية الأساسية للبناء الضوئي؟", back: "ثاني أكسيد الكربون + ماء + طاقة ضوئية (بوجود الكلوروفيل) ← جلوكوز + أكسجين." },
+      { id: "rev_arb_1", subject: "اللغة العربية", topic: "النحو والبلاغة", front: "ما أركان التشبيه الأساسية؟", back: "المشبه والمشبه به (ركنان أساسيان)، بالإضافة إلى أداة التشبيه ووجه الشبه." },
+      { id: "rev_eng_1", subject: "اللغة الإنجليزية", topic: "Grammar", front: "When do we use the Present Simple tense?", back: "For habits, routines, permanent truths, and general facts (e.g., Water boils at 100°C)." },
+      { id: "rev_hist_1", subject: "التاريخ", topic: "منهجية التاريخ", front: "ما أهمية المصادر الأولية مقارنة بالمصادر الثانوية؟", back: "المصادر الأولية معاصرة للحدث وتمنح الباحث دليلاً مباشراً من زمن وقوعه." },
+      { id: "rev_geo_1", subject: "الجغرافيا", topic: "الإحداثيات الجغرافية", front: "بماذا تفيد خطوط الطول ودوائر العرض؟", back: "تحديد المواقع بدقة على سطح الأرض، وتساعد خطوط الطول في حساب فروق التوقيت." },
+      { id: "rev_isl_1", subject: "الدراسات الإسلامية", topic: "أصول وقيم", front: "اذكر ثلاثاً من الضروريات الخمس في الشريعة الإسلامية.", back: "حفظ الدين، حفظ النفس، حفظ العقل (ويليها حفظ النسل وحفظ المال)." }
+    ];
+
+    const DAILY_CHALLENGES = [
+      { subject: "الكيمياء", q: "إذا كان عدد البروتونات في نواة ذرة ما 11 وعدد النيوترونات 12، فما العدد الكتلي للذرة؟", options: ["11", "12", "23", "1"], answer: 2, explain: "العدد الكتلي = عدد البروتونات + عدد النيوترونات = 11 + 12 = 23." },
+      { subject: "الرياضيات", q: "ما قيمة المقدار الجبري (س² - 9) عندما س = 5؟", options: ["16", "25", "14", "10"], answer: 0, explain: "(5)² - 9 = 25 - 9 = 16." },
+      { subject: "الفيزياء", q: "جسم كتلته 2 كجم يتحرك بتسارع 3 م/ث²، ما مقدار القوة المحصلة المؤثرة عليه؟", options: ["1.5 نيوتن", "5 نيوتن", "6 نيوتن", "9 نيوتن"], answer: 2, explain: "بحسب القانون F = m × a = 2 × 3 = 6 نيوتن." },
+      { subject: "اللغة العربية", q: "ما إعراب (الكتابَ) في جملة: (قرأتُ الكتابَ)؟", options: ["فاعل مرفوع", "مفعول به منصوب وعلامة نصبه الفتحة", "مضاف إليه مجرور", "خبر مرفوع"], answer: 1, explain: "وقع عليه فعل القراءة من الفاعل، فهو مفعول به منصوب." },
+      { subject: "الأحياء", q: "أي عضية تُعرف بأنها مركز إنتاج الطاقة (ATP) في الخلية؟", options: ["الميتوكوندريا", "النواة", "جهاز جولجي", "الفجوة"], answer: 0, explain: "تتم في الميتوكوندريا مراحل التنفس الخلوي لإنتاج طاقة ATP." }
+    ];
+
+    const BADGES_CATALOG = [
+      { id: "first_quiz", icon: "🎯", title: "قناص الاختبارات", desc: "أكمل اختباراً واحداً على الأقل في «اختبر نفسك» أو سجل نتيجة.", check: (ctx) => ctx.testsCount >= 1 },
+      { id: "high_scorer", icon: "🌟", title: "بطل الدرجات العالية", desc: "احصل على نسبة 80% أو أكثر في أي اختبار.", check: (ctx) => ctx.bestScore >= 80 },
+      { id: "planner_hero", icon: "📅", title: "منظم الخطة الدراسية", desc: "أضف بنداً واحداً على الأقل إلى خطتك الدراسية.", check: (ctx) => ctx.planCount >= 1 },
+      { id: "task_finisher", icon: "✅", title: "منجز المهام", desc: "أنجز بنداً واحداً على الأقل داخل خطتك الدراسية.", check: (ctx) => ctx.donePlanCount >= 1 },
+      { id: "smart_reviewer", icon: "🧠", title: "صديق المراجعة الذكية", desc: "قيّم 3 بطاقات مراجعة على الأقل في «المراجعة الذكية».", check: (ctx) => ctx.reviewedCardsCount >= 3 },
+      { id: "daily_challenger", icon: "⚡", title: "بطل التحدي اليومي", desc: "أجب عن سؤال «تحدي الأبطال اليومي» لليوم.", check: (ctx) => ctx.challengeSolvedToday }
+    ];
+
     const SCIENCE_CORE = ["الفيزياء", "الكيمياء", "الرياضيات", "اللغة الإنجليزية", "اللغة العربية", "التربية الإسلامية"];
     const SCIENCE_ELECTIVES = ["الحاسوب", "الأحياء", "العلوم الهندسية"];
     const ARTS_SUBJECTS = [
@@ -1841,6 +2060,11 @@
       "اللغة الإنجليزية"
     ];
     const PLAN_TYPE_LABELS = { daily: "يومية", weekly: "أسبوعية", monthly: "شهرية" };
+
+    function getTodayKey() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
 
     function normalizePlanItems(raw) {
       if (!Array.isArray(raw)) return [];
@@ -1892,6 +2116,14 @@
     let planItems = normalizePlanItems(JSON.parse(localStorage.getItem("sch_plan") || "[]"));
     let achievementsList = normalizeAchievements(JSON.parse(localStorage.getItem("sch_achievements") || "[]"));
     let complaintBox = JSON.parse(localStorage.getItem("sch_complaints") || "[]");
+
+    // حالة المرحلة 2
+    let reviewRatings = JSON.parse(localStorage.getItem("sch_review_ratings") || "{}");
+    let reviewRevealed = {};
+    let activeReviewSubject = "all";
+    let challengeLog = JSON.parse(localStorage.getItem("sch_challenge_log") || "{}");
+    let challengeSelectedIdx = challengeLog[getTodayKey()] ? challengeLog[getTodayKey()].picked : null;
+
     let activePlanFilter = "all";
     let activeSubject = null;
     let activeTab = "exams";
@@ -1975,6 +2207,28 @@
     const manualScoreTotal = document.getElementById("manualScoreTotal");
     const manualScoreTitle = document.getElementById("manualScoreTitle");
     const achievementsHistoryList = document.getElementById("achievementsHistoryList");
+
+    // عناصر المرحلة 2
+    const smartReviewScreen = document.getElementById("smartReviewScreen");
+    const reviewMasteryPercent = document.getElementById("reviewMasteryPercent");
+    const reviewReviewedCount = document.getElementById("reviewReviewedCount");
+    const reviewEstMinutes = document.getElementById("reviewEstMinutes");
+    const reviewSubjectSelect = document.getElementById("reviewSubjectSelect");
+    const flashcardContainer = document.getElementById("flashcardContainer");
+
+    const dailyChallengeScreen = document.getElementById("dailyChallengeScreen");
+    const challengeDateBadge = document.getElementById("challengeDateBadge");
+    const challengeSubjectBadge = document.getElementById("challengeSubjectBadge");
+    const challengeCompletedCountBadge = document.getElementById("challengeCompletedCountBadge");
+    const challengeQuestionText = document.getElementById("challengeQuestionText");
+    const challengeOptionsBox = document.getElementById("challengeOptionsBox");
+    const challengeResultBox = document.getElementById("challengeResultBox");
+
+    const badgesScreen = document.getElementById("badgesScreen");
+    const heroLevelBadge = document.getElementById("heroLevelBadge");
+    const unlockedBadgesCount = document.getElementById("unlockedBadgesCount");
+    const heroPointsBadge = document.getElementById("heroPointsBadge");
+    const badgesGrid = document.getElementById("badgesGrid");
 
     const allBooksScreen = document.getElementById("allBooksScreen");
     const allBooksTitle = document.getElementById("allBooksTitle");
@@ -2511,6 +2765,204 @@
       });
     }
 
+    // دوال المرحلة 2: المراجعة الذكية، تحدي الأبطال اليومي، أوسمة التفوق
+    function getFilteredReviewCards() {
+      const sectionNames = new Set(getSectionSubjects().map((s) => s.name));
+      return SMART_REVIEW_CARDS.filter((card) => {
+        if (activeReviewSubject !== "all") {
+          return card.subject === activeReviewSubject;
+        }
+        return sectionNames.size ? sectionNames.has(card.subject) : true;
+      });
+    }
+
+    function renderSmartReview() {
+      const sectionSubjects = getAvailableQuizSubjects();
+      reviewSubjectSelect.innerHTML = `<option value="all">كل بطاقات قسمي</option>`;
+      sectionSubjects.forEach((subj) => {
+        const hasCards = SMART_REVIEW_CARDS.some((c) => c.subject === subj);
+        if (hasCards) {
+          const opt = document.createElement("option");
+          opt.value = subj;
+          opt.textContent = subj;
+          reviewSubjectSelect.appendChild(opt);
+        }
+      });
+      if (Array.from(reviewSubjectSelect.options).some((o) => o.value === activeReviewSubject)) {
+        reviewSubjectSelect.value = activeReviewSubject;
+      } else {
+        activeReviewSubject = "all";
+        reviewSubjectSelect.value = "all";
+      }
+
+      const cards = getFilteredReviewCards();
+      const ratedCount = cards.filter((c) => Number(reviewRatings[c.id]) > 0).length;
+      const sumScores = cards.reduce((acc, c) => acc + (Number(reviewRatings[c.id]) || 0), 0);
+      const mastery = cards.length ? Math.round((sumScores / (cards.length * 5)) * 100) : 0;
+      const remainingCards = Math.max(0, cards.length - ratedCount);
+      const estMinutes = remainingCards * 2;
+
+      reviewMasteryPercent.textContent = `${mastery}%`;
+      reviewReviewedCount.textContent = `${ratedCount} / ${cards.length}`;
+      reviewEstMinutes.textContent = `${estMinutes} د`;
+
+      flashcardContainer.innerHTML = "";
+      if (!cards.length) {
+        flashcardContainer.innerHTML = `<div class="muted">لا توجد بطاقات مراجعة مطابقة حالياً.</div>`;
+        return;
+      }
+
+      cards.forEach((card, idx) => {
+        const currentRating = Number(reviewRatings[card.id]) || 0;
+        const isOpen = Boolean(reviewRevealed[card.id]);
+        const box = document.createElement("div");
+        box.className = "flashcard-box";
+        box.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <span class="pill-badge">${card.subject} • ${card.topic}</span>
+            <span class="plan-pill gold">${currentRating ? `إتقانك: ${currentRating}/5` : "غير مُقيّمة بعد"}</span>
+          </div>
+          <div class="question-text">${idx + 1}. ${card.front}</div>
+          <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-primary" type="button" data-toggle-ans="${card.id}">
+              ${isOpen ? "إخفاء الإجابة" : "إظهار الإجابة"}
+            </button>
+          </div>
+          <div class="flashcard-answer ${isOpen ? "" : "hidden"}">${card.back}</div>
+          <div class="muted" style="margin-top:12px; font-weight:700;">قيّم مدى إتقانك للبطاقة (1 ضعيف — 5 ممتاز):</div>
+          <div class="confidence-row">
+            ${[1, 2, 3, 4, 5]
+              .map(
+                (lvl) =>
+                  `<button class="conf-btn ${currentRating === lvl ? "active" : ""}" type="button" data-rate="${card.id}" data-lvl="${lvl}">${lvl}</button>`
+              )
+              .join("")}
+          </div>
+        `;
+
+        box.querySelector(`[data-toggle-ans="${card.id}"]`).onclick = () => {
+          reviewRevealed[card.id] = !reviewRevealed[card.id];
+          renderSmartReview();
+        };
+
+        box.querySelectorAll(`[data-rate="${card.id}"]`).forEach((btn) => {
+          btn.onclick = () => {
+            reviewRatings[card.id] = Number(btn.dataset.lvl);
+            reviewRevealed[card.id] = true;
+            localStorage.setItem("sch_review_ratings", JSON.stringify(reviewRatings));
+            renderSmartReview();
+          };
+        });
+
+        flashcardContainer.appendChild(box);
+      });
+    }
+
+    function getTodayChallenge() {
+      const dayNum = Math.floor(Date.now() / (1000 * 60 * 60 * 24));
+      return DAILY_CHALLENGES[dayNum % DAILY_CHALLENGES.length];
+    }
+
+    function renderDailyChallenge() {
+      const todayKey = getTodayKey();
+      const ch = getTodayChallenge();
+      const savedEntry = challengeLog[todayKey];
+      const picked = savedEntry ? savedEntry.picked : challengeSelectedIdx;
+      const completedDays = Object.keys(challengeLog).length;
+
+      challengeDateBadge.textContent = `تحدي اليوم: ${todayKey}`;
+      challengeSubjectBadge.textContent = `المادة: ${ch.subject}`;
+      challengeCompletedCountBadge.textContent = `أيام التحدي المنجزة: ${completedDays}`;
+      challengeQuestionText.textContent = ch.q;
+
+      challengeOptionsBox.innerHTML = "";
+      ch.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        if (picked !== null && picked !== undefined) {
+          if (idx === ch.answer) btn.classList.add("correct");
+          else if (idx === picked && picked !== ch.answer) btn.classList.add("wrong");
+        }
+        btn.innerHTML = `<span class="option-bullet">${idx + 1}</span><span>${optText}</span>`;
+        btn.onclick = () => {
+          challengeSelectedIdx = idx;
+          challengeLog[todayKey] = {
+            picked: idx,
+            correct: idx === ch.answer,
+            subject: ch.subject
+          };
+          localStorage.setItem("sch_challenge_log", JSON.stringify(challengeLog));
+          renderDailyChallenge();
+        };
+        challengeOptionsBox.appendChild(btn);
+      });
+
+      if (picked !== null && picked !== undefined) {
+        const isCorrect = picked === ch.answer;
+        challengeResultBox.classList.remove("hidden");
+        challengeResultBox.innerHTML = `
+          <div style="font-weight:900; margin-bottom:4px;">
+            ${isCorrect ? "🏆 أحسنت! إجابتك صحيحة لتحدي اليوم." : "💡 محاولة موفقة — الإجابة الصحيحة هي: " + ch.options[ch.answer]}
+          </div>
+          <div>${ch.explain}</div>
+        `;
+      } else {
+        challengeResultBox.classList.add("hidden");
+        challengeResultBox.innerHTML = "";
+      }
+    }
+
+    function computeBadgesContext() {
+      const testsCount = achievementsList.length;
+      const bestScore = testsCount
+        ? Math.max(...achievementsList.map((r) => Number(r.percent) || 0))
+        : 0;
+      const planCount = planItems.length;
+      const donePlanCount = planItems.filter((p) => p.done).length;
+      const reviewedCardsCount = Object.values(reviewRatings).filter((v) => Number(v) > 0).length;
+      const challengeSolvedToday = Boolean(challengeLog[getTodayKey()]);
+      return {
+        testsCount,
+        bestScore,
+        planCount,
+        donePlanCount,
+        reviewedCardsCount,
+        challengeSolvedToday
+      };
+    }
+
+    function renderBadges() {
+      const ctx = computeBadgesContext();
+      const unlockedList = BADGES_CATALOG.filter((b) => b.check(ctx));
+      const points =
+        ctx.testsCount * 25 +
+        ctx.donePlanCount * 15 +
+        ctx.reviewedCardsCount * 10 +
+        Object.keys(challengeLog).length * 20;
+      const level = Math.max(1, Math.floor(points / 50) + 1);
+
+      heroLevelBadge.textContent = `المستوى ${level}`;
+      unlockedBadgesCount.textContent = `${unlockedList.length} / ${BADGES_CATALOG.length}`;
+      heroPointsBadge.textContent = `${points} نقطة`;
+
+      badgesGrid.innerHTML = "";
+      BADGES_CATALOG.forEach((b) => {
+        const isUnlocked = b.check(ctx);
+        const card = document.createElement("div");
+        card.className = `badge-card ${isUnlocked ? "unlocked" : "locked"}`;
+        card.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="badge-icon">${b.icon}</span>
+            <span class="pill-badge">${isUnlocked ? "مفتوح ✓" : "مغلق"}</span>
+          </div>
+          <strong style="color:var(--sidebar-dark); font-size:1rem;">${b.title}</strong>
+          <div class="muted">${b.desc}</div>
+        `;
+        badgesGrid.appendChild(card);
+      });
+    }
+
     function renderElectives() {
       electiveGrid.innerHTML = "";
       SCIENCE_ELECTIVES.forEach((subj) => {
@@ -2743,6 +3195,9 @@
         subjectDetailScreen,
         quizScreen,
         achievementsScreen,
+        smartReviewScreen,
+        dailyChallengeScreen,
+        badgesScreen,
         allBooksScreen,
         planScreen,
         globalSearchScreen,
@@ -2811,6 +3266,15 @@
       } else if (view === "achievements") {
         renderAchievements();
         achievementsScreen.classList.remove("hidden");
+      } else if (view === "smart_review") {
+        renderSmartReview();
+        smartReviewScreen.classList.remove("hidden");
+      } else if (view === "daily_challenge") {
+        renderDailyChallenge();
+        dailyChallengeScreen.classList.remove("hidden");
+      } else if (view === "badges") {
+        renderBadges();
+        badgesScreen.classList.remove("hidden");
       } else if (view === "library") {
         renderAllBooks();
         allBooksScreen.classList.remove("hidden");
@@ -2884,7 +3348,7 @@
         showDuaGate = false;
         const target = btn.dataset.nav;
         closeDrawer();
-        if (["home", "plan", "saved", "quiz", "achievements"].includes(target)) {
+        if (["home", "plan", "saved", "quiz", "achievements", "smart_review", "daily_challenge", "badges"].includes(target)) {
           hideBanner();
           view = target;
           render();
@@ -2967,6 +3431,24 @@
       render();
     };
 
+    document.getElementById("serviceSmartReviewBtn").onclick = () => {
+      hideBanner();
+      view = "smart_review";
+      render();
+    };
+
+    document.getElementById("serviceDailyChallengeBtn").onclick = () => {
+      hideBanner();
+      view = "daily_challenge";
+      render();
+    };
+
+    document.getElementById("serviceBadgesBtn").onclick = () => {
+      hideBanner();
+      view = "badges";
+      render();
+    };
+
     document.getElementById("startSubjectQuizBtn").onclick = () => {
       if (!activeSubject) return;
       hideBanner();
@@ -3011,6 +3493,43 @@
     };
 
     document.getElementById("backDashFromAchievementsBtn").onclick = () => {
+      view = "dashboard";
+      render();
+    };
+
+    reviewSubjectSelect.onchange = () => {
+      activeReviewSubject = reviewSubjectSelect.value;
+      renderSmartReview();
+    };
+
+    document.getElementById("resetReviewRatingsBtn").onclick = () => {
+      reviewRatings = {};
+      reviewRevealed = {};
+      localStorage.removeItem("sch_review_ratings");
+      renderSmartReview();
+    };
+
+    document.getElementById("goBadgesFromReviewBtn").onclick = () => {
+      view = "badges";
+      render();
+    };
+
+    document.getElementById("backDashFromReviewBtn").onclick = () => {
+      view = "dashboard";
+      render();
+    };
+
+    document.getElementById("goBadgesFromChallengeBtn").onclick = () => {
+      view = "badges";
+      render();
+    };
+
+    document.getElementById("backDashFromChallengeBtn").onclick = () => {
+      view = "dashboard";
+      render();
+    };
+
+    document.getElementById("backDashFromBadgesBtn").onclick = () => {
       view = "dashboard";
       render();
     };
