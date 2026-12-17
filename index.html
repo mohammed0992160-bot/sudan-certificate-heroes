@@ -1264,6 +1264,7 @@
       <button class="drawer-item" id="shareAppBtn" type="button">🔗 شارك التطبيق</button>
       <button class="drawer-item" id="openComplaintFromDrawerBtn" type="button">✉️ إرسال شكوى أو اقتراح</button>
       <button class="drawer-item" id="openInboxBtn" type="button">📥 صندوق الشكاوى</button>
+      <button class="drawer-item" id="openAdminFromDrawerBtn" type="button">🛠️ لوحة الإدارة</button>
       <button class="drawer-item" id="logoutBtn" type="button">🚪 تسجيل خروج</button>
     </div>
 
@@ -1921,6 +1922,7 @@
     const OWNER_EMAIL = "your-email@example.com";
     const ADMIN_PASSCODE = "2026";
     const EXAM_TARGET_DATE = "2027-04-24T08:00:00";
+    const ADMIN_TRIGGER_NAMES = ["admin", "إدارة", "الادارة", "المدير", "مدير"];
 
     const DAILY_MESSAGES = [
       "خطوة صغيرة ثابتة كل يوم تصنع فرقاً كبيراً يوم الامتحان.",
@@ -2451,6 +2453,11 @@
     if (studentName) {
       studentNameInput.value = studentName;
       complaintSenderInput.value = studentName;
+    }
+
+    function isAdminTriggerName(val) {
+      const cleaned = (val || "").trim().toLowerCase();
+      return ADMIN_TRIGGER_NAMES.some((n) => n.toLowerCase() === cleaned);
     }
 
     function renderDailyMessage() {
@@ -3640,6 +3647,14 @@
       else hideBanner();
 
       const typed = studentNameInput.value.trim();
+      if (isAdminTriggerName(typed)) {
+        isLoggedIn = true;
+        showDuaGate = false;
+        render();
+        openAdminAuthModal("panel");
+        return;
+      }
+
       if (typed) {
         studentName = typed;
         localStorage.setItem("sch_student", studentName);
@@ -3656,6 +3671,23 @@
         enterApp();
       }
     });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.ctrlKey && e.altKey && e.key.toLowerCase() === "a") {
+        e.preventDefault();
+        if (!isLoggedIn) {
+          isLoggedIn = true;
+          showDuaGate = false;
+          render();
+        }
+        openAdminAuthModal("panel");
+      }
+    });
+
+    document.getElementById("openAdminFromDrawerBtn").onclick = () => {
+      closeDrawer();
+      openAdminPanelWithAuth();
+    };
 
     document.getElementById("cycleDailyMsgBtn").onclick = () => {
       dailyOffset += 1;
